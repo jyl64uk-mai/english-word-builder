@@ -1,0 +1,1412 @@
+{
+  "format": "english-word-builder",
+  "version": 1,
+  "exportedAt": "2026-11-30T15:30:13.827Z",
+  "folders": [
+    {
+      "id": "folder_mwp52m98_5bzvk",
+      "name": "Частини тіла"
+    },
+    {
+      "id": "folder_mwp54729_k4zwi",
+      "name": "Дні тижня"
+    },
+    {
+      "id": "folder_mwp56t18_k8aqd",
+      "name": "Глаголы"
+    },
+    {
+      "id": "folder_mwp59m5s_hxuje",
+      "name": "Base 2"
+    },
+    {
+      "id": "folder_mwp5ba82_vo7zk",
+      "name": "Pets"
+    },
+    {
+      "id": "folder_mwp5dnjj_o1ada",
+      "name": "Base 1"
+    },
+    {
+      "id": "folder_mwp5gmgq_qekm0",
+      "name": "School daily routine"
+    },
+    {
+      "id": "folder_mwp5r87k_0wb9b",
+      "name": "Family"
+    },
+    {
+      "id": "folder_mwp5sp6n_8p32k",
+      "name": "Appearance"
+    },
+    {
+      "id": "folder_mwp5uawz_ljl7o",
+      "name": "House"
+    },
+    {
+      "id": "folder_mwtfog3j_6hdl7",
+      "name": "Describing animals"
+    },
+    {
+      "id": "folder_mwtfu26g_4i2ze",
+      "name": "Daily routine"
+    },
+    {
+      "id": "folder_mwth03t2_gt4rw",
+      "name": "Wild animals"
+    },
+    {
+      "id": "folder_mwth1sbb_uflti",
+      "name": "Farm animals"
+    },
+    {
+      "id": "folder_mwth52uz_q42gg",
+      "name": "Base 3"
+    },
+    {
+      "id": "folder_mwth5woz_gqh39",
+      "name": "Base 4"
+    },
+    {
+      "id": "folder_mwtng36s_bniep",
+      "name": "Числа"
+    }
+  ],
+  "words": [
+    {
+      "word": "Shoulder",
+      "translation": "Плече",
+      "folderId": "folder_mwp52m98_5bzvk"
+    },
+    {
+      "word": "Arm",
+      "translation": "Рука",
+      "folderId": "folder_mwp52m98_5bzvk"
+    },
+    {
+      "word": "Hand",
+      "translation": "Кисть руки",
+      "folderId": "folder_mwp52m98_5bzvk"
+    },
+    {
+      "word": "Stomach",
+      "translation": "Шлунок",
+      "folderId": "folder_mwp52m98_5bzvk"
+    },
+    {
+      "word": "Back",
+      "translation": "Спина",
+      "folderId": "folder_mwp52m98_5bzvk"
+    },
+    {
+      "word": "Leg",
+      "translation": "Нога",
+      "folderId": "folder_mwp52m98_5bzvk"
+    },
+    {
+      "word": "Knee",
+      "translation": "Коліно",
+      "folderId": "folder_mwp52m98_5bzvk"
+    },
+    {
+      "word": "Foot",
+      "translation": "Ступня",
+      "folderId": "folder_mwp52m98_5bzvk"
+    },
+    {
+      "word": "Finger",
+      "translation": "Палець руки",
+      "folderId": "folder_mwp52m98_5bzvk"
+    },
+    {
+      "word": "Toe",
+      "translation": "Палець ноги",
+      "folderId": "folder_mwp52m98_5bzvk"
+    },
+    {
+      "word": "Face",
+      "translation": "Обличчя",
+      "folderId": "folder_mwp52m98_5bzvk"
+    },
+    {
+      "word": "Nose",
+      "translation": "Ніс",
+      "folderId": "folder_mwp52m98_5bzvk"
+    },
+    {
+      "word": "Mouth",
+      "translation": "Рот",
+      "folderId": "folder_mwp52m98_5bzvk"
+    },
+    {
+      "word": "Lips",
+      "translation": "Губи",
+      "folderId": "folder_mwp52m98_5bzvk"
+    },
+    {
+      "word": "Teeth",
+      "translation": "Зуби",
+      "folderId": "folder_mwp52m98_5bzvk"
+    },
+    {
+      "word": "Tongue",
+      "translation": "Язик",
+      "folderId": "folder_mwp52m98_5bzvk"
+    },
+    {
+      "word": "Eyes",
+      "translation": "Очі",
+      "folderId": "folder_mwp52m98_5bzvk"
+    },
+    {
+      "word": "Hair",
+      "translation": "Волосся",
+      "folderId": "folder_mwp52m98_5bzvk"
+    },
+    {
+      "word": "Head",
+      "translation": "Голова",
+      "folderId": "folder_mwp52m98_5bzvk"
+    },
+    {
+      "word": "Ear",
+      "translation": "Вухо",
+      "folderId": "folder_mwp52m98_5bzvk"
+    },
+    {
+      "word": "Hips",
+      "translation": "Стегна",
+      "folderId": "folder_mwp52m98_5bzvk"
+    },
+    {
+      "word": "Monday",
+      "translation": "понеділок",
+      "folderId": "folder_mwp54729_k4zwi"
+    },
+    {
+      "word": "Tuesday",
+      "translation": "вівторок",
+      "folderId": "folder_mwp54729_k4zwi"
+    },
+    {
+      "word": "Wednesday",
+      "translation": "середа",
+      "folderId": "folder_mwp54729_k4zwi"
+    },
+    {
+      "word": "Thursday",
+      "translation": "четвер",
+      "folderId": "folder_mwp54729_k4zwi"
+    },
+    {
+      "word": "Friday",
+      "translation": "п’ятниця",
+      "folderId": "folder_mwp54729_k4zwi"
+    },
+    {
+      "word": "Saturday",
+      "translation": "субота",
+      "folderId": "folder_mwp54729_k4zwi"
+    },
+    {
+      "word": "Sunday",
+      "translation": "неділя",
+      "folderId": "folder_mwp54729_k4zwi"
+    },
+    {
+      "word": "carry",
+      "translation": "нести",
+      "folderId": "folder_mwp56t18_k8aqd"
+    },
+    {
+      "word": "help",
+      "translation": "Помогать",
+      "folderId": "folder_mwth52uz_q42gg"
+    },
+    {
+      "word": "clean",
+      "translation": "чистити",
+      "folderId": "folder_mwp56t18_k8aqd"
+    },
+    {
+      "word": "sit",
+      "translation": "Сидіти",
+      "folderId": "folder_mwp59m5s_hxuje"
+    },
+    {
+      "word": "put",
+      "translation": "класти, ставити",
+      "folderId": "folder_mwp56t18_k8aqd"
+    },
+    {
+      "word": "go",
+      "translation": "Йти / їхати",
+      "folderId": "folder_mwp59m5s_hxuje"
+    },
+    {
+      "word": "can",
+      "translation": "могти, вміти",
+      "folderId": "folder_mwp56t18_k8aqd"
+    },
+    {
+      "word": "take",
+      "translation": "Брати",
+      "folderId": "folder_mwp59m5s_hxuje"
+    },
+    {
+      "word": "need",
+      "translation": "Потребувати",
+      "folderId": "folder_mwp59m5s_hxuje"
+    },
+    {
+      "word": "move",
+      "translation": "рухатися",
+      "folderId": "folder_mwp56t18_k8aqd"
+    },
+    {
+      "word": "Come",
+      "translation": "Приходити",
+      "folderId": "folder_mwp59m5s_hxuje"
+    },
+    {
+      "word": "Do",
+      "translation": "Робити",
+      "folderId": "folder_mwp59m5s_hxuje"
+    },
+    {
+      "word": "Make",
+      "translation": "Створювати / робити",
+      "folderId": "folder_mwp59m5s_hxuje"
+    },
+    {
+      "word": "Get",
+      "translation": "Отримувати",
+      "folderId": "folder_mwp59m5s_hxuje"
+    },
+    {
+      "word": "Give",
+      "translation": "Давати",
+      "folderId": "folder_mwp59m5s_hxuje"
+    },
+    {
+      "word": "See",
+      "translation": "Бачити",
+      "folderId": "folder_mwp59m5s_hxuje"
+    },
+    {
+      "word": "Look",
+      "translation": "Дивитися",
+      "folderId": "folder_mwp59m5s_hxuje"
+    },
+    {
+      "word": "Want",
+      "translation": "Хотіти",
+      "folderId": "folder_mwp59m5s_hxuje"
+    },
+    {
+      "word": "Know",
+      "translation": "Знати",
+      "folderId": "folder_mwp59m5s_hxuje"
+    },
+    {
+      "word": "Think",
+      "translation": "Думати",
+      "folderId": "folder_mwp59m5s_hxuje"
+    },
+    {
+      "word": "Eat",
+      "translation": "Їсти",
+      "folderId": "folder_mwp59m5s_hxuje"
+    },
+    {
+      "word": "Drink",
+      "translation": "Пити",
+      "folderId": "folder_mwp59m5s_hxuje"
+    },
+    {
+      "word": "Stop",
+      "translation": "Зупинятися",
+      "folderId": "folder_mwp59m5s_hxuje"
+    },
+    {
+      "word": "Start",
+      "translation": "Починати",
+      "folderId": "folder_mwp59m5s_hxuje"
+    },
+    {
+      "word": "Run",
+      "translation": "бежать, бегать",
+      "folderId": "folder_mwtfog3j_6hdl7"
+    },
+    {
+      "word": "Walk",
+      "translation": "Ходити / гуляти",
+      "folderId": "folder_mwp59m5s_hxuje"
+    },
+    {
+      "word": "Jump",
+      "translation": "прыгать",
+      "folderId": "folder_mwtfog3j_6hdl7"
+    },
+    {
+      "word": "Stand",
+      "translation": "Стояти",
+      "folderId": "folder_mwp59m5s_hxuje"
+    },
+    {
+      "word": "Open",
+      "translation": "Відкривати",
+      "folderId": "folder_mwp59m5s_hxuje"
+    },
+    {
+      "word": "Close",
+      "translation": "Закривати",
+      "folderId": "folder_mwp59m5s_hxuje"
+    },
+    {
+      "word": "a goldfish",
+      "translation": "золотая рыбка",
+      "folderId": "folder_mwp5ba82_vo7zk"
+    },
+    {
+      "word": "a guinea",
+      "translation": "pig — морская свинка",
+      "folderId": "folder_mwp5ba82_vo7zk"
+    },
+    {
+      "word": "a tortoise/turtle",
+      "translation": "черепаха",
+      "folderId": "folder_mwp5ba82_vo7zk"
+    },
+    {
+      "word": "a kitten",
+      "translation": "котёнок",
+      "folderId": "folder_mwp5ba82_vo7zk"
+    },
+    {
+      "word": "a puppy",
+      "translation": "щенок",
+      "folderId": "folder_mwp5ba82_vo7zk"
+    },
+    {
+      "word": "a rat",
+      "translation": "крыса",
+      "folderId": "folder_mwp5ba82_vo7zk"
+    },
+    {
+      "word": "a cat",
+      "translation": "кот",
+      "folderId": "folder_mwp5ba82_vo7zk"
+    },
+    {
+      "word": "a dog",
+      "translation": "собака",
+      "folderId": "folder_mwp5ba82_vo7zk"
+    },
+    {
+      "word": "a hamster",
+      "translation": "хомяк",
+      "folderId": "folder_mwp5ba82_vo7zk"
+    },
+    {
+      "word": "a mouse",
+      "translation": "мышь",
+      "folderId": "folder_mwp5ba82_vo7zk"
+    },
+    {
+      "word": "mice",
+      "translation": "мыши",
+      "folderId": "folder_mwp5ba82_vo7zk"
+    },
+    {
+      "word": "a rabbit",
+      "translation": "кролик",
+      "folderId": "folder_mwp5ba82_vo7zk"
+    },
+    {
+      "word": "a parrot",
+      "translation": "попугай",
+      "folderId": "folder_mwp5ba82_vo7zk"
+    },
+    {
+      "word": "Forward",
+      "translation": "Вперёд",
+      "folderId": "folder_mwp5dnjj_o1ada"
+    },
+    {
+      "word": "Backward",
+      "translation": "Назад",
+      "folderId": "folder_mwp5dnjj_o1ada"
+    },
+    {
+      "word": "Left",
+      "translation": "Влево / левый",
+      "folderId": "folder_mwp5dnjj_o1ada"
+    },
+    {
+      "word": "Right",
+      "translation": "Вправо / правый",
+      "folderId": "folder_mwp5dnjj_o1ada"
+    },
+    {
+      "word": "Up",
+      "translation": "Вверх",
+      "folderId": "folder_mwp5dnjj_o1ada"
+    },
+    {
+      "word": "Down",
+      "translation": "Вниз",
+      "folderId": "folder_mwp5dnjj_o1ada"
+    },
+    {
+      "word": "Here",
+      "translation": "Здесь",
+      "folderId": "folder_mwp5dnjj_o1ada"
+    },
+    {
+      "word": "There",
+      "translation": "Там",
+      "folderId": "folder_mwp5dnjj_o1ada"
+    },
+    {
+      "word": "Today",
+      "translation": "Сегодня",
+      "folderId": "folder_mwp5dnjj_o1ada"
+    },
+    {
+      "word": "Yesterday",
+      "translation": "Вчера",
+      "folderId": "folder_mwp5dnjj_o1ada"
+    },
+    {
+      "word": "Tomorrow",
+      "translation": "Завтра",
+      "folderId": "folder_mwp5dnjj_o1ada"
+    },
+    {
+      "word": "Now",
+      "translation": "Сейчас",
+      "folderId": "folder_mwp5dnjj_o1ada"
+    },
+    {
+      "word": "Later",
+      "translation": "Позже",
+      "folderId": "folder_mwp5dnjj_o1ada"
+    },
+    {
+      "word": "Before",
+      "translation": "До / раньше",
+      "folderId": "folder_mwp5dnjj_o1ada"
+    },
+    {
+      "word": "After",
+      "translation": "После",
+      "folderId": "folder_mwp5dnjj_o1ada"
+    },
+    {
+      "word": "catch the bus",
+      "translation": "встигнути на автобус",
+      "folderId": "folder_mwp5gmgq_qekm0"
+    },
+    {
+      "word": "do homework",
+      "translation": "робити домашнє завдання",
+      "folderId": "folder_mwp5gmgq_qekm0"
+    },
+    {
+      "word": "get dressed",
+      "translation": "одягатися",
+      "folderId": "folder_mwp5gmgq_qekm0"
+    },
+    {
+      "word": "get undressed",
+      "translation": "роздягатися",
+      "folderId": "folder_mwp5gmgq_qekm0"
+    },
+    {
+      "word": "get up",
+      "translation": "вставать",
+      "folderId": "folder_mwtfu26g_4i2ze"
+    },
+    {
+      "word": "go to bed",
+      "translation": "лягати спати",
+      "folderId": "folder_mwp5gmgq_qekm0"
+    },
+    {
+      "word": "have a shower",
+      "translation": "принимать душ",
+      "folderId": "folder_mwtfu26g_4i2ze"
+    },
+    {
+      "word": "put on",
+      "translation": "одягати (на себе)",
+      "folderId": "folder_mwp5gmgq_qekm0"
+    },
+    {
+      "word": "wake up",
+      "translation": "просыпаться",
+      "folderId": "folder_mwtfu26g_4i2ze"
+    },
+    {
+      "word": "take off",
+      "translation": "знімати (одяг)",
+      "folderId": "folder_mwp5gmgq_qekm0"
+    },
+    {
+      "word": "wash",
+      "translation": "митися, вмиватися",
+      "folderId": "folder_mwp5gmgq_qekm0"
+    },
+    {
+      "word": "Aunt",
+      "translation": "тітка",
+      "folderId": "folder_mwp5r87k_0wb9b"
+    },
+    {
+      "word": "Brother",
+      "translation": "брат",
+      "folderId": "folder_mwp5r87k_0wb9b"
+    },
+    {
+      "word": "Daughter",
+      "translation": "донька",
+      "folderId": "folder_mwp5r87k_0wb9b"
+    },
+    {
+      "word": "Father",
+      "translation": "тато",
+      "folderId": "folder_mwp5r87k_0wb9b"
+    },
+    {
+      "word": "Grandparents",
+      "translation": "бабуся і дідусь",
+      "folderId": "folder_mwp5r87k_0wb9b"
+    },
+    {
+      "word": "Mother",
+      "translation": "мама",
+      "folderId": "folder_mwp5r87k_0wb9b"
+    },
+    {
+      "word": "Parents",
+      "translation": "батьки",
+      "folderId": "folder_mwp5r87k_0wb9b"
+    },
+    {
+      "word": "Sister",
+      "translation": "сестра",
+      "folderId": "folder_mwp5r87k_0wb9b"
+    },
+    {
+      "word": "Son",
+      "translation": "син",
+      "folderId": "folder_mwp5r87k_0wb9b"
+    },
+    {
+      "word": "Uncle",
+      "translation": "дядько",
+      "folderId": "folder_mwp5r87k_0wb9b"
+    },
+    {
+      "word": "Doctor",
+      "translation": "лікар",
+      "folderId": "folder_mwp5r87k_0wb9b"
+    },
+    {
+      "word": "Farmer",
+      "translation": "фермер",
+      "folderId": "folder_mwp5r87k_0wb9b"
+    },
+    {
+      "word": "Beard",
+      "translation": "борода",
+      "folderId": "folder_mwp5sp6n_8p32k"
+    },
+    {
+      "word": "Beautiful",
+      "translation": "Красивый",
+      "folderId": "folder_mwth5woz_gqh39"
+    },
+    {
+      "word": "Clever",
+      "translation": "розумний",
+      "folderId": "folder_mwp5sp6n_8p32k"
+    },
+    {
+      "word": "Curly hair",
+      "translation": "кучеряве волосся",
+      "folderId": "folder_mwp5sp6n_8p32k"
+    },
+    {
+      "word": "Fair hair",
+      "translation": "світле волосся",
+      "folderId": "folder_mwp5sp6n_8p32k"
+    },
+    {
+      "word": "Funny",
+      "translation": "Смешной",
+      "folderId": "folder_mwth5woz_gqh39"
+    },
+    {
+      "word": "Moustache",
+      "translation": "вуса",
+      "folderId": "folder_mwp5sp6n_8p32k"
+    },
+    {
+      "word": "Naughty",
+      "translation": "неслухняний",
+      "folderId": "folder_mwp5sp6n_8p32k"
+    },
+    {
+      "word": "Quiet",
+      "translation": "тихий / спокійний",
+      "folderId": "folder_mwp5sp6n_8p32k"
+    },
+    {
+      "word": "Straight hair",
+      "translation": "пряме волосся",
+      "folderId": "folder_mwp5sp6n_8p32k"
+    },
+    {
+      "word": "Balcony",
+      "translation": "балкон",
+      "folderId": "folder_mwp5uawz_ljl7o"
+    },
+    {
+      "word": "Basement",
+      "translation": "підвал",
+      "folderId": "folder_mwp5uawz_ljl7o"
+    },
+    {
+      "word": "Downstairs",
+      "translation": "внизу, на нижньому поверсі",
+      "folderId": "folder_mwp5uawz_ljl7o"
+    },
+    {
+      "word": "Flat",
+      "translation": "квартира",
+      "folderId": "folder_mwp5uawz_ljl7o"
+    },
+    {
+      "word": "Floor",
+      "translation": "поверх; підлога",
+      "folderId": "folder_mwp5uawz_ljl7o"
+    },
+    {
+      "word": "Garden",
+      "translation": "сад",
+      "folderId": "folder_mwp5uawz_ljl7o"
+    },
+    {
+      "word": "House",
+      "translation": "будинок",
+      "folderId": "folder_mwp5uawz_ljl7o"
+    },
+    {
+      "word": "Lift",
+      "translation": "ліфт",
+      "folderId": "folder_mwp5uawz_ljl7o"
+    },
+    {
+      "word": "Stairs",
+      "translation": "сходи",
+      "folderId": "folder_mwp5uawz_ljl7o"
+    },
+    {
+      "word": "Upstairs",
+      "translation": "нагорі, на верхньому поверсі",
+      "folderId": "folder_mwp5uawz_ljl7o"
+    },
+    {
+      "word": "big",
+      "translation": "Большой",
+      "folderId": "folder_mwth5woz_gqh39"
+    },
+    {
+      "word": "climb",
+      "translation": "взбираться",
+      "folderId": "folder_mwtfog3j_6hdl7"
+    },
+    {
+      "word": "cute",
+      "translation": "милый",
+      "folderId": "folder_mwtfog3j_6hdl7"
+    },
+    {
+      "word": "dangerous",
+      "translation": "опасный",
+      "folderId": "folder_mwtfog3j_6hdl7"
+    },
+    {
+      "word": "fast",
+      "translation": "Быстрый",
+      "folderId": "folder_mwth5woz_gqh39"
+    },
+    {
+      "word": "fluffy",
+      "translation": "мягкий, пушистый",
+      "folderId": "folder_mwtfog3j_6hdl7"
+    },
+    {
+      "word": "fly",
+      "translation": "летать",
+      "folderId": "folder_mwtfog3j_6hdl7"
+    },
+    {
+      "word": "good",
+      "translation": "Хороший",
+      "folderId": "folder_mwth5woz_gqh39"
+    },
+    {
+      "word": "scary",
+      "translation": "страшный, пугающий",
+      "folderId": "folder_mwtfog3j_6hdl7"
+    },
+    {
+      "word": "short",
+      "translation": "Короткий / низкий",
+      "folderId": "folder_mwth5woz_gqh39"
+    },
+    {
+      "word": "slow",
+      "translation": "Медленный",
+      "folderId": "folder_mwth5woz_gqh39"
+    },
+    {
+      "word": "small",
+      "translation": "Маленький",
+      "folderId": "folder_mwth5woz_gqh39"
+    },
+    {
+      "word": "smart",
+      "translation": "умный",
+      "folderId": "folder_mwtfog3j_6hdl7"
+    },
+    {
+      "word": "smooth",
+      "translation": "гладкий",
+      "folderId": "folder_mwtfog3j_6hdl7"
+    },
+    {
+      "word": "strong",
+      "translation": "Сильный",
+      "folderId": "folder_mwth5woz_gqh39"
+    },
+    {
+      "word": "swim",
+      "translation": "плавать",
+      "folderId": "folder_mwtfog3j_6hdl7"
+    },
+    {
+      "word": "tall",
+      "translation": "Высокий",
+      "folderId": "folder_mwth5woz_gqh39"
+    },
+    {
+      "word": "get dressed / put on clothes",
+      "translation": "одеваться",
+      "folderId": "folder_mwtfu26g_4i2ze"
+    },
+    {
+      "word": "have breakfast",
+      "translation": "завтракать",
+      "folderId": "folder_mwtfu26g_4i2ze"
+    },
+    {
+      "word": "have lunch",
+      "translation": "обедать",
+      "folderId": "folder_mwtfu26g_4i2ze"
+    },
+    {
+      "word": "have dinner",
+      "translation": "ужинать",
+      "folderId": "folder_mwtfu26g_4i2ze"
+    },
+    {
+      "word": "make breakfast/lunch/dinner",
+      "translation": "готовить",
+      "folderId": "folder_mwtfu26g_4i2ze"
+    },
+    {
+      "word": "brush the teeth",
+      "translation": "чистить зубы",
+      "folderId": "folder_mwtfu26g_4i2ze"
+    },
+    {
+      "word": "brush the hair",
+      "translation": "расчесывать волосы",
+      "folderId": "folder_mwtfu26g_4i2ze"
+    },
+    {
+      "word": "leave home",
+      "translation": "уходить из дома",
+      "folderId": "folder_mwtfu26g_4i2ze"
+    },
+    {
+      "word": "get/go home",
+      "translation": "добираться домой",
+      "folderId": "folder_mwtfu26g_4i2ze"
+    },
+    {
+      "word": "go to work / commute to work",
+      "translation": "идти / ехать на работу",
+      "folderId": "folder_mwtfu26g_4i2ze"
+    },
+    {
+      "word": "start classes",
+      "translation": "начинать занятия",
+      "folderId": "folder_mwtfu26g_4i2ze"
+    },
+    {
+      "word": "have a break",
+      "translation": "иметь перемену",
+      "folderId": "folder_mwtfu26g_4i2ze"
+    },
+    {
+      "word": "have a meal",
+      "translation": "поесть",
+      "folderId": "folder_mwtfu26g_4i2ze"
+    },
+    {
+      "word": "finish classes",
+      "translation": "заканчивать уроки",
+      "folderId": "folder_mwtfu26g_4i2ze"
+    },
+    {
+      "word": "go to school",
+      "translation": "идти в школу",
+      "folderId": "folder_mwtfu26g_4i2ze"
+    },
+    {
+      "word": "go to the kindergarten",
+      "translation": "идти в сад",
+      "folderId": "folder_mwtfu26g_4i2ze"
+    },
+    {
+      "word": "visit friends",
+      "translation": "посещать друзей",
+      "folderId": "folder_mwtfu26g_4i2ze"
+    },
+    {
+      "word": "go shopping",
+      "translation": "ходить за покупками",
+      "folderId": "folder_mwtfu26g_4i2ze"
+    },
+    {
+      "word": "do homework/housework",
+      "translation": "делать уроки/работу по дому",
+      "folderId": "folder_mwtfu26g_4i2ze"
+    },
+    {
+      "word": "have a rest",
+      "translation": "отдыхать",
+      "folderId": "folder_mwtfu26g_4i2ze"
+    },
+    {
+      "word": "play games",
+      "translation": "играть в игры",
+      "folderId": "folder_mwtfu26g_4i2ze"
+    },
+    {
+      "word": "go to bed / sleep",
+      "translation": "идти спать",
+      "folderId": "folder_mwtfu26g_4i2ze"
+    },
+    {
+      "word": "go to the cinema",
+      "translation": "ходить в кино",
+      "folderId": "folder_mwtfu26g_4i2ze"
+    },
+    {
+      "word": "take / catch the bus",
+      "translation": "ехать на автобусе",
+      "folderId": "folder_mwtfu26g_4i2ze"
+    },
+    {
+      "word": "wash my hands and face",
+      "translation": "мыть руки и лицо",
+      "folderId": "folder_mwtfu26g_4i2ze"
+    },
+    {
+      "word": "fall asleep",
+      "translation": "засыпать",
+      "folderId": "folder_mwtfu26g_4i2ze"
+    },
+    {
+      "word": "make the bed",
+      "translation": "заправлять кровать",
+      "folderId": "folder_mwtfu26g_4i2ze"
+    },
+    {
+      "word": "to iron the clothes",
+      "translation": "утюжить вещи",
+      "folderId": "folder_mwtfu26g_4i2ze"
+    },
+    {
+      "word": "to dry the hair",
+      "translation": "сушить волосы",
+      "folderId": "folder_mwtfu26g_4i2ze"
+    },
+    {
+      "word": "to put makeup on",
+      "translation": "наносить макияж",
+      "folderId": "folder_mwtfu26g_4i2ze"
+    },
+    {
+      "word": "cheetah",
+      "translation": "гепард",
+      "folderId": "folder_mwth03t2_gt4rw"
+    },
+    {
+      "word": "elephant",
+      "translation": "слон",
+      "folderId": "folder_mwth03t2_gt4rw"
+    },
+    {
+      "word": "giraffe",
+      "translation": "жираф",
+      "folderId": "folder_mwth03t2_gt4rw"
+    },
+    {
+      "word": "leopard",
+      "translation": "леопард",
+      "folderId": "folder_mwth03t2_gt4rw"
+    },
+    {
+      "word": "crocodile",
+      "translation": "крокодил",
+      "folderId": "folder_mwth03t2_gt4rw"
+    },
+    {
+      "word": "rhino",
+      "translation": "носорог",
+      "folderId": "folder_mwth03t2_gt4rw"
+    },
+    {
+      "word": "deer",
+      "translation": "олень",
+      "folderId": "folder_mwth03t2_gt4rw"
+    },
+    {
+      "word": "bat",
+      "translation": "летучая мышь",
+      "folderId": "folder_mwth03t2_gt4rw"
+    },
+    {
+      "word": "owl",
+      "translation": "сова",
+      "folderId": "folder_mwth03t2_gt4rw"
+    },
+    {
+      "word": "monkey",
+      "translation": "обезьяна",
+      "folderId": "folder_mwth03t2_gt4rw"
+    },
+    {
+      "word": "chimpanzee",
+      "translation": "шимпанзе",
+      "folderId": "folder_mwth03t2_gt4rw"
+    },
+    {
+      "word": "camel",
+      "translation": "верблюд",
+      "folderId": "folder_mwth03t2_gt4rw"
+    },
+    {
+      "word": "hippo",
+      "translation": "бегемот",
+      "folderId": "folder_mwth03t2_gt4rw"
+    },
+    {
+      "word": "whale",
+      "translation": "кит",
+      "folderId": "folder_mwth03t2_gt4rw"
+    },
+    {
+      "word": "zebra",
+      "translation": "зебра",
+      "folderId": "folder_mwth03t2_gt4rw"
+    },
+    {
+      "word": "tiger",
+      "translation": "тигр",
+      "folderId": "folder_mwth03t2_gt4rw"
+    },
+    {
+      "word": "lion",
+      "translation": "лев",
+      "folderId": "folder_mwth03t2_gt4rw"
+    },
+    {
+      "word": "wolf",
+      "translation": "волк",
+      "folderId": "folder_mwth03t2_gt4rw"
+    },
+    {
+      "word": "fox",
+      "translation": "лиса",
+      "folderId": "folder_mwth03t2_gt4rw"
+    },
+    {
+      "word": "snake",
+      "translation": "змея",
+      "folderId": "folder_mwth03t2_gt4rw"
+    },
+    {
+      "word": "lizard",
+      "translation": "ящерица",
+      "folderId": "folder_mwth03t2_gt4rw"
+    },
+    {
+      "word": "cow",
+      "translation": "корова",
+      "folderId": "folder_mwth1sbb_uflti"
+    },
+    {
+      "word": "bull",
+      "translation": "бык",
+      "folderId": "folder_mwth1sbb_uflti"
+    },
+    {
+      "word": "calf",
+      "translation": "теленок",
+      "folderId": "folder_mwth1sbb_uflti"
+    },
+    {
+      "word": "sheep",
+      "translation": "овца, овцы",
+      "folderId": "folder_mwth1sbb_uflti"
+    },
+    {
+      "word": "lamb",
+      "translation": "ягненок, барашек",
+      "folderId": "folder_mwth1sbb_uflti"
+    },
+    {
+      "word": "goat",
+      "translation": "коза",
+      "folderId": "folder_mwth1sbb_uflti"
+    },
+    {
+      "word": "pig",
+      "translation": "свинья",
+      "folderId": "folder_mwth1sbb_uflti"
+    },
+    {
+      "word": "piglet",
+      "translation": "поросенок",
+      "folderId": "folder_mwth1sbb_uflti"
+    },
+    {
+      "word": "chicken",
+      "translation": "курица (общее название)",
+      "folderId": "folder_mwth1sbb_uflti"
+    },
+    {
+      "word": "hen",
+      "translation": "курица",
+      "folderId": "folder_mwth1sbb_uflti"
+    },
+    {
+      "word": "rooster",
+      "translation": "петух",
+      "folderId": "folder_mwth1sbb_uflti"
+    },
+    {
+      "word": "chick",
+      "translation": "цыпленок, птенец",
+      "folderId": "folder_mwth1sbb_uflti"
+    },
+    {
+      "word": "duck",
+      "translation": "утка",
+      "folderId": "folder_mwth1sbb_uflti"
+    },
+    {
+      "word": "goose",
+      "translation": "гусь",
+      "folderId": "folder_mwth1sbb_uflti"
+    },
+    {
+      "word": "turkey",
+      "translation": "индейка",
+      "folderId": "folder_mwth1sbb_uflti"
+    },
+    {
+      "word": "horse",
+      "translation": "лошадь",
+      "folderId": "folder_mwth1sbb_uflti"
+    },
+    {
+      "word": "foal",
+      "translation": "жеребенок",
+      "folderId": "folder_mwth1sbb_uflti"
+    },
+    {
+      "word": "donkey",
+      "translation": "осел",
+      "folderId": "folder_mwth1sbb_uflti"
+    },
+    {
+      "word": "rabbit",
+      "translation": "кролик",
+      "folderId": "folder_mwth1sbb_uflti"
+    },
+    {
+      "word": "Say",
+      "translation": "Сказать",
+      "folderId": "folder_mwth52uz_q42gg"
+    },
+    {
+      "word": "Tell",
+      "translation": "Рассказать",
+      "folderId": "folder_mwth52uz_q42gg"
+    },
+    {
+      "word": "Speak",
+      "translation": "Говорить",
+      "folderId": "folder_mwth52uz_q42gg"
+    },
+    {
+      "word": "Ask",
+      "translation": "Спрашивать",
+      "folderId": "folder_mwth52uz_q42gg"
+    },
+    {
+      "word": "Answer",
+      "translation": "Отвечать",
+      "folderId": "folder_mwth52uz_q42gg"
+    },
+    {
+      "word": "Read",
+      "translation": "Читать",
+      "folderId": "folder_mwth52uz_q42gg"
+    },
+    {
+      "word": "Write",
+      "translation": "Писать",
+      "folderId": "folder_mwth52uz_q42gg"
+    },
+    {
+      "word": "Play",
+      "translation": "Играть",
+      "folderId": "folder_mwth52uz_q42gg"
+    },
+    {
+      "word": "Work",
+      "translation": "Работать",
+      "folderId": "folder_mwth52uz_q42gg"
+    },
+    {
+      "word": "Learn",
+      "translation": "Учиться",
+      "folderId": "folder_mwth52uz_q42gg"
+    },
+    {
+      "word": "Large",
+      "translation": "Крупный",
+      "folderId": "folder_mwth5woz_gqh39"
+    },
+    {
+      "word": "Little",
+      "translation": "Маленький",
+      "folderId": "folder_mwth5woz_gqh39"
+    },
+    {
+      "word": "Long",
+      "translation": "Длинный",
+      "folderId": "folder_mwth5woz_gqh39"
+    },
+    {
+      "word": "New",
+      "translation": "Новый",
+      "folderId": "folder_mwth5woz_gqh39"
+    },
+    {
+      "word": "Old",
+      "translation": "Старый",
+      "folderId": "folder_mwth5woz_gqh39"
+    },
+    {
+      "word": "Young",
+      "translation": "Молодой",
+      "folderId": "folder_mwth5woz_gqh39"
+    },
+    {
+      "word": "Bad",
+      "translation": "Плохой",
+      "folderId": "folder_mwth5woz_gqh39"
+    },
+    {
+      "word": "Nice",
+      "translation": "Приятный / милый",
+      "folderId": "folder_mwth5woz_gqh39"
+    },
+    {
+      "word": "Ugly",
+      "translation": "Некрасивый",
+      "folderId": "folder_mwth5woz_gqh39"
+    },
+    {
+      "word": "Happy",
+      "translation": "Счастливый",
+      "folderId": "folder_mwth5woz_gqh39"
+    },
+    {
+      "word": "Sad",
+      "translation": "Грустный",
+      "folderId": "folder_mwth5woz_gqh39"
+    },
+    {
+      "word": "Angry",
+      "translation": "Злой",
+      "folderId": "folder_mwth5woz_gqh39"
+    },
+    {
+      "word": "Kind",
+      "translation": "Добрый",
+      "folderId": "folder_mwth5woz_gqh39"
+    },
+    {
+      "word": "Hot",
+      "translation": "Горячий",
+      "folderId": "folder_mwth5woz_gqh39"
+    },
+    {
+      "word": "Cold",
+      "translation": "Холодный",
+      "folderId": "folder_mwth5woz_gqh39"
+    },
+    {
+      "word": "Warm",
+      "translation": "Тёплый",
+      "folderId": "folder_mwth5woz_gqh39"
+    },
+    {
+      "word": "Cool",
+      "translation": "Прохладный / классный",
+      "folderId": "folder_mwth5woz_gqh39"
+    },
+    {
+      "word": "Easy",
+      "translation": "Лёгкий / простой",
+      "folderId": "folder_mwth5woz_gqh39"
+    },
+    {
+      "word": "Difficult",
+      "translation": "Сложный",
+      "folderId": "folder_mwth5woz_gqh39"
+    },
+    {
+      "word": "Weak",
+      "translation": "Слабый",
+      "folderId": "folder_mwth5woz_gqh39"
+    },
+    {
+      "word": "eleven",
+      "translation": "одиннадцать",
+      "folderId": "folder_mwtng36s_bniep"
+    },
+    {
+      "word": "twelve",
+      "translation": "двенадцать (12)",
+      "folderId": "folder_mwtng36s_bniep"
+    },
+    {
+      "word": "thirteen",
+      "translation": "тринадцать (13)",
+      "folderId": "folder_mwtng36s_bniep"
+    },
+    {
+      "word": "fourteen",
+      "translation": "четырнадцать (14)",
+      "folderId": "folder_mwtng36s_bniep"
+    },
+    {
+      "word": "fifteen",
+      "translation": "пятнадцать (15)",
+      "folderId": "folder_mwtng36s_bniep"
+    },
+    {
+      "word": "sixteen",
+      "translation": "шестнадцать (16)",
+      "folderId": "folder_mwtng36s_bniep"
+    },
+    {
+      "word": "seventeen",
+      "translation": "семнадцать (17)",
+      "folderId": "folder_mwtng36s_bniep"
+    },
+    {
+      "word": "eighteen",
+      "translation": "восемнадцать (18)",
+      "folderId": "folder_mwtng36s_bniep"
+    },
+    {
+      "word": "nineteen",
+      "translation": "девятнадцать (19)",
+      "folderId": "folder_mwtng36s_bniep"
+    },
+    {
+      "word": "twenty",
+      "translation": "двадцать (20)",
+      "folderId": "folder_mwtng36s_bniep"
+    },
+    {
+      "word": "thirty",
+      "translation": "тридцать (30)",
+      "folderId": "folder_mwtng36s_bniep"
+    },
+    {
+      "word": "forty",
+      "translation": "сорок (40)",
+      "folderId": "folder_mwtng36s_bniep"
+    },
+    {
+      "word": "fifty",
+      "translation": "пятьдесят (50)",
+      "folderId": "folder_mwtng36s_bniep"
+    },
+    {
+      "word": "sixty",
+      "translation": "шестьдесят (60)",
+      "folderId": "folder_mwtng36s_bniep"
+    },
+    {
+      "word": "seventy",
+      "translation": "семьдесят (70)",
+      "folderId": "folder_mwtng36s_bniep"
+    },
+    {
+      "word": "eighty",
+      "translation": "восемьдесят (80)",
+      "folderId": "folder_mwtng36s_bniep"
+    },
+    {
+      "word": "ninety",
+      "translation": "девяносто (90)",
+      "folderId": "folder_mwtng36s_bniep"
+    },
+    {
+      "word": "hundred",
+      "translation": "сто (100)",
+      "folderId": "folder_mwtng36s_bniep"
+    },
+    {
+      "word": "Cook",
+      "translation": "Готувати",
+      "folderId": "folder_mwth52uz_q42gg"
+    },
+    {
+      "word": "Count",
+      "translation": "Рахувати",
+      "folderId": "folder_mwth52uz_q42gg"
+    },
+    {
+      "word": "Visit",
+      "translation": "Посещать",
+      "folderId": "folder_mwth52uz_q42gg"
+    }
+  ]
+}
