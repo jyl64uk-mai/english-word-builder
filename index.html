@@ -1049,7 +1049,13 @@ body[data-theme="dark"] #page-library .wb-library-item details[open]{background:
 </style><style id="ga-stage35-style">
 .ga-picker-overlay{position:fixed;inset:0;background:#17110bc9;z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px}.ga-picker-panel{background:#fff1cf;color:#382311;border:3px solid #8d5c30;border-radius:16px;max-width:520px;width:100%;max-height:85vh;overflow:auto;padding:18px;box-shadow:0 15px 40px #0007}.ga-picker-list{max-height:48vh;overflow:auto;display:grid;gap:8px;margin:12px 0}.ga-picker-row{display:flex;gap:10px;align-items:center;padding:9px;border:1px solid #c5a36c;border-radius:8px}.ga-picker-row input{width:20px;height:20px}.ga-picker-actions,.ga-transform-toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.ga-picker-trigger{margin:10px 0;padding:12px 18px}.ga-token-selected{outline:3px solid #8655f0!important;background:#f7d77a!important}.ga-inline-editor{padding:14px;border:2px solid #c39b5b;border-radius:12px;display:flex;flex-wrap:wrap;gap:7px}.ga-transform-toolbar button{min-height:40px}.ga-gap-input{min-width:110px;max-width:170px;font-size:inherit;padding:5px}.ga-gap-slot{font-size:inherit;min-width:120px}
 </style>
-</head>
+<style id="wb-p1-navigation-consistency">
+/* P1: shared navigation control rhythm; keep the established pixel-art palette. */
+#page-training .wb-page-back-row,#page-sentences .wb-page-back-row,#page-grammar-academy .wb-page-back-row{margin:0 0 12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.wb-page-back,.adventure-return,.adventure-return-row button,#trainingHomeReturn,#matchHomeReturn{min-height:42px;max-width:100%;padding:9px 14px;line-height:1.25;white-space:normal;text-align:center;overflow-wrap:anywhere}
+.wb-page-back:focus-visible,.adventure-return:focus-visible,#trainingHomeReturn:focus-visible,#matchHomeReturn:focus-visible{outline:3px solid #236dc9;outline-offset:3px}
+@media(max-width:480px){.wb-page-back,.adventure-return,#trainingHomeReturn,#matchHomeReturn{font-size:14px;min-height:44px}}
+</style></head>
 <body><main class="app-shell">
 <div class="app-header"><div><div class="brand-kicker">LEARN • MINE • BUILD • EXPLORE</div><h1>Minecraft English Adventure</h1></div><button aria-label="Увімкнути темну тему" class="theme-toggle" id="themeToggle" title="Змінити тему" type="button">🌙</button></div>
 <div class="page-host">
@@ -1380,11 +1386,57 @@ function playCelebrationSound(tier){
  setTimeout(()=>ctx.close().catch(()=>{}),1600);
  }catch(e){console.warn('Celebration audio unavailable',e)}
 }
-let gaLeaveApproved=false;
-function showPage(name){
- if(name!=='grammar-academy'&&name!=='results'&&!gaLeaveApproved&&WB_TRAINING_CORE.get('grammar')?.status==='active'&&document.querySelector('[data-page="grammar-academy"]')?.classList.contains('active')){
-  confirmTrainingLeave(()=>{gaLeaveApproved=true;try{WB_TRAINING_CORE.cancel?.('grammar');showPage(name)}finally{gaLeaveApproved=false}});return;
+// WB navigation foundation: top-level route history only. Nested flows migrate separately.
+const WB_NAV=(()=>{
+ const history=[];
+ let current={page:document.querySelector('.app-page.active')?.dataset.page||'home',context:{},scrollY:0};
+ let restoring=false;
+ const cloneContext=value=>{try{return JSON.parse(JSON.stringify(value||{}))}catch{return {}}};
+ function record(page,context={}){
+  if(restoring)return;
+  if(current.page===page){current.context=cloneContext(context);return;}
+  current.scrollY=window.scrollY||0;
+  history.push({...current,context:cloneContext(current.context)});
+  if(history.length>80)history.shift();
+  current={page,context:cloneContext(context),scrollY:0};
  }
+ function navigate(page,context={}){showPage(page,context)}
+ function replace(page,context={}){
+  restoring=true;
+  try{showPage(page,context);current={page,context:cloneContext(context),scrollY:0}}finally{restoring=false}
+ }
+ function back(){
+  // Never consume history before an active exercise has been explicitly released.
+  if(typeof isTrainingInProgress==='function'&&isTrainingInProgress()){
+   confirmTrainingLeave(()=>{
+    // Capture the destination before a finalizer opens Results.
+    const target=history.pop()||{page:'home',context:{},scrollY:0};
+    if(document.querySelector('.app-page.active')?.dataset.page==='grammar-academy'&&typeof gaFinishPartial==='function'&&typeof gaFinished!=='undefined'&&!gaFinished)gaFinishPartial();
+    if(window.matchingTrainer?.inProgress())window.matchingTrainer.abandon();
+    gaLeaveApproved=true;
+    try{replace(target.page,target.context);current=target;requestAnimationFrame(()=>window.scrollTo(0,target.scrollY||0))}finally{gaLeaveApproved=false}
+   });
+   return;
+  }
+  performBack();
+ }
+ function performBack(){
+  if(!history.length){replace('home');return}
+  const target=history.pop();
+  restoring=true;
+  try{showPage(target.page,target.context);current=target;requestAnimationFrame(()=>window.scrollTo(0,target.scrollY||0))}
+  finally{restoring=false}
+ }
+ return {get history(){return history.map(x=>({...x,context:cloneContext(x.context)}))},navigate,back,replace,record,get current(){return {...current,context:cloneContext(current.context)}}};
+})();
+window.WB_NAV=WB_NAV;
+let gaLeaveApproved=false;
+function showPage(name,context={}){
+ if(name!=='grammar-academy'&&name!=='results'&&!gaLeaveApproved&&WB_TRAINING_CORE.get('grammar')?.status==='active'&&document.querySelector('[data-page="grammar-academy"]')?.classList.contains('active')){
+  confirmTrainingLeave(()=>{gaLeaveApproved=true;try{if(typeof gaFinishPartial==='function')gaFinishPartial();showPage(name)}finally{gaLeaveApproved=false}});return;
+ }
+ if(!document.querySelector('.app-page[data-page="'+name+'"]'))return;
+ WB_NAV.record(name,context);
  document.querySelectorAll('.app-page').forEach(p=>p.classList.toggle('active',p.dataset.page===name));document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.go===name));if(name==='results')renderUnifiedResults('overall');window.scrollTo({top:0,behavior:'smooth'});}
 // Intercept bottom navigation before existing click handlers can interrupt an unfinished game.
 let trainingNavApproved=false;
@@ -1425,7 +1477,7 @@ document.querySelectorAll('.bottom-nav .nav-item').forEach(button=>{
   event.preventDefault();event.stopImmediatePropagation();
   confirmTrainingLeave(()=>{
    trainingNavApproved=true;
-   try{if(typeof gaSessionId!=='undefined'&&gaSessionId&&typeof gaFinished!=='undefined'&&!gaFinished)gaFinished=true;button.click();}finally{trainingNavApproved=false;}
+   try{if(document.querySelector('.app-page.active')?.dataset.page==='grammar-academy'&&typeof gaFinishPartial==='function'&&typeof gaFinished!=='undefined'&&!gaFinished)gaFinishPartial();if(window.matchingTrainer?.inProgress())window.matchingTrainer.abandon();button.click();}finally{trainingNavApproved=false;}
   });
  },true);
 });
@@ -2047,7 +2099,11 @@ $('openInventory')?.addEventListener('click',setupMobInventory);
  let snapshot=null,lastFocus=null;
  const update=()=>{
   const chosen=folders.filter(f=>selectedTrainingFolders.has(f.id));
-  summary.textContent=chosen.length?`${chosen.length} папок · ${chosen.map(f=>f.name).join(', ')}`:'Папки не обрано';
+  // The default all-folders selection is not a custom selection.
+  const explicit=chosen.length>0&&chosen.length<folders.length;
+  const count=explicit?chosen.length:folders.length;
+  const names=chosen.slice(0,3).map(f=>f.name).join(', ');
+  summary.textContent=explicit?`${count} папок · ${names}${chosen.length>3?', ...':''}`:`${count} папок`;
  };
  const close=(commit)=>{
   if(!commit&&snapshot){selectedTrainingFolders.clear();snapshot.forEach(id=>selectedTrainingFolders.add(id));saveTrainingFolderSelection();renderTrainingFolderCards();updateTrainingFolderStatus();}
@@ -2180,8 +2236,8 @@ byId('matchNext').addEventListener('click',()=>{state.round++;nextRound();});
 byId('matchReplay').addEventListener('click',()=>start(state.originalWords));
 byId('matchLearningReplay').addEventListener('click',()=>{const bad=new Set(state.results.filter(x=>!x.firstTry).map(x=>norm(x.word)));start(state.originalWords.filter(x=>bad.has(norm(x.word))));});
 byId('matchSettings').addEventListener('click',()=>{screen('Setup');renderMatchFolders();});
-byId('matchQuit').addEventListener('click',()=>{confirmTrainingLeave(()=>{state.done=true;screen('Setup');renderMatchFolders();});});
-window.matchingTrainer={inProgress:()=>!state.done&&document.querySelector('.app-page.active')?.dataset.page==='matching',abandon:()=>{state.done=true;},open,replaySaved:(saved,learning)=>{
+byId('matchQuit').addEventListener('click',()=>{confirmTrainingLeave(()=>{if(state.results.length)finish();else state.done=true;screen('Setup');renderMatchFolders();});});
+window.matchingTrainer={inProgress:()=>!state.done&&document.querySelector('.app-page.active')?.dataset.page==='matching',abandon:()=>{if(!state.done){if(state.results.length)finish();else state.done=true;}},open,replaySaved:(saved,learning)=>{
  const source=(saved.results||[]).filter(r=>!learning||!r.firstTry).map(r=>vocab.find(w=>norm(w.word)===norm(r.word)&&norm(w.translation)===norm(r.translation))).filter(Boolean);
  if(!source.length)return;
  state.done=true;state.selectedFolders=new Set(saved.settings?.folderIds||source.map(x=>x.folderId));renderMatchFolders();
@@ -2861,7 +2917,11 @@ let gaPracticeOrigin=null;
 function gaOpenPracticeForTopic(id){const topic=TOPICS.find(t=>t.id===id);if(!topic)return;gaPracticeOrigin=id;gaRegion=topic.region;gaSelectedTopics=new Set([id]);gaPracticeTab=true;gaMap()}
 function gaReturnToTopic(){const id=gaPracticeOrigin;gaPracticeOrigin=null;gaPracticeTab=false;if(id)openTopic(id);else gaMap()}
 let gaPracticeTab=false;
-function gaMap(){current=null;mission=null;area.innerHTML='<h2>🗺️ Академія граматики</h2><p>Обери одну з чотирьох земель. У кожній можна тренувати всі теми або декілька вибраних.</p><div class="ga-main-tabs" id="ga-main-tabs" role="tablist" aria-label="Розділи Академії"></div><div id="ga-region-view"></div>';const tabs=document.getElementById('ga-main-tabs');gaGroups.forEach(g=>{const b=btn(g.label,()=>{gaRegion=g.id;gaPracticeTab=false;gaPracticeOrigin=null;gaMap()},gaRegion===g.id?'ga-active':'');b.setAttribute('role','tab');b.setAttribute('aria-selected',String(gaRegion===g.id));tabs.append(b)});
+function gaMap(){
+ if(typeof gaFinished!=='undefined'&&!gaFinished&&WB_TRAINING_CORE.get('grammar')?.status==='active'){
+  confirmTrainingLeave(()=>{gaFinishPartial();gaMap()});return;
+ }
+ current=null;mission=null;area.innerHTML='<h2>🗺️ Академія граматики</h2><p>Обери одну з чотирьох земель. У кожній можна тренувати всі теми або декілька вибраних.</p><div class="ga-main-tabs" id="ga-main-tabs" role="tablist" aria-label="Розділи Академії"></div><div id="ga-region-view"></div>';const tabs=document.getElementById('ga-main-tabs');gaGroups.forEach(g=>{const b=btn(g.label,()=>{gaRegion=g.id;gaPracticeTab=false;gaPracticeOrigin=null;gaMap()},gaRegion===g.id?'ga-active':'');b.setAttribute('role','tab');b.setAttribute('aria-selected',String(gaRegion===g.id));tabs.append(b)});
  const practiceTab=btn('🎯 Спільне тренування',()=>{gaPracticeOrigin=null;gaPracticeTab=true;gaMap()},gaPracticeTab?'ga-active':'');
  practiceTab.setAttribute('role','tab');practiceTab.setAttribute('aria-selected',String(gaPracticeTab));tabs.append(practiceTab);
  const view=document.getElementById('ga-region-view');
@@ -3084,7 +3144,7 @@ function gaListeningQuestion(){
  let attempts=0,done=false;
  const play=rate=>{if(!audioSupported){feedback.textContent='Озвучування недоступне у цьому браузері. Спробуй Chrome або Edge.';return}
   try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(x.audioSentence);u.lang='en-GB';u.rate=rate;u.onerror=()=>{if(!done)feedback.textContent='Не вдалося відтворити аудіо. Можна повторити або повернутися до налаштувань.'};speechSynthesis.speak(u)}catch{feedback.textContent='Не вдалося відтворити аудіо.'}};
- audio.append(btn('🔊 Прослухати',()=>play(0.9)),btn('🐢 Повільно',()=>play(0.7)),btn('← Вийти',()=>{try{speechSynthesis.cancel()}catch{}gaFinished=true;gaMap()}));
+ audio.append(btn('🔊 Прослухати',()=>play(0.9)),btn('🐢 Повільно',()=>play(0.7)),btn('← Вийти',()=>{try{speechSynthesis.cancel()}catch{}confirmTrainingLeave(()=>{gaFinishPartial();gaMap()})}));
  if(!audioSupported){feedback.textContent='Цей браузер не підтримує озвучування. Тренування недоступне.';next.append(btn('← До налаштувань',()=>gaMap()));return}
  const norm=t=>String(t||'').trim().toLowerCase().replace(/[.,!?;:]+$/,'').replace(/\s+/g,' ');
  function submit(value){if(done)return;attempts++;const ok=norm(value)===norm(x.audioSentence);WB_TRAINING_CORE.attempt('grammar',x.id,String(value),ok);
@@ -3333,6 +3393,17 @@ function gaG4Question(){
   }
 }
 let gaSessionId=null,gaFinished=false,gaLastRecord=null,gaReviewIds=null;
+function gaFinishPartial(){
+ if(gaFinished||!gaSessionId||WB_TRAINING_CORE.get('grammar')?.status!=='active')return false;
+ gaFinished=true;
+ const record={id:gaSessionId,date:new Date().toISOString(),context:gaContext,correct:gaCorrect,total:gaQueue.length,firstTry:gaFirst,points:gaEarned,results:gaRecords.slice(),interrupted:true,completed:gaRecords.length};
+ gaLastRecord=record;
+ gaLearningApplyResults(record.results);
+ WB_TRAINING_CORE.finish('grammar',record);
+ WB_PROGRESS_V2.saveLegacy('wordbuilder_grammar_sessions_v2',record,150);
+ WB_PROGRESS_V2.grantOnce(record.id,record.points,'sentence');
+ return true;
+}
 function gaFinish(){if(gaFinished)return;gaFinished=true;const record={id:gaSessionId||'ga-session-'+Date.now(),date:new Date().toISOString(),context:gaContext,correct:gaCorrect,total:gaQueue.length,firstTry:gaFirst,points:gaEarned,results:gaRecords};const key='wordbuilder_grammar_sessions_v2';let sessions=[];try{sessions=JSON.parse(appStorage.getItem(key)||'[]');if(!Array.isArray(sessions))sessions=[]}catch{}gaLastRecord=record;gaLearningApplyResults(record.results);WB_TRAINING_CORE.finish('grammar',record);WB_PROGRESS_V2.saveLegacy(key,record,150);WB_PROGRESS_V2.grantOnce(record.id,gaEarned,'sentence');showPage('results');renderUnifiedResults('overall');WB_PROGRESS_V2.showResults();document.querySelector('[data-results-tab="grammar"]')?.click();gaR4ResultPanel(record);showTrainingReward(record.points,gaQueue.reduce((sum,exercise)=>sum+2*(Number(exercise.difficulty)||1),0));}
 
 // Stage 7: replay and spaced review use the existing exercise IDs and repository.
@@ -3514,7 +3585,7 @@ const home=document.querySelector('#page-home .adventure-quests');if(home){const
 </script>
 <script id="wb-secondary-back-navigation">
 (()=>{const dictionary=document.getElementById('page-dictionary');dictionary?.querySelector('[data-return="library-words"]')?.addEventListener('click',()=>{showPage('library');document.querySelector('[data-lib="words"]')?.click()});
-const secondary=['training','sentences','sentence-builder','grammar-academy'];for(const id of secondary){const page=document.getElementById('page-'+id);if(!page||page.querySelector('.wb-page-back-row'))continue;const row=document.createElement('div');row.className='wb-page-back-row';const button=document.createElement('button');button.type='button';button.className='wb-page-back';button.textContent='← Назад на Головну';button.addEventListener('click',()=>showPage('home'));row.append(button);page.prepend(row)}
+const secondary=['training','sentences','sentence-builder','grammar-academy'];for(const id of secondary){const page=document.getElementById('page-'+id);if(!page||page.querySelector('.wb-page-back-row'))continue;const row=document.createElement('div');row.className='wb-page-back-row';const button=document.createElement('button');button.type='button';button.className='wb-page-back';button.textContent='← Назад';button.setAttribute('aria-label','Повернутися на попередній екран');button.addEventListener('click',()=>WB_NAV.back());row.append(button);page.prepend(row)}
 })();
 </script>
 <style id="grammar-hub-2026-style">
