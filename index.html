@@ -1419,7 +1419,65 @@ body[data-theme="dark"] #page-sentence-training,body.dark #page-sentence-trainin
 #page-sentence-training #v2-check.v2-next-ready{background:#526b47!important;color:#fff!important;border-color:#30482f!important}
 body[data-theme="dark"] #page-sentence-training #v2-answer .v2-slot{background:#544c3c!important;color:#fff0cf!important;border-color:#a88a60!important}
 body[data-theme="dark"] #page-sentence-training #v2-answer .v2-slot.v2-wrong{background:#9b3131!important;border-color:#ff6262!important}
-</style></head>
+</style>
+<style id="wb-fixed-bottom-nav-final">
+body{padding-bottom:0!important}
+
+/* Fixed Minecraft navigation: outside the clipped app shell and anchored to the viewport. */
+main.app-shell{
+  /* Нижнее меню закреплено поверх окна — пустое место под ним не резервируем. */
+  padding-bottom:12px!important;
+}
+.bottom-nav{
+  position:fixed!important;
+  left:50%!important;
+  right:auto!important;
+  bottom:0!important;
+  top:auto!important;
+  transform:translateX(-50%)!important;
+  display:grid!important;
+  grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  justify-content:stretch!important;
+  width:min(580px,100vw)!important;
+  max-width:580px!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:7px 5px max(8px,env(safe-area-inset-bottom, 0px))!important;
+  box-sizing:border-box!important;
+  gap:3px!important;
+  border:4px solid #2d211b!important;
+  border-bottom:0!important;
+  border-radius:8px 8px 0 0!important;
+  background:#65432d!important;
+  box-shadow:0 -5px 18px #0004,inset 0 4px #a5794a!important;
+  z-index:1000!important;
+}
+.bottom-nav>.nav-item{
+  display:flex!important;
+  min-width:0!important;
+  width:100%!important;
+  max-width:none!important;
+  margin:0!important;
+  padding:7px 1px!important;
+  box-sizing:border-box!important;
+  align-items:center!important;
+  justify-content:center!important;
+}
+.bottom-nav .nav-item small{
+  font-size:clamp(8px,2.1vw,11px)!important;
+  line-height:1.1!important;
+  white-space:nowrap!important;
+}
+@media(max-width:560px){
+  main.app-shell{padding-bottom:8px!important}
+  .bottom-nav{width:100vw!important;padding-left:4px!important;padding-right:4px!important;gap:2px!important;border-left:0!important;border-right:0!important;border-radius:0!important}
+  .bottom-nav>.nav-item{padding:6px 1px!important}
+}
+@media(max-width:360px){
+  .bottom-nav .nav-item small{font-size:8px!important;letter-spacing:-.035em!important}
+}
+</style>
+</head>
 <body><main class="app-shell">
 <div class="app-header"><div><div class="brand-kicker">LEARN • MINE • BUILD • EXPLORE</div><h1>Minecraft English Adventure</h1></div><button aria-label="Увімкнути темну тему" class="theme-toggle" id="themeToggle" title="Змінити тему" type="button">🌙</button></div>
 <div class="page-host">
@@ -1576,13 +1634,14 @@ school — школа" style="width:100%;height:110px;padding:10px;border:1px so
 <label>Переклад українською<input name="translation" maxlength="500" placeholder="Переклад правильного речення"></label>
  <p class="small muted">Для вправ із вибором додай щонайменше два варіанти, включно з правильною відповіддю. Для складання з блоків варіанти не потрібні.</p>
  </div><label>Рівень<select name="level"><option value="0">Без рівня</option><option value="1">L1</option><option value="2">L2</option><option value="3">L3</option></select></label><label>Пояснення / переклад<textarea name="detail" maxlength="4000" rows="3"></textarea></label><label>Варіанти (кожен з нового рядка)<textarea name="options" rows="4"></textarea></label><label>Правильна відповідь<input name="answer" maxlength="500"></label><div class="wb-r5-actions"><button type="submit">Зберегти</button><button type="button" id="wb-r5-preview">Переглянути</button><button type="button" id="wb-r5-cancel">Закрити</button></div><pre id="wb-r5-preview-output"></pre></form></div></div></section>
+</main>
 <nav aria-label="Основна навігація" class="bottom-nav">
 <button class="nav-item active" data-go="home" type="button"><span aria-hidden="true" class="mc-nav-icon">🧭</span><small>Головна</small></button><button type="button" class="nav-item" data-go="grammar-academy"><span aria-hidden="true">📖</span><small>Граматика</small></button>
 
 <button class="nav-item" data-go="more" type="button"><span class="mc-nav-icon" aria-hidden="true">📦</span><small>Верстак</small></button>
 <button class="nav-item" data-go="results" type="button"><span aria-hidden="true" class="mc-nav-icon">🗺️</span><small>Досягнення</small></button>
 </nav>
-</main>
+
 <div aria-labelledby="modalTitle" aria-modal="true" class="modal-backdrop hidden" id="actionModal" role="dialog">
 <div class="modal-card">
 <h3 id="modalTitle"></h3>
@@ -4229,21 +4288,6 @@ body[data-theme="dark"] #page-more #wb-full-backup{background:#435b42!important;
 /* Five visible destinations fill the full Minecraft background width. */
 .bottom-nav{grid-template-columns:repeat(5,minmax(0,1fr))!important;justify-content:stretch!important}
 .bottom-nav .nav-item{min-width:0!important;width:100%!important;max-width:none!important}
-</style>
-<style id="mc-nav-in-shell-fix">
-/* Navigation belongs to the brown Minecraft app panel, not the viewport. */
-main.app-shell{padding-bottom:12px!important}
-main.app-shell>.bottom-nav{
- position:relative!important;inset:auto!important;left:auto!important;right:auto!important;bottom:auto!important;
- transform:none!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
- width:100%!important;max-width:100%!important;min-width:0!important;
- margin:12px 0 0!important;padding:8px 5px!important;gap:3px!important;
- box-sizing:border-box!important;border:2px solid #493322!important;border-radius:4px!important;
- background:#76533e!important;box-shadow:inset 0 2px #987257!important;
- z-index:1!important;
-}
-main.app-shell>.bottom-nav>.nav-item{min-width:0!important;width:100%!important;max-width:none!important;margin:0!important}
-@media(max-width:560px){main.app-shell{padding-bottom:10px!important}main.app-shell>.bottom-nav{padding:6px 3px!important;gap:2px!important}}
 </style>
 <style id="mc-parchment-panels-final">
 /* One light-mode parchment surface for Achievements and Workbench panels. */
