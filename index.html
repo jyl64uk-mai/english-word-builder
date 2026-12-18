@@ -1055,6 +1055,370 @@ body[data-theme="dark"] #page-library .wb-library-item details[open]{background:
 .wb-page-back,.adventure-return,.adventure-return-row button,#trainingHomeReturn,#matchHomeReturn{min-height:42px;max-width:100%;padding:9px 14px;line-height:1.25;white-space:normal;text-align:center;overflow-wrap:anywhere}
 .wb-page-back:focus-visible,.adventure-return:focus-visible,#trainingHomeReturn:focus-visible,#matchHomeReturn:focus-visible{outline:3px solid #236dc9;outline-offset:3px}
 @media(max-width:480px){.wb-page-back,.adventure-return,#trainingHomeReturn,#matchHomeReturn{font-size:14px;min-height:44px}}
+</style>
+<style id="wb-p1-unified-release">
+/* P1 visual system. Non-destructive overrides: no changes to training data or rewards. */
+:root{--wb-panel:#f0dbb3;--wb-ink:#322514;--wb-edge:#6c4b2e;--wb-raised:#f7e7c5;--wb-muted:#65543f;--wb-focus:#155bd1;--wb-gap:12px}
+body[data-theme="dark"]{--wb-panel:#293b32;--wb-ink:#f7f2dc;--wb-edge:#a1ae81;--wb-raised:#354a3d;--wb-muted:#d0d7bf;--wb-focus:#ffd96c}
+/* Unified input and action rhythm, scoped to the app shell. */
+.page-host .app-page{min-width:0;overflow-wrap:break-word}
+.page-host .app-page button,.page-host .app-page select,.page-host .app-page input,.page-host .app-page textarea{font:inherit;max-width:100%}
+.page-host .app-page button{min-height:40px;line-height:1.25;touch-action:manipulation}
+.page-host .app-page :is(button,select,input,textarea):focus-visible,.bottom-nav button:focus-visible,.theme-toggle:focus-visible{outline:3px solid var(--wb-focus)!important;outline-offset:3px!important}
+.page-host .app-page :is(button,select,input,textarea):disabled{cursor:not-allowed;opacity:.65}
+.page-host .app-page :is(h2,h3){overflow-wrap:anywhere}
+.page-host .app-page :is(.ga-wrap,.hub-training-wrap,.v2-card,.ga-card,.training-card,.word-folder-summary){min-width:0}
+/* A consistent pixel-edged frame around navigation icons, preserving their meaning. */
+.bottom-nav .nav-item>span:first-child{display:grid;place-items:center;min-width:26px;min-height:26px;margin:0 auto 3px;padding:2px;background:#e4c58a;border:2px solid #4b3523;box-shadow:inset 2px 2px #fff0c4,2px 2px #281c15;color:#302316;font-size:17px;line-height:1}
+.bottom-nav .nav-item.active>span:first-child{background:#b4d489;border-color:#365728;box-shadow:inset 2px 2px #e9f9d3,2px 2px #26361b}
+body[data-theme="dark"] .bottom-nav .nav-item>span:first-child{background:#526852;border-color:#c2cc9e;color:#fff5d6;box-shadow:inset 2px 2px #7f9976,2px 2px #121e18}
+body[data-theme="dark"] .bottom-nav .nav-item.active>span:first-child{background:#9fbf72;color:#182619}
+/* Theme-aware common shell surfaces, without overwriting exercise-specific feedback colors. */
+body[data-theme="dark"] .page-host :is(.word-folder-summary,.wb-page-back-row,.hub-training-wrap){color:var(--wb-ink)}
+body[data-theme="dark"] #chosenWordFolders{color:#302419!important}
+body[data-theme="dark"] #page-training :is(select,input,textarea),body[data-theme="dark"] #page-sentences :is(select,input,textarea),body[data-theme="dark"] #page-grammar-academy :is(select,input,textarea){background:#35473b;color:#f7f2dc;border-color:#a5b58b}
+body[data-theme="dark"] #page-training :is(select,input,textarea)::placeholder,body[data-theme="dark"] #page-grammar-academy :is(input,textarea)::placeholder{color:#c7d1be}
+body[data-theme="dark"] #page-grammar-academy .ga-wrap>h2,body[data-theme="dark"] #page-sentences .sentence-dashboard h2{color:#fff2cc}
+/* Compact selectors must never expand a card with long folder names. */
+#chosenWordFolders{display:block;min-width:0;max-width:100%;overflow-wrap:anywhere;line-height:1.5}
+/* Consistent feedback on press, respecting reduced-motion settings. */
+@media(prefers-reduced-motion:no-preference){.bottom-nav .nav-item,.page-host .app-page button{transition:filter .12s ease,transform .12s ease}.page-host .app-page button:active:not(:disabled){transform:translateY(1px)}}
+@media(max-width:480px){.page-host .app-page button{min-height:44px}.bottom-nav .nav-item>span:first-child{min-width:24px;min-height:24px;font-size:15px}.page-host .app-page :is(.ga-wrap,.hub-training-wrap){max-width:100%}}
+</style>
+<style id="wb-p1-01-02-fixes">
+/* P1-01: icons are inline vector assets, not platform-dependent emoji glyphs. */
+.wb-pixel-icon{display:inline-block;width:1.35em;height:1.35em;min-width:1.35em;vertical-align:middle;flex:none;image-rendering:pixelated}
+.folder-emoji .wb-pixel-icon{width:28px;height:28px;min-width:28px}
+.ga-training-tile-icon .wb-pixel-icon{width:28px;height:28px;min-width:28px}
+.sentence-topic-option>.wb-pixel-icon{width:22px;height:22px;display:block;margin-bottom:5px}
+#page-grammar-academy :is(h2,h3,h4)>.wb-pixel-icon{width:22px;height:22px;margin-right:5px}
+/* P1-02: readable foregrounds on both themes in folder/topic selectors. */
+body[data-theme="dark"] :is(#wordFolderPicker,#matchFolderPicker,#sentenceTopicPicker) .word-folder-picker-panel{color:#f7f2df!important;background:#28372e!important;border-color:#b9c59b!important}
+body[data-theme="dark"] :is(#wordFolderPicker,#matchFolderPicker,#sentenceTopicPicker) :is(h2,h3,p,.muted,.folder-choice-card strong,.folder-choice-card small){color:#f7f2df!important;text-shadow:none!important}
+body[data-theme="dark"] :is(#wordFolderPicker,#matchFolderPicker,#sentenceTopicPicker) .folder-choice-card{background:#405347!important;color:#f7f2df!important;border-color:#a5b597!important}
+body[data-theme="dark"] :is(#wordFolderPicker,#matchFolderPicker,#sentenceTopicPicker) .folder-choice-card.selected{background:#355b44!important;border-color:#c2e3a2!important}
+body[data-theme="dark"] :is(#wordFolderPicker,#matchFolderPicker,#sentenceTopicPicker) .folder-choice-card small{opacity:1!important}
+body[data-theme="dark"] #page-grammar-academy .ga-r1-settings :is(h3,h4,p,small,label){color:#f4f2e3!important;text-shadow:none!important}
+body[data-theme="dark"] #page-grammar-academy .ga-training-tile{background:#3c5545!important;color:#fff5e2!important;border-color:#a9b89a!important}
+body[data-theme="dark"] #page-grammar-academy .ga-training-tile[aria-pressed="true"]{background:#315b43!important;border-color:#a8e9a1!important}
+body[data-theme="dark"] #page-grammar-academy .ga-training-tile span{color:inherit!important}
+body[data-theme="dark"] #page-grammar-academy .ga-picker-trigger{color:#fff2d3!important;background:#4a614e!important;border-color:#b7c89c!important}
+body[data-theme="dark"] #page-grammar-academy #ga-shared-start:disabled{opacity:.72!important}
+</style><style id="ga-choice-prompt-separation">
+#page-grammar-academy .ga-choice-instruction{margin:12px 0;padding:12px 15px;background:#e9d5a9;border:2px solid #a68755;border-radius:10px;color:#332514}
+#page-grammar-academy .ga-choice-instruction .ga-instruction{margin:6px 0 0;font-size:clamp(16px,3.5vw,20px);font-weight:650;line-height:1.45}
+#page-grammar-academy .ga-choice-question{margin:16px 0}
+#page-grammar-academy .ga-choice-question .ga-task-prompt{margin:7px 0 0;padding:18px 16px;font-size:clamp(22px,4.6vw,31px);line-height:1.4}
+#page-grammar-academy .ga-choice-label{display:block;font-size:12px;font-weight:850;letter-spacing:.06em;text-transform:uppercase}
+body[data-theme="dark"] #page-grammar-academy .ga-choice-instruction{background:#3c5140;color:#f7f2df;border-color:#9cbb8a}
+body[data-theme="dark"] #page-grammar-academy .ga-choice-question .ga-task-prompt{background:#31453b;color:#fff5dc;border-color:#baa0e3}
+</style><style>
+/* Matching UI v2: shared interaction states, book translation icon, responsive grammar cards */
+.match-item.match-ore .match-object-ore{width:54px;height:48px;border:0;background:none;box-shadow:none;position:relative;transform:none}
+.match-item.match-ore .match-object-ore::before{content:"";position:absolute;inset:5px 3px 5px 3px;background:linear-gradient(90deg,#f6e9bf 0 45%,#765332 46% 54%,#f6e9bf 55%);border:4px solid #67452b;box-shadow:inset 4px 0 #cbb58b,inset -4px 0 #cbb58b,0 4px #3e3428;clip-path:polygon(0 0,45% 4%,50% 11%,55% 4%,100% 0,100% 100%,55% 94%,50% 100%,45% 94%,0 100%)}
+.match-item.match-ore .match-object-ore::after{content:"";position:absolute;left:12px;top:13px;width:12px;height:4px;background:#65a77b;box-shadow:0 8px #65a77b,24px 0 #65a77b,24px 8px #65a77b}
+.match-item.matched,.match-item.match-chest.matched,.match-item.match-ore.matched,.wb-match-card.matched{opacity:1!important;background:#9ce1aa!important;border:3px solid #187b45!important;color:#123d29!important;box-shadow:inset 0 0 0 2px #e1ffcf,0 4px 0 #165b36!important;cursor:default}
+.match-item.matched::after,.wb-match-card.matched::after{content:"✓";position:absolute;right:5px;top:4px;display:grid;place-items:center;width:28px;height:28px;background:#157d43;color:white;border:2px solid #f2ffe7;box-shadow:0 2px #0d4d2c;font-size:20px;font-weight:900;line-height:1}
+.match-item.matched .match-word-label{background:#e7ffe4!important;border-color:#3c9959!important;color:#12402a!important}
+.match-item.matched .match-object{filter:grayscale(.2)}
+.match-item.selected,.wb-match-card.selected{outline:4px solid #f3bf35!important;outline-offset:1px;box-shadow:0 0 0 3px #785321,0 4px 0 #533920!important;transform:translateY(-2px)}
+.match-item.wrong,.wb-match-card.wrong{animation:match-shake .28s;background:#f5c7bd!important}
+.wb-match-board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:stretch}
+.wb-match-board .ga-match-column{display:grid;grid-template-rows:auto repeat(4,minmax(0,1fr));gap:8px;min-width:0;align-content:start}
+.wb-match-board h4{font-size:clamp(12px,2.8vw,16px);line-height:1.25;margin:0 0 4px;padding:10px 5px;border:3px solid #63452c;border-radius:4px;background:#f1ddb0;color:#264330;text-align:center}
+.wb-match-board .wb-match-ua h4{background:#d5e6c8}
+.wb-match-card{position:relative;display:flex;align-items:center;justify-content:center;width:100%;min-width:0;min-height:112px;margin:0!important;padding:12px 9px!important;border:3px solid #65482f;border-bottom-width:6px;border-radius:4px;background:#eee1c3;color:#243b2b;font-size:clamp(13px,2.6vw,17px);font-weight:800;line-height:1.35;overflow-wrap:anywhere;white-space:normal;text-align:center!important;cursor:pointer;transition:background .16s,transform .16s,box-shadow .16s}
+.wb-match-translation{background:#e2ecd8;border-color:#526d54}
+.wb-match-card:focus-visible{outline:4px solid #f3bf35;outline-offset:2px}
+.wb-match-card:disabled{opacity:1}
+body[data-theme="dark"] .wb-match-card{background:#39463b;color:#f3edda;border-color:#9c8565}
+body[data-theme="dark"] .wb-match-translation{background:#344d40;border-color:#77977c}
+body[data-theme="dark"] .wb-match-board h4{background:#4b4638;color:#fff1d5}
+body[data-theme="dark"] .wb-match-board .wb-match-ua h4{background:#334c3a}
+body[data-theme="dark"] .wb-match-card.matched{background:#356c49!important;color:#f5ffed!important}
+@media(max-width:600px){.wb-match-board{gap:7px}.wb-match-board .ga-match-column{gap:7px}.wb-match-card{min-height:125px;padding:9px 5px!important;font-size:clamp(12px,3.15vw,15px)}.wb-match-board h4{font-size:12px;padding:8px 2px}}
+@media(prefers-reduced-motion:reduce){.wb-match-card{transition:none}.wb-match-card.wrong{animation:none}}
+</style><style>
+/* Matching v2.1: fixed-size equal slots, distinct language surfaces */
+.wb-match-board{width:100%;max-width:100%;box-sizing:border-box;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;overflow:visible}
+.wb-match-board .ga-match-column{min-width:0;width:100%;grid-template-rows:66px repeat(4,174px);gap:8px}
+.wb-match-board h4{box-sizing:border-box;width:100%;height:66px;min-height:0;display:flex;align-items:center;justify-content:center;margin:0;padding:5px 3px;overflow-wrap:anywhere;font-size:clamp(11px,2.4vw,15px)}
+.wb-match-board .wb-match-en h4{background:#f1ddb0!important;border-color:#65472d;color:#2e3c2a}
+.wb-match-board .wb-match-ua h4{background:#d5e6c8!important;border-color:#527257;color:#243d2d}
+.wb-match-board .wb-match-card{box-sizing:border-box;width:100%;height:174px;min-height:0!important;max-height:174px;display:flex;flex-direction:column;gap:9px;padding:10px 7px!important;overflow:hidden;background:#ead9b7!important;border-color:#674b31!important;color:#263522!important}
+.wb-match-board .wb-match-translation{background:#dce9d4!important;border-color:#54745a!important;color:#233c2d!important}
+.wb-match-card .match-object{flex:0 0 auto;transform:scale(.82);margin:0!important}
+.wb-match-card .wb-match-label{display:block;width:100%;min-height:0;max-height:100%;overflow:auto;overflow-wrap:anywhere;hyphens:auto;font-size:clamp(12px,2.65vw,16px);line-height:1.25;text-align:center;scrollbar-width:thin}
+.wb-match-card.matched .wb-match-label{color:inherit}
+body[data-theme="dark"] .wb-match-board .wb-match-source{background:#4b4638!important;color:#fff3df!important;border-color:#a88d65!important}
+body[data-theme="dark"] .wb-match-board .wb-match-translation{background:#354e3d!important;color:#f2ffe9!important;border-color:#8bac8e!important}
+body[data-theme="dark"] .wb-match-board h4{color:#fff4db!important}
+body[data-theme="dark"] .wb-match-board .wb-match-en h4{background:#574c39!important}
+body[data-theme="dark"] .wb-match-board .wb-match-ua h4{background:#35543c!important}
+.wb-match-board .wb-match-card.matched{background:#9ce1aa!important;color:#123d29!important;border-color:#187b45!important}
+body[data-theme="dark"] .wb-match-board .wb-match-card.matched{background:#356c49!important;color:#f5ffed!important}
+@media(max-width:600px){.wb-match-board{gap:6px}.wb-match-board .ga-match-column{grid-template-rows:58px repeat(4,180px);gap:7px}.wb-match-board h4{height:58px;font-size:clamp(10px,2.6vw,13px)}.wb-match-board .wb-match-card{height:180px;max-height:180px;padding:7px 4px!important;gap:5px}.wb-match-card .match-object{transform:scale(.72);margin:-5px 0!important}.wb-match-card .wb-match-label{font-size:clamp(11px,3.1vw,14px)}}
+</style><style>
+/* Matching compact: no card scrollbars, all four pairs visible as one compact board */
+.wb-matching-task{padding:10px 9px!important;margin:4px 0!important}
+.wb-matching-task>h3{font-size:clamp(16px,3.7vw,22px)!important;line-height:1.15!important;margin:0 0 4px!important}
+.wb-matching-task>p:first-of-type{font-size:clamp(11px,2.6vw,13px)!important;line-height:1.2!important;margin:0 0 7px!important}
+.wb-matching-task #ga-match-feedback{font-size:12px;line-height:1.2;min-height:16px;margin:5px 0!important}
+.wb-matching-task .wb-match-board{gap:6px!important}
+.wb-matching-task .wb-match-board .ga-match-column{grid-template-rows:38px repeat(4,minmax(0,1fr))!important;gap:5px!important;align-content:stretch}
+.wb-matching-task .wb-match-board h4{height:38px!important;min-height:0!important;padding:3px 2px!important;font-size:clamp(10px,2.5vw,13px)!important;line-height:1.1!important}
+.wb-matching-task .wb-match-board .wb-match-card{height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;gap:2px!important;padding:4px 4px!important;border-width:2px!important;border-bottom-width:4px!important;box-sizing:border-box!important}
+.wb-matching-task .wb-match-card .match-object{width:35px!important;height:28px!important;transform:scale(.55)!important;transform-origin:center!important;flex:0 0 28px!important;margin:-4px 0!important}
+.wb-matching-task .wb-match-card .wb-match-label{overflow:visible!important;max-height:none!important;min-height:0!important;line-height:1.16!important;font-size:clamp(10px,2.45vw,14px)!important;overflow-wrap:break-word!important;hyphens:auto!important}
+.wb-matching-task .wb-match-board{--wb-row-height:clamp(100px,15.5dvh,137px)}
+.wb-matching-task .wb-match-board .ga-match-column{grid-template-rows:38px repeat(4,var(--wb-row-height))!important}
+@media(max-width:430px){.wb-matching-task{padding:7px 5px!important}.wb-matching-task .wb-match-board{--wb-row-height:clamp(105px,15dvh,130px)}.wb-matching-task .wb-match-card .wb-match-label{font-size:clamp(10px,2.85vw,12px)!important}}
+@media(max-height:750px){.wb-matching-task .wb-match-board{--wb-row-height:112px}}
+@media(max-height:640px){.wb-matching-task .wb-match-board{--wb-row-height:102px}.wb-matching-task .wb-match-card .wb-match-label{font-size:10px!important}}
+</style><style>
+/* Matching icons parity: same chest/book artwork and completed-pair animation as word matching */
+.wb-matching-task .wb-match-card .match-object{width:54px!important;height:48px!important;flex:0 0 34px!important;transform:scale(.70)!important;transform-origin:center center!important;margin:-8px 0 -4px!important;overflow:visible}
+.wb-matching-task .wb-match-card .match-object-chest{height:37px!important;margin-top:0!important}
+.wb-matching-task .wb-match-card .match-object-ore{height:48px!important}
+.wb-matching-task .wb-match-card.matched .match-object-chest::before{transform:rotate(-20deg) translateY(-8px);transform-origin:left bottom;transition:transform .22s ease-out}
+.wb-matching-task .wb-match-card.matched .match-object-ore{filter:drop-shadow(0 0 4px #23b96a)}
+.wb-matching-task .wb-match-card.selected .match-object{filter:drop-shadow(0 0 4px #f6c64a)}
+@media(max-width:430px){.wb-matching-task .wb-match-card .match-object{transform:scale(.64)!important;flex-basis:31px!important;margin:-8px 0 -5px!important}}
+@media(prefers-reduced-motion:reduce){.wb-matching-task .wb-match-card.matched .match-object-chest::before{transition:none}}
+</style><style>
+/* Book icon for Grammar Matching: same pixel-book shape as Word Matching */
+.wb-matching-task .wb-match-translation .match-object-ore{position:relative!important;display:block!important;width:54px!important;height:48px!important;border:0!important;background:none!important;box-shadow:none!important;filter:none!important;overflow:visible!important}
+.wb-matching-task .wb-match-translation .match-object-ore::before{content:""!important;position:absolute!important;inset:5px 3px!important;background:linear-gradient(90deg,#f6e9bf 0 45%,#765332 46% 54%,#f6e9bf 55%)!important;border:4px solid #67452b!important;box-shadow:inset 4px 0 #cbb58b,inset -4px 0 #cbb58b,0 4px #3e3428!important;clip-path:polygon(0 0,45% 4%,50% 11%,55% 4%,100% 0,100% 100%,55% 94%,50% 100%,45% 94%,0 100%)!important}
+.wb-matching-task .wb-match-translation .match-object-ore::after{content:""!important;position:absolute!important;left:12px!important;top:13px!important;width:12px!important;height:4px!important;background:#65a77b!important;box-shadow:0 8px #65a77b,24px 0 #65a77b,24px 8px #65a77b!important;border:0!important}
+.wb-matching-task .wb-match-translation.matched .match-object-ore{filter:drop-shadow(0 0 4px #23b96a)!important}
+</style><style>
+.wb-matching-task .wb-match-board button.wb-match-card.matched:disabled{background:#9ce1aa!important;background-color:#9ce1aa!important;color:#123d29!important;border-color:#187b45!important;opacity:1!important;box-shadow:inset 0 0 0 2px #eaffdc,0 4px 0 #165b36!important}
+.wb-matching-task .wb-match-board button.wb-match-card.matched:disabled .wb-match-label{color:#123d29!important}
+</style><style>
+/* P2: accessible progress for Grammar Matching without changing scoring */
+.wb-matching-task .wb-match-progress{font-size:12px;font-weight:800;color:#285b38;background:#e4f3d5;border:2px solid #69966b;border-radius:5px;padding:4px 8px;margin:7px 0 3px;text-align:center}
+body[data-theme="dark"] .wb-matching-task .wb-match-progress{background:#284632;color:#e7ffde;border-color:#87af87}
+.wb-matching-task .wb-match-card:focus-visible{outline:3px solid #ffcc47!important;outline-offset:2px!important}
+</style><style>
+/* Moss navigation palette: limited to navigation/action buttons, never success or exercise states */
+:root{--wb-moss-btn:#526b47;--wb-moss-btn-hover:#617b51;--wb-moss-btn-active:#6b8055;--wb-moss-border:#344832;--wb-moss-text:#ffffff}
+body[data-theme="dark"]{--wb-moss-btn:#435b42;--wb-moss-btn-hover:#516e4b;--wb-moss-btn-active:#637e56;--wb-moss-border:#263a2d;--wb-moss-text:#ffffff}
+.wb-library-tabs button,.bottom-nav button,.bottom-nav .nav-item{background:var(--wb-moss-btn)!important;background-color:var(--wb-moss-btn)!important;color:var(--wb-moss-text)!important;border-color:var(--wb-moss-border)!important;text-shadow:0 1px 1px #172719!important}
+.wb-library-tabs button:hover,.bottom-nav button:hover,.bottom-nav .nav-item:hover{background:var(--wb-moss-btn-hover)!important;color:#fff!important}
+.wb-library-tabs button[aria-pressed="true"],.wb-library-tabs button.active,.wb-library-tabs button[aria-selected="true"],.bottom-nav button.active,.bottom-nav .nav-item.active{background:var(--wb-moss-btn-active)!important;color:#fff!important;outline-color:#d7b96a!important}
+.wb-library-tabs button:focus-visible,.bottom-nav button:focus-visible{outline:3px solid #eac86e!important;outline-offset:2px}
+/* Improve legibility of the two original display headings without changing their font */
+.app-header h1{letter-spacing:.065em!important;line-height:1.35!important;-webkit-text-stroke:.45px currentColor;text-shadow:1px 1px 0 #302b1e,2px 2px 0 rgba(0,0,0,.35)!important;overflow-wrap:break-word}
+.welcome h2{letter-spacing:.055em!important;line-height:1.35!important;-webkit-text-stroke:.4px currentColor;text-shadow:1px 1px 0 #392c20,2px 2px 0 rgba(0,0,0,.32)!important;overflow-wrap:break-word}
+body[data-theme="dark"] .app-header h1,body[data-theme="dark"] .welcome h2{text-shadow:1px 1px 0 #101a14,2px 2px 0 #101a14!important}
+@media(max-width:430px){.app-header h1{letter-spacing:.035em!important}.welcome h2{letter-spacing:.025em!important}}
+</style><style>
+/* Readable pixel headlines: dark contrasting outline around light glyphs */
+.app-header h1,.welcome h2{-webkit-text-stroke:1.25px #332116!important;paint-order:stroke fill!important;text-shadow:-1px -1px 0 #332116,1px -1px 0 #332116,-1px 1px 0 #332116,1px 1px 0 #332116,2px 3px 0 #20160f!important;letter-spacing:.035em!important}
+body[data-theme="dark"] .app-header h1,body[data-theme="dark"] .welcome h2{-webkit-text-stroke:1.25px #0d1714!important;text-shadow:-1px -1px 0 #0d1714,1px -1px 0 #0d1714,-1px 1px 0 #0d1714,1px 1px 0 #0d1714,2px 3px 0 #09100e!important}
+</style><style>
+/* Moss UI follow-up: selected tabs use fill, not gold ring. Action buttons no longer bright green. */
+.app-header h1,.welcome h2{-webkit-text-stroke:1.85px #24160f!important;text-shadow:-2px 0 #24160f,2px 0 #24160f,0 -2px #24160f,0 2px #24160f,2px 3px #1a110c!important}
+body[data-theme="dark"] .app-header h1,body[data-theme="dark"] .welcome h2{-webkit-text-stroke:1.85px #080e0b!important;text-shadow:-2px 0 #080e0b,2px 0 #080e0b,0 -2px #080e0b,0 2px #080e0b,2px 3px #080e0b!important}
+/* Explicit action groups, excluding exercise answer controls and reward states */
+#page-library button:not(.danger):not(.matched):not(.correct):not(.wrong),.wb-r5-toolbar button:not(.danger),.wb-library-tabs button,.sentence-tab,.results-tab,.ga-article-tabs button{background:var(--wb-moss-btn)!important;background-color:var(--wb-moss-btn)!important;color:#fff!important;border-color:var(--wb-moss-border)!important;text-shadow:0 1px #1d2b20!important}
+#page-library button:not(.danger):not(.matched):not(.correct):not(.wrong):hover,.wb-r5-toolbar button:not(.danger):hover,.sentence-tab:hover,.results-tab:hover,.ga-article-tabs button:hover{background:var(--wb-moss-btn-hover)!important;color:#fff!important}
+/* Active tabs across existing tab systems: distinguish by filled moss surface, not focus outline */
+.wb-library-tabs button.active,.wb-library-tabs button[aria-pressed="true"],.wb-library-tabs button[aria-selected="true"],.sentence-tab.active,.results-tab.active,.results-tab[aria-selected="true"],.ga-article-tabs button.active,.ga-article-tabs button[aria-selected="true"],.bottom-nav .active,#page-library button[data-lib].active,#page-library button[data-lib][aria-pressed="true"]{background:var(--wb-moss-btn-active)!important;background-color:var(--wb-moss-btn-active)!important;color:#fff!important;border-color:#b2c39a!important;outline:none!important;box-shadow:inset 0 0 0 2px #d1dfb9,0 3px 0 var(--wb-moss-border)!important}
+/* Only keyboard focus gets a separate focus indicator */
+.wb-library-tabs button:focus:not(:focus-visible),.sentence-tab:focus:not(:focus-visible),.results-tab:focus:not(:focus-visible){outline:none!important}
+.wb-library-tabs button:focus-visible,.sentence-tab:focus-visible,.results-tab:focus-visible{outline:2px solid #eac86e!important;outline-offset:2px!important}
+</style><style>
+/* Grammar hub tabs and selected training mode, moss theme in light and dark */
+#page-grammar-academy #grammar-hub-tabs button,#page-grammar-academy .ga-training-tile{background:var(--wb-moss-btn)!important;background-color:var(--wb-moss-btn)!important;color:#fff!important;border:2px solid var(--wb-moss-border)!important;text-shadow:0 1px #1b2a1e!important;outline:none}
+#page-grammar-academy #grammar-hub-tabs button[aria-selected="true"],#page-grammar-academy #grammar-hub-tabs button.active,#page-grammar-academy .ga-training-tile[aria-pressed="true"],#page-grammar-academy .ga-training-tile.ga-training-tile-active{background:var(--wb-moss-btn-active)!important;background-color:var(--wb-moss-btn-active)!important;color:#fff!important;border-color:#b2c39a!important;box-shadow:inset 0 0 0 2px #d1dfb9,0 3px 0 var(--wb-moss-border)!important;outline:none!important}
+#page-grammar-academy #grammar-hub-tabs button:hover,#page-grammar-academy .ga-training-tile:hover{background:var(--wb-moss-btn-hover)!important;color:#fff!important}
+#page-grammar-academy #grammar-hub-tabs button[aria-selected="true"]:hover,#page-grammar-academy .ga-training-tile[aria-pressed="true"]:hover{background:var(--wb-moss-btn-active)!important}
+#page-grammar-academy #grammar-hub-tabs button:focus-visible,#page-grammar-academy .ga-training-tile:focus-visible{outline:2px solid #eac86e!important;outline-offset:2px!important}
+#page-grammar-academy .ga-training-tile span{color:inherit!important}
+</style><style>
+/* Sentence Builder setup: selected count/status buttons */
+#page-grammar-academy .ga-v2-options button{transition:background-color .12s,border-color .12s;background:var(--wb-moss-btn)!important;color:#fff!important;border:2px solid var(--wb-moss-border)!important;text-shadow:0 1px #17281c!important}
+#page-grammar-academy .ga-v2-options button.chosen{background:var(--wb-moss-btn-active)!important;background-color:var(--wb-moss-btn-active)!important;color:#fff!important;border-color:#b2c39a!important;box-shadow:inset 0 0 0 2px #d1dfb9,0 3px 0 var(--wb-moss-border)!important}
+#page-grammar-academy .ga-v2-options button:not(.chosen):hover{background:var(--wb-moss-btn-hover)!important}
+#page-grammar-academy .ga-v2-options button:focus-visible{outline:2px solid #eac86e!important;outline-offset:2px!important}
+</style><style>
+/* Results light mode: restrained moss, parchment, muted reward surfaces */
+body:not([data-theme="dark"]) #page-results .results-tabs button{background:#e3ddc8!important;color:#2e3c2e!important;border:2px solid #6b795e!important;text-shadow:none!important}
+body:not([data-theme="dark"]) #page-results .results-tabs button.active,body:not([data-theme="dark"]) #page-results .results-tabs button[aria-selected="true"]{background:#657c55!important;color:#fff!important;border-color:#40563c!important;box-shadow:inset 0 0 0 2px #c8d7b7,0 3px 0 #344832!important}
+body:not([data-theme="dark"]) #page-results .results-game-card{background:#e6e8d9!important;border-color:#78846b!important;color:#24372a!important}
+body:not([data-theme="dark"]) #page-results .results-game-top{background:#f2f0e4!important;border-color:#98a28b!important}
+body:not([data-theme="dark"]) #page-results .results-game-total{background:#f2f0e4!important;border-color:#98a28b!important}
+body:not([data-theme="dark"]) #page-results .results-reward-tile{background:#f1f0e5!important;border:2px solid #a9b39a!important;color:#2c412f!important;box-shadow:none!important}
+body:not([data-theme="dark"]) #page-results .results-reward-tile *{text-shadow:none!important}
+body:not([data-theme="dark"]) #page-results .results-game-level,body:not([data-theme="dark"]) #page-results .results-level-badge{background:#607d4e!important;color:#fff!important}
+/* Headline typography: keep legible outline, reduce heavy filled-in appearance */
+.app-header h1,.welcome h2{font-weight:700!important;-webkit-text-stroke:.85px #24160f!important;letter-spacing:.045em!important;text-shadow:1px 1px 0 #24160f,2px 2px 0 rgba(0,0,0,.22)!important}
+body[data-theme="dark"] .app-header h1,body[data-theme="dark"] .welcome h2{-webkit-text-stroke:.85px #0a100d!important;text-shadow:1px 1px 0 #0a100d,2px 2px 0 rgba(0,0,0,.3)!important}
+</style><style>
+/* Keep strong contrast outline, use a genuinely lighter glyph face instead of Impact */
+.app-header h1,.welcome h2{font-family:system-ui,Arial,sans-serif!important;font-weight:750!important;-webkit-text-stroke:1.85px #24160f!important;letter-spacing:.035em!important;line-height:1.2!important;text-shadow:-2px 0 #24160f,2px 0 #24160f,0 -2px #24160f,0 2px #24160f,2px 3px #1a110c!important;transform:none!important}
+body[data-theme="dark"] .app-header h1,body[data-theme="dark"] .welcome h2{-webkit-text-stroke:1.85px #080e0b!important;text-shadow:-2px 0 #080e0b,2px 0 #080e0b,0 -2px #080e0b,0 2px #080e0b,2px 3px #080e0b!important}
+</style>
+<style id="ui-light-title-outline">
+/* Keep original fills/backgrounds; only outline light lettering. */
+#page-home .quest-top h2,
+#page-home .adventure-hub-header h2,
+#page-home .adventure-quest-copy strong,
+#page-home .adventure-quest-copy small,
+#page-training .page-heading h2,
+#trainingSection .training-mode-card strong,
+#trainingSection .training-mode-card small {
+  -webkit-text-stroke: .85px #241b15!important;
+  paint-order:stroke fill;
+  text-shadow:1px 1px 0 #241b15, -1px -1px 0 #241b15, 1px -1px 0 #241b15, -1px 1px 0 #241b15!important;
+}
+</style>
+<style id="ui-mission-compact">
+#page-home .quest-top h2{font-family:system-ui,Arial,sans-serif!important;font-weight:650!important;letter-spacing:.015em!important;font-size:clamp(19px,4vw,24px)!important;line-height:1.18!important;margin:0 0 3px!important;-webkit-text-stroke:.5px #241b15!important}
+#page-home .quest-top{gap:5px!important}
+#page-home .quest-top .muted{line-height:1.3!important;margin:0!important}
+#matchFolderSummary,#chosenWordFolders{overflow-wrap:anywhere;min-width:0;line-height:1.35}
+</style>
+<style id="ga-picker-moss-unified">
+/* Grammar region topic picker: moss controls, readable parchment rows. */
+.ga-picker-panel{background:#f4e4bf!important;color:#32271c!important;border:3px solid #705338!important;border-radius:8px!important;box-shadow:0 8px 0 #3e2c20,0 16px 36px #0008!important}
+.ga-picker-row{background:#fff0cf!important;color:#33271e!important;border:2px solid #b89a6c!important;border-radius:5px!important;min-height:44px;cursor:pointer}
+.ga-picker-row:has(input:checked){background:#dbe7d1!important;border-color:#536f50!important;box-shadow:inset 4px 0 #536f50!important}
+.ga-picker-row input{accent-color:#526b47!important;flex:none}
+.ga-picker-actions button,.ga-picker-trigger{background:#526b47!important;color:#fff!important;border:3px solid #354b32!important;border-radius:3px!important;box-shadow:0 4px #243423!important;text-shadow:1px 1px #243423!important}
+.ga-picker-actions button:focus-visible,.ga-picker-trigger:focus-visible{outline:3px solid #f2cf79!important;outline-offset:3px}
+body[data-theme="dark"] .ga-picker-panel{background:#26382f!important;color:#f3ead4!important;border-color:#83977a!important}
+body[data-theme="dark"] .ga-picker-panel h3{color:#f3ead4!important}
+body[data-theme="dark"] .ga-picker-row{background:#34473b!important;color:#f4efdd!important;border-color:#758d76!important}
+body[data-theme="dark"] .ga-picker-row:has(input:checked){background:#506e58!important;border-color:#b2c7a7!important}
+body[data-theme="dark"] .ga-picker-actions button,body[data-theme="dark"] .ga-picker-trigger{background:#435b42!important;color:#fff!important}
+</style><style id="wb-v2-training-moved-css">
+#page-sentence-training{--v2-bg:#172c24;--v2-panel:#294638;--v2-ink:#f8f9e8;--v2-edge:#74965d;color:var(--v2-ink)}
+
+#page-sentence-training .v2-wrap{background:linear-gradient(145deg,#1a3428,#34492d);border:4px solid #668b55;border-radius:16px;padding:clamp(12px,3vw,24px);max-width:1120px;margin:auto;box-shadow:0 8px 0 #13251c}
+
+#page-sentence-training h2,#page-sentence-training h3{color:#fff8d8}
+#page-sentence-training p{color:#e1eddc}
+#page-sentence-training button{font-size:17px;min-height:45px;cursor:pointer;border-radius:8px;border:2px solid #9ab47d;background:#385c43;color:white;padding:8px 12px;font-weight:750}
+#page-sentence-training button:focus-visible{outline:3px solid #ffe185;outline-offset:3px}
+#page-sentence-training button[aria-pressed=true],#page-sentence-training button.v2-active{background:#f4ce66;color:#17271b;border-color:#fff0a8}
+#page-sentence-training button:disabled{opacity:.5;cursor:default}
+
+#page-sentence-training .v2-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:12px}
+#page-sentence-training .v2-card{background:var(--v2-panel);border:2px solid var(--v2-edge);border-radius:12px;padding:15px}
+#page-sentence-training .v2-card h3{margin:0 0 8px}
+#page-sentence-training .v2-card p{margin:6px 0 12px}
+#page-sentence-training .v2-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+#page-sentence-training .v2-muted{color:#d7e5cf;font-size:15px}
+#page-sentence-training .v2-token{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:9px 13px;border:2px solid #0005;border-bottom-width:6px;border-radius:6px;font-size:20px;font-weight:800;color:#152019}
+#page-sentence-training .v2-subject{background:#85c6fc}
+#page-sentence-training .v2-helper{background:#f6d56b}
+#page-sentence-training .v2-negation{background:#ff9696}
+#page-sentence-training .v2-action{background:#8ddd9e}
+#page-sentence-training .v2-object{background:#c5a6f7}
+#page-sentence-training .v2-detail{background:#f7b978}
+#page-sentence-training .v2-punctuation{background:#d4dad6}
+#page-sentence-training .v2-zone{min-height:76px;border:2px dashed #9ab47d;padding:10px;border-radius:10px;display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+#page-sentence-training .v2-zone button{border:0;background:transparent;padding:0;min-height:0}
+#page-sentence-training .v2-zone button .v2-token{pointer-events:none}
+#page-sentence-training .v2-good{background:#285d3e;padding:12px;border-radius:9px}
+#page-sentence-training .v2-error{background:#733c3c;padding:12px;border-radius:9px}
+#page-sentence-training .v2-progress{height:16px;background:#13251d;border-radius:5px;overflow:hidden}
+#page-sentence-training .v2-progress span{display:block;height:100%;background:#f4ce66}
+#page-sentence-training .v2-hidden{display:none!important}
+#page-sentence-training .v2-hero{font-size:32px}
+#page-sentence-training .v2-card button{margin:3px}
+#page-sentence-training .v2-legend{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+#page-sentence-training .v2-legend span{font-size:14px;padding:4px 7px;border-radius:5px;color:#152019;font-weight:700}
+#page-sentence-training .v2-tip{border-left:5px solid #f4ce66;padding:10px;background:#243c2d;margin:12px 0}
+#page-sentence-training .v2-result{font-size:19px;font-weight:750}
+#page-sentence-training .v2-small{font-size:14px}
+#page-sentence-training .v2-empty-slot{display:inline-flex;min-width:54px;height:48px;align-items:center;justify-content:center;border:2px dashed #e4dcb1;border-radius:6px;color:#f3df9d;background:#182e24;font-size:19px}
+#page-sentence-training .v2-auto-punct{font-size:26px;font-weight:800;color:#f7ebc1}
+#page-sentence-training select{padding:10px;font-size:18px;border-radius:8px;background:#fff;color:#14241b}
+#page-sentence-training .v2-card .v2-row{gap:6px}
+
+#page-sentence-training .v2-subject{background:#83c5f7!important;color:#142333!important}
+#page-sentence-training .v2-helper{background:#f4d16c!important;color:#27200e!important}
+#page-sentence-training .v2-negation{background:#f3a0a0!important;color:#361b1b!important}
+#page-sentence-training .v2-action{background:#94dca2!important;color:#183321!important}
+#page-sentence-training .v2-object{background:#c5a6f7!important;color:#291a41!important}
+#page-sentence-training .v2-quality{background:#f7b978!important;color:#38250e!important}
+#page-sentence-training .v2-detail{background:#d4dad6!important;color:#27302a!important}
+
+#page-sentence-training .v2-slot{background:#203d2e;border:2px dashed #9ab47d;min-width:68px;min-height:56px;padding:3px 5px;display:inline-flex;align-items:center;justify-content:center}
+#page-sentence-training .v2-slot-empty{color:#e8ddba;font-size:18px}
+#page-sentence-training .v2-slot .v2-token{min-height:43px}
+#page-sentence-training .v2-slot.v2-wrong{background:#9b3131!important;border:3px solid #ff6262!important;box-shadow:0 0 0 3px #ff9898 inset}
+#page-sentence-training .v2-slot.v2-wrong .v2-token{background:#ff9696!important;color:#361313!important}
+#page-sentence-training .v2-zone{gap:7px;align-items:center}
+#page-sentence-training .v2-legend span{color:#1b241d}
+
+#page-sentence-training .v2-subject{background:#c5e2f5!important;color:#213b4b!important}
+
+#page-sentence-training .v2-helper{background:#f5e8b6!important;color:#4a3b18!important}
+
+#page-sentence-training .v2-negation{background:#f5c9ca!important;color:#603039!important}
+
+#page-sentence-training .v2-action{background:#c8e8cf!important;color:#244832!important}
+
+#page-sentence-training .v2-object{background:#ded0f1!important;color:#45365d!important}
+
+#page-sentence-training .v2-quality{background:#f4d9b9!important;color:#543b24!important}
+
+#page-sentence-training .v2-detail{background:#e2e5e3!important;color:#36423b!important}
+
+#page-sentence-training .v2-slot.v2-wrong .v2-token{background:#ff9696!important;color:#361313!important}
+
+#page-sentence-training .v2-tip .v2-token{font-size:15px;min-height:40px;padding:7px 9px}
+
+/* V2 controls inherit the same pixel treatment as the existing adventure cards. */
+#page-sentence-training{--v2-surface:#fff9e9;--v2-panel:#fffdf5;--v2-foreground:#2b3026;--v2-border:#9c855f;--v2-control:#e6d5ac;--v2-control-text:#2e291e;--v2-selected:#bde8aa;--v2-focus:#2c6d35;color:var(--v2-foreground)}
+
+body[data-theme="dark"] #page-sentence-training,body.dark #page-sentence-training{--v2-surface:#263d2f;--v2-panel:#304b3a;--v2-foreground:#f4f3df;--v2-border:#78926d;--v2-control:#456a4f;--v2-control-text:#fff9e9;--v2-selected:#c2d68d;--v2-focus:#f9dc82}
+
+#page-sentence-training .v2-wrap{background:var(--v2-surface)!important;border:3px solid var(--v2-border)!important;color:var(--v2-foreground)!important;box-shadow:0 6px 0 #0003}
+
+#page-sentence-training .v2-card{background:var(--v2-panel)!important;border:2px solid var(--v2-border)!important;color:var(--v2-foreground)!important}
+
+#page-sentence-training h2,#page-sentence-training h3,#page-sentence-training p,#page-sentence-training .v2-muted{color:var(--v2-foreground)!important}
+
+#page-sentence-training button:not(.v2-slot),#page-sentence-training select,#page-sentence-training input{font:inherit;font-size:17px;font-weight:750;min-height:46px;background:var(--v2-control)!important;color:var(--v2-control-text)!important;border:2px solid var(--v2-border)!important;border-bottom-width:4px!important;border-radius:6px!important;padding:9px 12px!important;box-shadow:inset 0 2px #fff2!important}
+
+#page-sentence-training button.v2-active,#page-sentence-training button[aria-pressed="true"]{background:var(--v2-selected)!important;color:#1c311e!important}
+
+#page-sentence-training button:focus-visible,#page-sentence-training select:focus-visible,#page-sentence-training input:focus-visible{outline:3px solid var(--v2-focus)!important;outline-offset:3px}
+
+#page-sentence-training button:disabled{opacity:.55;cursor:not-allowed}
+
+#page-sentence-training .v2-zone{background:var(--v2-panel);border-color:var(--v2-border)}
+
+#page-sentence-training .v2-tip{background:var(--v2-surface);color:var(--v2-foreground)}
+
+#page-sentence-training .v2-slot{background:var(--v2-surface);border-color:var(--v2-border);color:var(--v2-foreground)}
+
+#page-sentence-training .v2-token.v2-neutral{background:#dce1dd;color:#34443a}
+
+#page-sentence-training .v2-token.v2-quantity{background:#f4e3bd;color:#57401c}
+
+#page-sentence-training .v2-legend .v2-neutral{background:#dce1dd;color:#34443a}
+
+#page-sentence-training .v2-legend .v2-quantity{background:#f4e3bd;color:#57401c}
+
+#page-sentence-training .v2-slot.v2-wrong .v2-token{background:#ff9696!important;color:#361313!important}
+
+#page-grammar-academy>.adventure-return-row,#page-sentence-training>.adventure-return-row{display:none!important}
+/* Sentence Builder V2 in the dedicated training page */
+#page-sentence-training #v2-hint{display:none!important}
+#page-sentence-training #v2-answer .v2-slot{background:#e6d5ae!important;color:#382819!important;border:2px solid #94774d!important;box-shadow:0 3px #57432c!important}
+#page-sentence-training #v2-answer .v2-slot.v2-wrong{background:#9b3131!important;border:3px solid #ff6262!important}
+#page-sentence-training #v2-answer .v2-slot .v2-token{background:inherit}
+#page-sentence-training #v2-bank .v2-token{color:#231c14}
+#page-sentence-training #v2-clear,#page-sentence-training #v2-sound{width:46px;min-width:46px;padding:8px 5px;font-size:21px;line-height:1.1}
+#page-sentence-training #v2-check.v2-next-ready{background:#526b47!important;color:#fff!important;border-color:#30482f!important}
+body[data-theme="dark"] #page-sentence-training #v2-answer .v2-slot{background:#544c3c!important;color:#fff0cf!important;border-color:#a88a60!important}
+body[data-theme="dark"] #page-sentence-training #v2-answer .v2-slot.v2-wrong{background:#9b3131!important;border-color:#ff6262!important}
 </style></head>
 <body><main class="app-shell">
 <div class="app-header"><div><div class="brand-kicker">LEARN • MINE • BUILD • EXPLORE</div><h1>Minecraft English Adventure</h1></div><button aria-label="Увімкнути темну тему" class="theme-toggle" id="themeToggle" title="Змінити тему" type="button">🌙</button></div>
@@ -1183,7 +1547,7 @@ school — школа" style="width:100%;height:110px;padding:10px;border:1px so
  <section class="match-shell"><header class="match-header"><h2>📦 СКАРБНИЦЯ СЛІВ</h2><p>Перетягни смарагдову руду до скрині або обери їх натисканням.</p></header>
  <div id="matchSetup"><h3>📚 Обрати папки</h3><div class="folder-picker-summary"><button type="button" class="secondary" id="openMatchFolderPicker">📚 Обрати папки</button><span id="matchFolderSummary" aria-live="polite"></span></div>
 <div id="matchFolderPicker" class="word-folder-picker" hidden aria-hidden="true"><div class="word-folder-picker-backdrop" data-close-match-picker></div><section class="word-folder-picker-panel" role="dialog" aria-modal="true" aria-labelledby="matchFolderPickerTitle"><h3 id="matchFolderPickerTitle">📁 Обрати папки</h3><p class="muted">Можна вибрати декілька папок.</p><div class="training-folder-tools"><button class="secondary" id="matchSelectAll" type="button">✓ Обрати всі</button><button class="secondary" id="matchClearAll" type="button">Очистити</button></div><div class="folder-choice-grid" id="matchFolders" aria-label="Папки для тренування"></div><div class="word-picker-actions"><button type="button" class="secondary" id="matchCancelPicker">Скасувати</button><button type="button" id="matchConfirmPicker">✓ OK</button></div></section></div><div class="match-options"><label>🎯 Кількість пар<select id="matchCount"><option value="5">5</option><option value="10" selected>10</option><option value="15">15</option><option value="20">20</option><option value="all">Усі доступні</option></select></label><label>📖 Які слова?<select id="matchScope"><option value="all">Усі</option><option value="learning">Тільки «Вивчаю»</option></select></label></div><p class="match-message" id="matchAvailable" aria-live="polite"></p><button type="button" class="match-primary" id="matchStart">⚒️ Почати видобуток</button></div>
- <div id="matchPlay" hidden><div class="match-progress" id="matchProgress"></div><div class="match-top-actions"><button type="button" class="match-secondary" id="matchQuit">← Налаштування</button></div><div class="match-columns"><section><h3>📦 АНГЛІЙСЬКІ СЛОВА</h3><div id="matchChests" class="match-stack"></div></section><section><h3>💚 ПЕРЕКЛАД</h3><div id="matchOres" class="match-stack"></div></section></div><p class="match-message" id="matchFeedback" aria-live="polite"></p><button type="button" class="match-primary" id="matchNext" hidden>Далі в шахту →</button></div>
+ <div id="matchPlay" hidden><div class="match-progress" id="matchProgress"></div><div class="match-top-actions"><button type="button" class="match-secondary" id="matchQuit">← Налаштування</button></div><div class="match-columns"><section><h3>📦 АНГЛІЙСЬКІ СЛОВА</h3><div id="matchChests" class="match-stack"></div></section><section><h3>📖 ПЕРЕКЛАД</h3><div id="matchOres" class="match-stack"></div></section></div><p class="match-message" id="matchFeedback" aria-live="polite"></p><button type="button" class="match-primary" id="matchNext" hidden>Далі в шахту →</button></div>
  <div id="matchResults" hidden><h3>🏆 Видобуток завершено!</h3><div id="matchSummary"></div><div class="match-actions"><button class="match-primary" id="matchReplay" type="button">🔁 Повторити</button><button class="match-secondary" id="matchLearningReplay" type="button">📖 Тренувати ті, що вивчаю</button><button class="match-secondary" id="matchSettings" type="button">⚙️ Налаштування</button></div></div>
  </section></div>
 <div class="app-page" data-page="results" id="page-results">
@@ -1552,20 +1916,20 @@ let wordTrainingMode='spelling',choiceCurrent=null,choiceAttempts=0,choiceSolved
 const todayKey=()=>new Date().toLocaleDateString('en-CA');
 const MINECRAFT_ITEMS=[
  {at:250,id:'stick',icon:'🪵',name:'Палиця'}, {at:500,id:'wood-pickaxe',icon:'⛏️',name:'Дерев’яна кирка'}, {at:750,id:'wood-sword',icon:'🗡️',name:'Дерев’яний меч'},
- {at:1250,id:'torch',icon:'🔥',name:'Смолоскип'}, {at:1500,id:'stone-shovel',icon:'🥄',name:'Кам’яна лопата'}, {at:1750,id:'stone-pickaxe',icon:'⛏️',name:'Кам’яна кирка'},
- {at:2250,id:'bread',icon:'🍞',name:'Хліб'}, {at:2500,id:'stone-axe',icon:'🪓',name:'Кам’яна сокира'}, {at:2750,id:'stone-sword',icon:'⚔️',name:'Кам’яний меч'},
- {at:3250,id:'leather-helmet',icon:'🪖',name:'Шкіряний шолом'}, {at:3500,id:'leather-chestplate',icon:'🥋',name:'Шкіряний нагрудник'}, {at:3750,id:'shield',icon:'🛡️',name:'Щит'},
- {at:4250,id:'iron-shovel',icon:'🥄',name:'Залізна лопата'}, {at:4500,id:'iron-axe',icon:'🪓',name:'Залізна сокира'}, {at:4750,id:'iron-pickaxe',icon:'⛏️',name:'Залізна кирка'},
- {at:5250,id:'iron-helmet',icon:'🪖',name:'Залізний шолом'}, {at:5500,id:'iron-chestplate',icon:'🥋',name:'Залізний нагрудник'}, {at:5750,id:'iron-sword',icon:'⚔️',name:'Залізний меч'},
- {at:6250,id:'water-bucket',icon:'🪣',name:'Відро води'}, {at:6500,id:'fishing-rod',icon:'🎣',name:'Вудка'}, {at:6750,id:'bow',icon:'🏹',name:'Лук'},
- {at:7250,id:'arrow',icon:'➶',name:'Стріла'}, {at:7500,id:'crossbow',icon:'🏹',name:'Арбалет'}, {at:7750,id:'golden-apple',icon:'🍎',name:'Золоте яблуко'},
- {at:8250,id:'gold-ingot',icon:'🟨',name:'Золотий злиток'}, {at:8500,id:'gold-pickaxe',icon:'⛏️',name:'Золота кирка'}, {at:8750,id:'gold-sword',icon:'⚔️',name:'Золотий меч'},
- {at:9250,id:'emerald-block',icon:'💚',name:'Смарагдовий блок'}, {at:9500,id:'map',icon:'🗺️',name:'Мапа'}, {at:9750,id:'compass',icon:'🧭',name:'Компас'},
- {at:10250,id:'diamond',icon:'💎',name:'Діамант'}, {at:10500,id:'diamond-shovel',icon:'🔷',name:'Діамантова лопата'}, {at:10750,id:'diamond-pickaxe',icon:'⛏️',name:'Діамантова кирка'},
- {at:11250,id:'diamond-helmet',icon:'🪖',name:'Діамантовий шолом'}, {at:11500,id:'diamond-chestplate',icon:'💠',name:'Діамантовий нагрудник'}, {at:11750,id:'diamond-sword',icon:'🗡️',name:'Діамантовий меч'},
- {at:12250,id:'ender-pearl',icon:'🟢',name:'Перлина Ендера'}, {at:12500,id:'eye-of-ender',icon:'👁️',name:'Око Ендера'}, {at:12750,id:'enchanted-bow',icon:'🏹',name:'Зачарований лук'},
- {at:13250,id:'ancient-debris',icon:'🧱',name:'Стародавні уламки'}, {at:13500,id:'netherite-ingot',icon:'⬛',name:'Незеритовий злиток'}, {at:13750,id:'netherite-pickaxe',icon:'⛏️',name:'Незеритова кирка'},
- {at:14250,id:'totem',icon:'🗿',name:'Тотем безсмертя'}, {at:14500,id:'elytra',icon:'🪽',name:'Елітри'}, {at:14750,id:'netherite-sword',icon:'🗡️',name:'Незеритовий меч'}
+ {at:1000,id:'torch',icon:'🔥',name:'Смолоскип'}, {at:1250,id:'stone-shovel',icon:'🥄',name:'Кам’яна лопата'}, {at:1500,id:'stone-pickaxe',icon:'⛏️',name:'Кам’яна кирка'},
+ {at:1750,id:'bread',icon:'🍞',name:'Хліб'}, {at:2000,id:'stone-axe',icon:'🪓',name:'Кам’яна сокира'}, {at:2250,id:'stone-sword',icon:'⚔️',name:'Кам’яний меч'},
+ {at:2500,id:'leather-helmet',icon:'🪖',name:'Шкіряний шолом'}, {at:2750,id:'leather-chestplate',icon:'🥋',name:'Шкіряний нагрудник'}, {at:3000,id:'shield',icon:'🛡️',name:'Щит'},
+ {at:3250,id:'iron-shovel',icon:'🥄',name:'Залізна лопата'}, {at:3500,id:'iron-axe',icon:'🪓',name:'Залізна сокира'}, {at:3750,id:'iron-pickaxe',icon:'⛏️',name:'Залізна кирка'},
+ {at:4000,id:'iron-helmet',icon:'🪖',name:'Залізний шолом'}, {at:4250,id:'iron-chestplate',icon:'🥋',name:'Залізний нагрудник'}, {at:4500,id:'iron-sword',icon:'⚔️',name:'Залізний меч'},
+ {at:4750,id:'water-bucket',icon:'🪣',name:'Відро води'}, {at:5000,id:'fishing-rod',icon:'🎣',name:'Вудка'}, {at:5250,id:'bow',icon:'🏹',name:'Лук'},
+ {at:5500,id:'arrow',icon:'➶',name:'Стріла'}, {at:5750,id:'crossbow',icon:'🏹',name:'Арбалет'}, {at:6000,id:'golden-apple',icon:'🍎',name:'Золоте яблуко'},
+ {at:6250,id:'gold-ingot',icon:'🟨',name:'Золотий злиток'}, {at:6500,id:'gold-pickaxe',icon:'⛏️',name:'Золота кирка'}, {at:6750,id:'gold-sword',icon:'⚔️',name:'Золотий меч'},
+ {at:7000,id:'emerald-block',icon:'💚',name:'Смарагдовий блок'}, {at:7250,id:'map',icon:'🗺️',name:'Мапа'}, {at:7500,id:'compass',icon:'🧭',name:'Компас'},
+ {at:7750,id:'diamond',icon:'💎',name:'Діамант'}, {at:8000,id:'diamond-shovel',icon:'🔷',name:'Діамантова лопата'}, {at:8250,id:'diamond-pickaxe',icon:'⛏️',name:'Діамантова кирка'},
+ {at:8500,id:'diamond-helmet',icon:'🪖',name:'Діамантовий шолом'}, {at:8750,id:'diamond-chestplate',icon:'💠',name:'Діамантовий нагрудник'}, {at:9000,id:'diamond-sword',icon:'🗡️',name:'Діамантовий меч'},
+ {at:9250,id:'ender-pearl',icon:'🟢',name:'Перлина Ендера'}, {at:9500,id:'eye-of-ender',icon:'👁️',name:'Око Ендера'}, {at:9750,id:'enchanted-bow',icon:'🏹',name:'Зачарований лук'},
+ {at:10000,id:'ancient-debris',icon:'🧱',name:'Стародавні уламки'}, {at:10250,id:'netherite-ingot',icon:'⬛',name:'Незеритовий злиток'}, {at:10500,id:'netherite-pickaxe',icon:'⛏️',name:'Незеритова кирка'},
+ {at:10750,id:'totem',icon:'🗿',name:'Тотем безсмертя'}, {at:11000,id:'elytra',icon:'🪽',name:'Елітри'}, {at:11250,id:'netherite-sword',icon:'🗡️',name:'Незеритовий меч'}
 ];
 const MINECRAFT_LEVELS=[
  {stars:0,id:'chicken',emoji:'🐔',name:'Курка',en:'Chicken'},
@@ -1645,7 +2009,7 @@ function updateActivityStreak(){
 function addDailyStars(points,source){
  points=Math.max(0,Number(points)||0);const d=todayKey(),old=rewardData.days[d];let rec=typeof old==='object'&&old?old:{wordStars:typeof old==='number'?old:0,sentenceStars:0,totalStars:typeof old==='number'?old:0};
  if(source==='sentence')rec.sentenceStars+=points;else rec.wordStars+=points;rec.totalStars+=points;rewardData.days[d]=rec;rewardData.emeralds=(rewardData.emeralds||0)+points;rewardData.stars=rewardData.emeralds;
- const streakBonus=points>0?updateActivityStreak():0;rewardData.lastAward={points,streakBonus,date:d};saveRewards();renderRewards();return streakBonus;
+ const streakBonus=points>0?updateActivityStreak():0;queueInventoryChests(Math.max(0,rewardData.emeralds-points),rewardData.emeralds);rewardData.lastAward={points,streakBonus,date:d};saveRewards();renderRewards();return streakBonus;
 }
 function getStreak(){return Number(rewardData.currentStreak)||0}
 function bestStreak(){return Math.max(Number(rewardData.bestStreak)||0,getStreak())}
@@ -1878,9 +2242,9 @@ function storeWordSession(stats){if(!stats?.results?.length)return;const session
 function renderResultsGameCard(wordResults,sentenceResults,wordPoints,wordMax,sentencePoints,sentenceMax){
  const stars=Math.max(0,Number(rewardData.emeralds??rewardData.stars)||0),pet=getPetProgress(stars),selectedId=appStorage.getItem('wordbuilder_active_minecraft_character'),cur=MINECRAFT_LEVELS.slice(0,pet.index+1).find(x=>x.id===selectedId)||pet.current,next=pet.next,streak=getStreak();
  const levelPct=next?Math.max(0,Math.min(100,(stars-cur.stars)/(next.stars-cur.stars)*100)):100;
- const chestBase=Math.floor(stars/500)*500,nextChest=chestBase+500,chestProgress=stars-chestBase,chests=Math.floor(stars/500),chestReady=stars>0&&stars%500===0;
+ const chestBase=Math.floor(stars/250)*250,nextChest=chestBase+250,chestProgress=stars-chestBase,chests=Math.min(MINECRAFT_ITEMS.length,Math.floor(stars/250)),chestReady=stars>0&&stars%250===0;
  const streakBonus=Math.min(20,Math.max(0,streak*2));
- return `<div class="results-game-card"><div class="results-game-top"><div class="results-game-avatar pet-avatar" data-character="${cur.id}" aria-label="${esc(cur.name)}"></div><div><h2 class="results-game-name">${cur.name} · твій герой</h2><span class="results-level-pill">Рівень ${pet.index+1}</span><div class="results-level-track"><div style="width:${levelPct}%"></div></div><div>${next?`${stars} / ${next.stars} 💚 · ще ${next.stars-stars} 💚 до ${next.emoji} ${next.name}`:`${stars} 💚 · усі герої Minecraft відкриті!`}</div></div></div><div class="results-rewards-grid"><div class="results-reward-tile"><span class="results-reward-icon ${chestReady?'results-chest-ready':''}">${chestReady?'🎁':'🧰'}</span><strong>${chestReady?'Сундук готовий!':`${chestProgress} / 500 💚`}</strong><div class="results-chest-track"><div style="width:${chestProgress/5}%"></div></div><small>${chestReady?'Ти досяг нового рубежу.':`Ще ${nextChest-stars} 💚 до наступного сундука.`} Відкрито: ${chests}</small></div><div class="results-reward-tile"><span class="results-reward-icon">🔥</span><strong>Серія: ${streak} дн.</strong><small>${streak?`Бонус серії: до +${streakBonus} 💚 за виконання денної цілі.`:'Виконай денну ціль, щоб почати серію.'}</small></div><div class="results-reward-tile"><span class="results-reward-icon">🏆</span><strong>${wordResults.length+sentenceResults.length} завдань</strong><small>Слова: ${wordPoints}/${wordMax||0} · Речення: ${sentencePoints}/${sentenceMax||0}</small></div></div><div class="results-game-total">🌟 Усього смарагдів: ${stars} · 🐾 Героїв відкрито: ${pet.index+1} із ${PET_LEVELS.length} · 🎁 Сундуків: ${chests}</div></div>`;
+ return `<div class="results-game-card"><div class="results-game-top"><div class="results-game-avatar pet-avatar" data-character="${cur.id}" aria-label="${esc(cur.name)}"></div><div><h2 class="results-game-name">${cur.name} · твій герой</h2><span class="results-level-pill">Рівень ${pet.index+1}</span><div class="results-level-track"><div style="width:${levelPct}%"></div></div><div>${next?`${stars} / ${next.stars} 💚 · ще ${next.stars-stars} 💚 до ${next.emoji} ${next.name}`:`${stars} 💚 · усі герої Minecraft відкриті!`}</div></div></div><div class="results-rewards-grid"><div class="results-reward-tile"><span class="results-reward-icon ${chestReady?'results-chest-ready':''}">${chestReady?'🎁':'🧰'}</span><strong>${chestReady?'Сундук готовий!':`${chestProgress} / 250 💚`}</strong><div class="results-chest-track"><div style="width:${chestProgress/2.5}%"></div></div><small>${chestReady?'Ти досяг нового рубежу.':`Ще ${nextChest-stars} 💚 до наступного сундука.`} Відкрито: ${chests}</small></div><div class="results-reward-tile"><span class="results-reward-icon">🔥</span><strong>Серія: ${streak} дн.</strong><small>${streak?`Бонус серії: до +${streakBonus} 💚 за виконання денної цілі.`:'Виконай денну ціль, щоб почати серію.'}</small></div><div class="results-reward-tile"><span class="results-reward-icon">🏆</span><strong>${wordResults.length+sentenceResults.length} завдань</strong><small>Слова: ${wordPoints}/${wordMax||0} · Речення: ${sentencePoints}/${sentenceMax||0}</small></div></div><div class="results-game-total">🌟 Усього смарагдів: ${stars} · 🐾 Героїв відкрито: ${pet.index+1} із ${PET_LEVELS.length} · 🎁 Сундуків: ${chests}</div></div>`;
 }
 function renderUnifiedResults(active='overall'){const ws=JSON.parse(appStorage.getItem(WORD_SESSIONS_KEY)||'[]'),ss=JSON.parse(appStorage.getItem('wordbuilder_sentence_stats_v1')||'{"sessions":[]}').sessions||[];const wordResults=ws.flatMap(x=>x.results||[]),sentenceResults=ss.flatMap(x=>x.results||[]);const wordPoints=ws.reduce((n,x)=>n+(x.points||0),0),wordMax=ws.reduce((n,x)=>n+(x.maxPoints||0),0),sentencePoints=ss.reduce((n,x)=>n+(x.points||0),0),sentenceMax=ss.reduce((n,x)=>n+(x.maxPoints||0),0);$('results-overall').innerHTML=renderResultsGameCard(wordResults,sentenceResults,wordPoints,wordMax,sentencePoints,sentenceMax);$('results-sentences').innerHTML=sentenceResults.length?`<div class="result-summary-grid"><div class="result-summary-card">Речень<b>${sentenceResults.length}</b></div><div class="result-summary-card">З першої спроби<b>${sentenceResults.filter(x=>x.firstTry).length}</b></div><div class="result-summary-card">Базові бали<b>${sentencePoints}/${sentenceMax}</b></div><div class="result-summary-card">Смарагди отримано<b>${sentencePoints*2}</b></div></div>`:'<p class="muted">Тренувань речень ще немає.</p>';const lastWord=ws[ws.length-1],lastSentence=ss[ss.length-1];
 if(lastWord){const rr=lastWord.results||[];const rows=rr.map(r=>`<tr><td>${esc(r.word||'')}</td><td>${esc(r.translation||'')}</td><td>${wordIsLearning(r.word)?'📚 Вивчаю':'✅ Знаю'}</td><td>${r.attempts|| (r.choice==='known'?1:'—')}</td></tr>`).join('');$('resultsContent').innerHTML=`<h3>Останнє тренування · ${rr.length} слів</h3><p>Бали: ${lastWord.points||0} / ${lastWord.maxPoints||0} · Знаю: ${rr.filter(r=>!wordIsLearning(r.word)).length} · Вивчаю: ${rr.filter(r=>wordIsLearning(r.word)).length}</p><div class="results-actions"><button type="button" id="replayAllWords">Повторити</button><button type="button" id="replayLearningWords">Тренувати ті, що вивчаю</button></div><div style="overflow-x:auto"><table><thead><tr><th>Слово</th><th>Переклад</th><th>Статус</th><th>Спроб</th></tr></thead><tbody>${rows}</tbody></table></div>`;for(const [id,scope] of [['replayAllWords','all'],['replayLearningWords','learning']])$(id).onclick=()=>{showPage('training');if(lastWord.mode){const card=document.querySelector(`[data-word-mode="${lastWord.mode}"]`);card?.click()}$('wordLearningScope').value=scope;const settings=lastWord.settings||{};if(Array.isArray(settings.folders))selectedTrainingFolders=new Set(settings.folders);pendingWordReplay=new Set(rr.map(r=>String(r.word).toLocaleLowerCase()));$('trainingMode').value='all';$('startSet').click()}}
@@ -2102,8 +2466,8 @@ $('openInventory')?.addEventListener('click',setupMobInventory);
   // The default all-folders selection is not a custom selection.
   const explicit=chosen.length>0&&chosen.length<folders.length;
   const count=explicit?chosen.length:folders.length;
-  const names=chosen.slice(0,3).map(f=>f.name).join(', ');
-  summary.textContent=explicit?`${count} папок · ${names}${chosen.length>3?', ...':''}`:`${count} папок`;
+  const names=chosen.slice(0,2).map(f=>f.name).join(', ');
+  summary.textContent=explicit?`${count} папок · ${names}${chosen.length>2?', ...':''}`:`${count} папок`;
  };
  const close=(commit)=>{
   if(!commit&&snapshot){selectedTrainingFolders.clear();snapshot.forEach(id=>selectedTrainingFolders.add(id));saveTrainingFolderSelection();renderTrainingFolderCards();updateTrainingFolderStatus();}
@@ -2193,7 +2557,7 @@ const shuffleMatch=a=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const j=M
 const norm=x=>String(x||'').trim().toLocaleLowerCase();
 const pool=()=>{const usedWords=new Set(),usedTranslations=new Set();return shuffleMatch(vocab.filter(x=>state.selectedFolders.has(x.folderId)&&x.word&&x.translation&&(byId('matchScope').value!=='learning'||wordIsLearning(x.word)))).filter(x=>{const w=norm(x.word),t=norm(x.translation);if(usedWords.has(w)||usedTranslations.has(t))return false;usedWords.add(w);usedTranslations.add(t);return true;});};
 function available(){byId('matchAvailable').textContent='Доступно унікальних пар: '+pool().length;}
-function updateMatchSummary(){const chosen=folders.filter(f=>state.selectedFolders.has(f.id));byId('matchFolderSummary').textContent=chosen.length?chosen.length+' папок · '+chosen.map(f=>f.name).join(', '):'Папки не обрано';available();}
+function updateMatchSummary(){const chosen=folders.filter(f=>state.selectedFolders.has(f.id));byId('matchFolderSummary').textContent=(!chosen.length||chosen.length===folders.length)?folders.length+' папок':chosen.length+' папок · '+chosen.slice(0,2).map(f=>f.name).join(', ')+(chosen.length>2?', ...':'');available();}
 function renderMatchFolders(){const host=byId('matchFolders');host.replaceChildren();folders.forEach(f=>{const count=vocab.filter(w=>w.folderId===f.id).length,selected=state.selectedFolders.has(f.id);const button=document.createElement('button');button.type='button';button.className='folder-choice-card'+(selected?' selected':'');button.setAttribute('aria-pressed',String(selected));button.innerHTML='<span class="choice-check">✓</span><span class="folder-emoji">📁</span><strong></strong><small></small>';button.querySelector('strong').textContent=f.name;button.querySelector('small').textContent=count+' слів';button.addEventListener('click',()=>{if(state.selectedFolders.has(f.id))state.selectedFolders.delete(f.id);else state.selectedFolders.add(f.id);renderMatchFolders();});host.append(button);});updateMatchSummary();}
 let matchFolderSnapshot=null,matchFolderFocus=null;
 function closeMatchPicker(commit){if(!commit&&matchFolderSnapshot)state.selectedFolders=new Set(matchFolderSnapshot);const picker=byId('matchFolderPicker');picker.hidden=true;picker.setAttribute('aria-hidden','true');matchFolderSnapshot=null;renderMatchFolders();matchFolderFocus?.focus();}
@@ -2372,7 +2736,7 @@ if(family==='hub-selection'&&window.__wbV2HubSettings){const cfg=window.__wbV2Hu
 for(let i=queue.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[queue[i],queue[j]]=[queue[j],queue[i]]}queue=queue.slice(0,trainingCount===0?queue.length:trainingCount);index=0;correct=0;attempts=0;sessionStars=0;sessionMaxStars=queue.reduce((n,x)=>n+2*(Number(x.difficulty)||1),0);sessionFirstTry=0;sessionRewarded=new Set();v2CoreId=WB_TRAINING_CORE.start('sentences-v2',{family,levels:[...levels],count:queue.length}).id;v2CoreFinished=false;if(!queue.length)renderTask();else next()}
 function next(){const f=getFamily();if(!f)return map();if(index>=queue.length)return finish();task=queue[index];selected=[];hint=0;attempts=0;visible=true;renderTask()}
 function renderTask(){const f=getFamily();const body=shell(f,{build:'Будуємо',transform:'Перетворюємо',repair:'Ремонтуємо'}[mode]);if(!queue.length){body.innerHTML='<div class="v2-card"><p>Для цієї теми поки немає придатних речень. Додай їх у бібліотеці V1.</p></div>';return}const words=splitSentence(task.sentence),roles=sentenceRoles(words),seed=words.map((w,i)=>({word:w,id:i}));const mixed=WB_SENTENCE_BLOCKS.shuffle(seed);
-const p=progress()[f.id]||{};body.innerHTML=`<div class="v2-card"><div class="v2-row"><strong>Завдання ${index+1} / ${queue.length}</strong><span>🏆 ${correct} правильних</span><span>💚 ${sessionStars} / ${sessionMaxStars}</span><span>🧱 ${Math.min(10,p.completed||0)} / 10 блоків споруди</span></div><div class="v2-progress"><span style="width:${index/queue.length*100}%"></span></div><p>${mode==='build'?'Заповни порожні слоти словами. Крапку додавати не потрібно.':mode==='transform'?'Склади речення за зразком із цієї теми.':'Знайди правильний порядок блоків.'}</p><p class="v2-translation-prompt">${safe(task.translation||'Склади правильне англійське речення.')}</p><div class="v2-zone" id="v2-answer" aria-label="Складене речення"></div><h3>Блоки</h3><div class="v2-zone" id="v2-bank" aria-label="Доступні слова"></div><div class="v2-row"><button id="v2-check" type="button">✅ Перевірити</button><button id="v2-clear" type="button">↩️ Спочатку</button><button id="v2-hint" type="button">💡 Підказка</button><button id="v2-sound" type="button">🔊 Послухати</button></div><div id="v2-feedback" role="status"></div></div>`;
+const p=progress()[f.id]||{};body.innerHTML=`<div class="v2-card"><div class="v2-row"><strong>Завдання ${index+1} / ${queue.length}</strong><span>🏆 ${correct} правильних</span><span>💚 ${sessionStars} / ${sessionMaxStars}</span><span>🧱 ${Math.min(10,p.completed||0)} / 10 блоків споруди</span></div><div class="v2-progress"><span style="width:${index/queue.length*100}%"></span></div><p>${mode==='build'?'Заповни порожні слоти словами. Крапку додавати не потрібно.':mode==='transform'?'Склади речення за зразком із цієї теми.':'Знайди правильний порядок блоків.'}</p><p class="v2-translation-prompt">${safe(task.translation||'Склади правильне англійське речення.')}</p><div class="v2-zone" id="v2-answer" aria-label="Складене речення"></div><h3>Блоки</h3><div class="v2-zone" id="v2-bank" aria-label="Доступні слова"></div><div class="v2-row"><button id="v2-check" type="button">✅ Перевірити</button><button id="v2-clear" type="button" aria-label="Спочатку" title="Спочатку">↩️</button><button id="v2-hint" type="button" hidden aria-hidden="true" tabindex="-1">💡 Підказка</button><button id="v2-sound" type="button" aria-label="Прослухати речення" title="Прослухати речення">🎙️</button></div><div id="v2-feedback" role="status"></div></div>`;
 // Keep every source token intact; only reorder, never rewrite the dictionary.
 const bank=mixed.map(x=>({word:words[x.id],id:x.id}));selected=Array(words.length).fill(null);
 function draw(){
@@ -2388,7 +2752,7 @@ function draw(){
  bank.filter(x=>!selected.includes(x.id)).forEach(x=>{const b=button('',()=>{const empty=selected.findIndex(v=>v===null||v===undefined);if(empty<0)return;selected[empty]=x.id;draw()});b.setAttribute('aria-label','Додати '+x.word);b.innerHTML=tokens([x.word],[roles[x.id]]);bankZone.append(b)});
  $('v2-check').disabled=selected.some(x=>x===null||x===undefined);
 }
-draw();$('v2-clear').onclick=()=>{selected=Array(words.length).fill(null);draw();$('v2-feedback').textContent=''};$('v2-sound').onclick=()=>speak(task.sentence);$('v2-hint').onclick=()=>{hint++;const roleNames={subject:'Хто? / Підмет',helper:'Помічник',negation:'Заперечення',action:'Дія',object:'Предмет / інше',quality:'Ознака',detail:'Деталь'};const pattern=words.map((word,i)=>{const role=roles[i];return `<span class="v2-token v2-${role}" title="${safe(roleNames[role]||'Слово')}">${safe(roleNames[role]||'Слово')}</span>`}).join('');$('v2-feedback').innerHTML=`<div class="v2-tip"><b>📜 Креслення речення</b><p>Склади блоки в такому порядку:</p><div class="v2-row">${pattern}<span class="v2-auto-punct">${String(task.sentence).trim().endsWith('?')?'?':'.'}</span></div></div>`};$('v2-check').onclick=()=>{attempts++;const ok=selected.length===words.length&&selected.every((id,i)=>words[id]===words[i]);WB_TRAINING_CORE.attempt('sentences-v2',task.id||String(index),selected.map(id=>words[id]||'').join(' '),ok);if(ok){correct++;if(attempts===1){sessionFirstTry++;if(!String(task.id||'').startsWith('ga-v2:')){try{const k='wordbuilder_v2_known_v1',v=JSON.parse(localStorage.getItem(k)||'{}');v[String(task.id)]=true;localStorage.setItem(k,JSON.stringify(v))}catch{}}}const earned=2*(Number(task.difficulty)||1);if(!sessionRewarded.has(task.id||index)){sessionRewarded.add(task.id||index);sessionStars+=earned;try{addDailyStars(earned,'sentence')}catch(e){console.warn('V2 daily reward unavailable',e)}}const pr=progress();pr[f.id]=pr[f.id]||{completed:0};pr[f.id].completed=(pr[f.id].completed||0)+1;save(pr);$('v2-feedback').innerHTML=`<div class="v2-good v2-result">✨ Правильно! +${earned} 💚 та 1 будівельний блок</div>`;$('v2-check').disabled=true;const nextBtn=button(index===queue.length-1?'🏆 Завершити':'➡️ Наступне речення',()=>{index++;next()});$('v2-feedback').append(nextBtn);speak(task.sentence)}else{document.querySelectorAll('#v2-answer .v2-slot').forEach((b,i)=>{b.classList.toggle('v2-wrong',words[selected[i]]!==words[i])});$('v2-feedback').innerHTML='<div class="v2-error">Червоні блоки стоять не на своїх місцях. Спробуй ще раз!</div>'}}}
+draw();$('v2-clear').onclick=()=>{selected=Array(words.length).fill(null);draw();$('v2-feedback').textContent=''};$('v2-sound').onclick=()=>speak(task.sentence);$('v2-hint').onclick=()=>{hint++;const roleNames={subject:'Хто? / Підмет',helper:'Помічник',negation:'Заперечення',action:'Дія',object:'Предмет / інше',quality:'Ознака',detail:'Деталь'};const pattern=words.map((word,i)=>{const role=roles[i];return `<span class="v2-token v2-${role}" title="${safe(roleNames[role]||'Слово')}">${safe(roleNames[role]||'Слово')}</span>`}).join('');$('v2-feedback').innerHTML=`<div class="v2-tip"><b>📜 Креслення речення</b><p>Склади блоки в такому порядку:</p><div class="v2-row">${pattern}<span class="v2-auto-punct">${String(task.sentence).trim().endsWith('?')?'?':'.'}</span></div></div>`};$('v2-check').onclick=()=>{attempts++;const ok=selected.length===words.length&&selected.every((id,i)=>words[id]===words[i]);WB_TRAINING_CORE.attempt('sentences-v2',task.id||String(index),selected.map(id=>words[id]||'').join(' '),ok);if(ok){correct++;if(attempts===1){sessionFirstTry++;if(!String(task.id||'').startsWith('ga-v2:')){try{const k='wordbuilder_v2_known_v1',v=JSON.parse(localStorage.getItem(k)||'{}');v[String(task.id)]=true;localStorage.setItem(k,JSON.stringify(v))}catch{}}}const earned=2*(Number(task.difficulty)||1);if(!sessionRewarded.has(task.id||index)){sessionRewarded.add(task.id||index);sessionStars+=earned;try{addDailyStars(earned,'sentence')}catch(e){console.warn('V2 daily reward unavailable',e)}}const pr=progress();pr[f.id]=pr[f.id]||{completed:0};pr[f.id].completed=(pr[f.id].completed||0)+1;save(pr);$('v2-feedback').innerHTML=`<div class="v2-good v2-result">✨ Правильно! +${earned} 💚 та 1 будівельний блок</div>`;const checkBtn=$('v2-check');checkBtn.textContent=index===queue.length-1?'🏆 Завершити':'➡️ Наступне';checkBtn.onclick=()=>{index++;next()};checkBtn.classList.add('v2-next-ready');speak(task.sentence)}else{document.querySelectorAll('#v2-answer .v2-slot').forEach((b,i)=>{b.classList.toggle('v2-wrong',words[selected[i]]!==words[i])});$('v2-feedback').innerHTML='<div class="v2-error">Червоні блоки стоять не на своїх місцях. Спробуй ще раз!</div>'}}}
 function finish(){
  if(v2CoreFinished)return;v2CoreFinished=true;
  const f=getFamily(),p=progress()[f.id]||{},results=queue.map((x,i)=>({sentence:x.sentence,translation:x.translation||'',difficulty:Number(x.difficulty)||1}));
@@ -3032,7 +3396,7 @@ function gaSettings(target,ids,onStart){
   const supported=true;
   tiles.querySelectorAll('button').forEach(b=>{const active=b.dataset.mode===selectedType;b.classList.toggle('ga-training-tile-active',active);b.setAttribute('aria-pressed',String(active))});
   target.querySelector('#ga-r1-mode-note').textContent=({choice:'🎯 Обери один із двох варіантів.',gap:'⌨️ Впиши лише пропущене слово.',error:'🔎 Натисни на слово з помилкою та виправ його.',transform:'🔄 Змінюй слова у реченні за умовою.',build:'🏗️ Складай речення з блоків.',matching:'🔗 Поєднай англійські речення з перекладами.',listening:'🎧 Послухай речення та виконай завдання свого рівня.',mixed:'✨ Кожен тип завдання має свій спосіб відповіді.'})[selectedType];
-  target.querySelector('#ga-shared-available').textContent=`Доступно: ${bank.length} завдань (${gaScope==='learning'?'Вивчаю':'Усі'}) · Обрано тем: ${selected.length}`;
+  target.querySelector('#ga-shared-available').textContent=`Доступно: ${bank.length} завдань (${gaScope==='learning'?'Вивчаю':'Усі'}) · Обрано тем: ${selected.length}`+(bank.length===0?' · Спробуй «Усі» або інший рівень/тип тренування.':'');
   target.querySelector('#ga-shared-start').disabled=!bank.length||!supported;
  }
  update();
@@ -3042,7 +3406,7 @@ function gaSettings(target,ids,onStart){
   onStart(ids());
  };
 }
-function updateRegionSettings(){const target=document.getElementById('ga-region-settings');if(!target)return;const ids=TOPICS.filter(t=>t.region===gaRegion).map(t=>t.id);gaSettings(target,()=>ids.filter(id=>gaSelectedTopics.has(id)),selected=>gaStart(selected,{region:gaRegion}))}
+function updateRegionSettings(){const target=document.getElementById('ga-region-settings');if(!target)return;const ids=TOPICS.filter(t=>t.region===gaRegion).map(t=>t.id);gaSettings(target,()=>{const chosen=ids.filter(id=>gaSelectedTopics.has(id));return chosen.length?chosen:ids},selected=>gaStart(selected,{region:gaRegion}))}
 function gaTopic(id,tab='guide'){
  if(id==='articles'){if(tab==='practice')return gaOpenPracticeForTopic(id);return openArticles('guide')}
  current=TOPICS.find(t=>t.id===id);if(!current)return gaMap();
@@ -3050,13 +3414,6 @@ function gaTopic(id,tab='guide'){
  area.innerHTML=`<div class="ga-head"><button id="ga-topic-back" type="button">← До регіону</button><h2>${current.icon} ${esc(current.name)}</h2></div><div class="ga-topic-actions"><button id="ga-topic-practice" type="button">🎯 Тренування</button></div><div id="ga-topic-body"></div>`;
  area.querySelector('#ga-topic-back').onclick=gaMap;
  area.querySelector('#ga-topic-practice').onclick=()=>gaOpenPracticeForTopic(id);
- const links={plural:'there',demonstratives:'basic',articles:'basic',possessives:'have',habits:'simple',time:'past',rules:'can'};
- const familyId=links[id],v2=window.WB_SENTENCE_V2_BRIDGE;
- if(familyId&&v2?.available().some(f=>f.id===familyId)){
-  const launch=btn('🏰 Sentence Builder V2',()=>v2.openFamily(familyId));
-  launch.title='Відкрити пов’язану тему у наявному Sentence Builder V2';
-  area.querySelector('.ga-topic-actions').append(launch);
- }
  gaGuide(id);
 }
 function gaR4TopicStats(id){
@@ -3080,6 +3437,8 @@ function gaStart(ids,context){
  gaSessionId='ga-session-'+Date.now()+'-'+Math.random().toString(36).slice(2);gaFinished=false;
  WB_TRAINING_CORE.start('grammar',{topicIds:ids,levels:[...gaLevels],count:gaQueue.length,exerciseTypes:[type],schemaVersion:2},gaSessionId);
  gaQuestion();
+ const heading=area.querySelector('h2');
+ if(heading){let label=area.querySelector('#ga-active-training-name');if(!label){label=document.createElement('div');label.id='ga-active-training-name';heading.insertAdjacentElement('afterend',label)}const names={choice:'🎯 Обери правильно',gap:'🧩 Заповни пропуск',error:'🔍 Знайди помилку',transform:'🔄 Перетвори речення',build:'🏗️ Побудуй речення',matching:'🔗 Знайди пару',listening:'🎧 Аудіювання'};label.textContent=names[type]||type;}
 }
 function gaGrammarTranslation(x){
  if(typeof x.translation==='string'&&x.translation.trim())return x.translation.trim();
@@ -3090,10 +3449,29 @@ function gaGrammarTranslation(x){
  return match?match.translation.trim():'';
 }
 function gaSplitPrompt(text){
- let value=String(text||'').trim(),situation='',instruction='Обери правильний варіант.';
- const context=value.match(/^(Ситуація:\s*.*?\.)\s*/i);if(context){situation=context[1];value=value.slice(context[0].length).trim()}
- const task=value.match(/^(Обери [^.?!]+[.!?])\s*/i);if(task){instruction=task[1];value=value.slice(task[0].length).trim()}
- return {situation,instruction,question:value||String(text||'')};
+ const original=String(text||'').trim();
+ let value=original,situation='',instruction='Обери правильний варіант.',question='';
+ const context=value.match(/^(Ситуація:\s*.*?[.!?])\s*/i);
+ if(context){situation=context[1];value=value.slice(context[0].length).trim()}
+ // All choice records use the same display contract. Keep authored instructions,
+ // but separate the actual English sentence from the Ukrainian task wording.
+ const englishStart=/(?:^|[.!?]\s+)(?=["“'‘(]*[A-Z][a-z]+(?:\s|[.!?]|$))/g;
+ let match,cut=-1;
+ while((match=englishStart.exec(value))!==null){
+  const candidate=value.slice(match.index).replace(/^[.!?]\s+/, '').trim();
+  if(/[A-Za-z]{2,}/.test(candidate)&&(/___+|\b(?:is|are|has|have|can|the|a|an|this|that|these|those|there|do|does|was|were)\b/i.test(candidate)||/[.!?]$/.test(candidate))){cut=match.index;break}
+ }
+ if(cut>=0){
+  const prefix=value.slice(0,cut).trim();
+  question=value.slice(cut).replace(/^[.!?]\s+/, '').trim();
+  if(prefix)instruction=/[.!?]$/.test(prefix)?prefix:prefix+'.';
+ }else{
+  const task=value.match(/^(Обери [^.?!]+[.!?])\s*/i);
+  if(task){instruction=task[1];question=value.slice(task[0].length).trim()}
+  else question=value;
+ }
+ if(!question)question=original;
+ return {situation,instruction,question};
 }
 // Stage 8 Grammar Listening: authored bank variants, not an automatic conversion of all records.
 function gaListeningPool(ids,levels){
@@ -3182,24 +3560,24 @@ function gaMatchingQuestion(){
  if(gaIndex>=gaQueue.length)return gaFinish();
  const batch=gaQueue.slice(gaIndex,gaIndex+Math.min(4,gaQueue.length-gaIndex));
  const host=area.querySelector('#ga-topic-body')||area.querySelector('#ga-region-view')||area;
- host.innerHTML='<div class="ga-card ga-task-card"><h3>🔗 Знайди пару · '+(gaIndex+1)+'–'+(gaIndex+batch.length)+' / '+gaQueue.length+'</h3><p>З’єднай англійське речення з правильним українським перекладом. Натисни по одному елементу в кожній колонці.</p><div class="ga-match-layout"><div class="ga-match-column" id="ga-match-en"></div><div class="ga-match-column" id="ga-match-ua"></div></div><p id="ga-match-feedback" role="status" aria-live="polite"></p><div class="ga-task-navigation" id="ga-match-next"></div></div>';
+ host.innerHTML='<div class="ga-card ga-task-card wb-matching-task"><h3>🔗 Знайди пару · '+(gaIndex+1)+'–'+(gaIndex+batch.length)+' / '+gaQueue.length+'</h3><p>Обери речення EN, потім його переклад UA.</p><div class="ga-match-layout wb-match-board"><div class="ga-match-column wb-match-en" id="ga-match-en"><h4>📦 РЕЧЕННЯ · EN</h4></div><div class="ga-match-column wb-match-ua" id="ga-match-ua"><h4>📖 ПЕРЕКЛАД · UA</h4></div></div><div class="wb-match-progress" id="ga-match-progress" aria-live="polite">💎 0 / ' +batch.length+ ' пар знайдено</div><p id="ga-match-feedback" role="status" aria-live="polite"></p><div class="ga-task-navigation" id="ga-match-next"></div></div>';
  const left=host.querySelector('#ga-match-en'),right=host.querySelector('#ga-match-ua'),feedback=host.querySelector('#ga-match-feedback');
  let chosen=null,completed=new Set(),attempts=new Map(),next=host.querySelector('#ga-match-next');
  const shuffled=WB_SENTENCE_BLOCKS.shuffle(batch.slice());
- function button(x,side){const b=document.createElement('button');b.type='button';b.className='ga-match-option';b.dataset.key=x.id;b.textContent=side==='en'?String(x.prompt):String(x.translation);b.style.cssText='display:block;width:100%;text-align:left;margin:6px 0;padding:12px;border:2px solid #a9b9d5;border-radius:12px;background:#fff;color:#17233c;white-space:normal;overflow-wrap:anywhere';b.addEventListener('click',()=>pick(x,b,side));return b}
+ function button(x,side){const b=document.createElement('button');b.type='button';b.className='ga-match-option wb-match-card '+(side==='en'?'wb-match-source':'wb-match-translation');b.dataset.key=x.id;const icon=document.createElement('span');icon.className='match-object '+(side==='en'?'match-object-chest':'match-object-ore');icon.setAttribute('aria-hidden','true');const label=document.createElement('span');label.className='wb-match-label';label.textContent=side==='en'?String(x.prompt):String(x.translation);b.append(icon,label);b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>pick(x,b,side));return b}
  batch.forEach(x=>left.append(button(x,'en')));shuffled.forEach(x=>right.append(button(x,'ua')));
- const grid=host.querySelector('.ga-match-layout');grid.style.cssText='display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px';
+ const grid=host.querySelector('.ga-match-layout');grid.classList.add('wb-match-ready');
  function pick(x,b,side){if(completed.has(x.id))return;
-  if(side==='en'){left.querySelectorAll('button').forEach(el=>el.style.outline='');chosen=x.id;b.style.outline='3px solid #2563eb';feedback.textContent='Тепер обери український переклад.';return}
+  if(side==='en'){left.querySelectorAll('button').forEach(el=>{el.classList.remove('selected');el.setAttribute('aria-pressed','false')});chosen=x.id;b.classList.add('selected');b.setAttribute('aria-pressed','true');feedback.textContent='Тепер обери український переклад.';return}
   if(!chosen){feedback.textContent='Спочатку обери англійське речення.';return}
   const source=batch.find(item=>item.id===chosen);attempts.set(source.id,(attempts.get(source.id)||0)+1);
   WB_TRAINING_CORE.attempt('grammar',source.id,x.id,source.id===x.id);
-  if(source.id!==x.id){feedback.textContent='❌ Не та пара. Спробуй ще раз.';return}
-  completed.add(x.id);gaCorrect++;const first=(attempts.get(x.id)||1)===1;if(first)gaFirst++;
+  if(source.id!==x.id){b.classList.remove('wrong');void b.offsetWidth;b.classList.add('wrong');setTimeout(()=>b.classList.remove('wrong'),450);feedback.textContent='❌ Не та пара. Спробуй ще раз.';return}
+  completed.add(x.id);const progress=host.querySelector('#ga-match-progress');if(progress)progress.textContent='💎 '+completed.size+' / '+batch.length+' пар знайдено';gaCorrect++;const first=(attempts.get(x.id)||1)===1;if(first)gaFirst++;
   const earned=2*(Number(x.difficulty)||1);gaEarned+=earned;
   gaRecords.push({id:x.id,topicId:x.topicId,subtopicId:x.subtopicId||x.topicId,exerciseType:'matching',attempts:attempts.get(x.id)||1,firstTry:first,difficulty:x.difficulty,points:earned,familyId:x.familyId});
-  host.querySelectorAll('button[data-key]').forEach(el=>{if(el.dataset.key===x.id){el.disabled=true;el.style.background='#dcfce7';el.style.color='#14532d';el.style.borderColor='#16a34a'}});
-  chosen=null;left.querySelectorAll('button').forEach(el=>el.style.outline='');feedback.textContent='✅ Правильно! Знайдено '+completed.size+' із '+batch.length+' пар.';
+  host.querySelectorAll('button[data-key]').forEach(el=>{if(el.dataset.key===x.id){el.disabled=true;el.classList.add('matched');el.style.setProperty('background','#9ce1aa','important');el.style.setProperty('background-color','#9ce1aa','important');el.style.setProperty('color','#123d29','important');el.style.setProperty('border-color','#187b45','important');el.setAttribute('aria-label','✓ Пару знайдено: '+el.textContent);el.setAttribute('aria-pressed','false')}});
+  chosen=null;left.querySelectorAll('button').forEach(el=>{el.classList.remove('selected');el.setAttribute('aria-pressed','false')});feedback.textContent='✅ Правильно! Знайдено '+completed.size+' із '+batch.length+' пар.';
   if(completed.size===batch.length){const go=btn(gaIndex+batch.length>=gaQueue.length?'🏆 Завершити':'Далі →',()=>{gaIndex+=batch.length;gaQuestion()});next.append(go)}
  }
 }
@@ -3213,7 +3591,7 @@ function gaQuestion(){
  const areaBody=area.querySelector('#ga-topic-body')||area.querySelector('#ga-region-view')||area;
  areaBody.innerHTML=`<div class="ga-card ga-task-card"><h3>🧱 Завдання ${gaIndex+1}/${gaQueue.length}</h3>
  <p>Тема: ${esc(TOPICS.find(t=>t.id===x.topicId)?.name||x.topicId)} · Рівень ${x.difficulty}</p>
- <p class="ga-situation">${esc(choiceParts.situation)}</p><p class="ga-instruction">${esc(choiceParts.instruction)}</p><div class="ga-task-prompt ga-quest-frame" id="ga-task-prompt" aria-live="polite">${esc(choiceParts.question)}</div>
+ <p class="ga-situation">${esc(choiceParts.situation)}</p><div class="ga-choice-instruction"><span class="ga-choice-label">Інструкція</span><p class="ga-instruction">${esc(choiceParts.instruction)}</p></div><div class="ga-choice-question"><span class="ga-choice-label">Речення</span><div class="ga-task-prompt ga-quest-frame" id="ga-task-prompt" aria-live="polite">${esc(choiceParts.question)}</div></div>
  
  <div class="ga-options" id="ga-answers"></div><div id="ga-answer-feedback" role="status" aria-live="polite"></div>
  <div class="ga-task-navigation" id="ga-task-navigation"></div></div>`;
@@ -3292,11 +3670,15 @@ function gaWordEditor(host,exercise,submit){
  if(type==='error')host.append(info);
  let serial=0;
  const make=text=>({tokenId:String(exercise.id||'exercise')+':added-'+(++serial),text,original:text});
- let tokens=Array.isArray(exercise.editableTokens)&&exercise.editableTokens.length?exercise.editableTokens.map(t=>({...t,original:t.original||t.text})):WB_GRAMMAR_EXERCISES.tokenize(source).map((text,i)=>({tokenId:String(exercise.id||'exercise')+':t'+(i+1),text,original:text}));
+ let tokens=type!=='transform'&&Array.isArray(exercise.editableTokens)&&exercise.editableTokens.length?exercise.editableTokens.map(t=>({...t,original:t.original||t.text})):WB_GRAMMAR_EXERCISES.tokenize(source).map((text,i)=>({tokenId:String(exercise.id||'exercise')+':t'+(i+1),text,original:text}));
  let selectedIndex=-1;
  const wrap=document.createElement('div');wrap.className='ga-inline-editor';wrap.setAttribute('aria-label','Редактор речення');host.append(wrap);
  const status=document.createElement('div');status.className='ga-muted';status.setAttribute('aria-live','polite');host.append(status);
  const sentence=()=>tokens.map(t=>t.text).join(' ').replace(/\s+([.,!?;:])/g,'$1').replace(/([([{])\s+/g,'$1').trim();
+ let renderEditor=()=>{};
+ let transformToolbar=null;
+ let dragJustEnded=false;
+ const swapTokens=(a,b)=>{if(a===b||a<0||b<0||a>=tokens.length||b>=tokens.length)return;[tokens[a],tokens[b]]=[tokens[b],tokens[a]];selectedIndex=b;draw();renderEditor();status.textContent='Слова поміняно місцями: '+sentence()};
  const draw=()=>{
   wrap.replaceChildren();
   tokens.forEach((token,index)=>{
@@ -3310,22 +3692,39 @@ function gaWordEditor(host,exercise,submit){
     row.append(input,ok);input.focus();input.select();
    });row.append(word);
    if(type==='error'&&token.text!==token.original){const reset=document.createElement('button');reset.type='button';reset.className='ga-token-reset';reset.textContent='↩';reset.title='Повернути початкове слово';reset.setAttribute('aria-label','Відновити '+token.original);reset.addEventListener('click',()=>{token.text=token.original;draw()});row.append(reset)}
-   if(type==='transform'){word.classList.toggle('ga-token-selected',index===selectedIndex);word.addEventListener('click',()=>{selectedIndex=index;draw()})}
+   if(type==='transform'){word.classList.toggle('ga-token-selected',index===selectedIndex);word.setAttribute('aria-pressed',String(index===selectedIndex));word.dataset.tokenIndex=String(index);
+    word.addEventListener('click',()=>{if(dragJustEnded){dragJustEnded=false;return}selectedIndex=index;draw();renderEditor();const field=transformToolbar?.querySelector('input');if(field){field.focus();field.select()}});
+    word.addEventListener('pointerdown',e=>{if(e.button!==0)return;const startX=e.clientX,startY=e.clientY;let dragging=false;word.setPointerCapture(e.pointerId);
+      const move=ev=>{if(Math.hypot(ev.clientX-startX,ev.clientY-startY)>9){dragging=true;word.classList.add('ga-token-dragging')}};
+      const finish=ev=>{word.removeEventListener('pointermove',move);word.removeEventListener('pointerup',finish);word.removeEventListener('pointercancel',cancel);word.classList.remove('ga-token-dragging');if(!dragging)return;
+        dragJustEnded=true;setTimeout(()=>{dragJustEnded=false},100);const target=document.elementFromPoint(ev.clientX,ev.clientY)?.closest('.ga-token-word');const dest=target&&wrap.contains(target)?Number(target.dataset.tokenIndex):-1;swapTokens(index,dest)};
+      const cancel=()=>{word.removeEventListener('pointermove',move);word.removeEventListener('pointerup',finish);word.removeEventListener('pointercancel',cancel);word.classList.remove('ga-token-dragging')};
+      word.addEventListener('pointermove',move);word.addEventListener('pointerup',finish);word.addEventListener('pointercancel',cancel);
+    })}
    wrap.append(row);
   });status.textContent=sentence()||'Речення порожнє';
  };
  if(type==='transform'){
-  info.textContent=instruction||'Обери слово, потім зміни, додай, видали або перемісти його.';
-  const help=document.createElement('p');help.className='ga-muted';help.textContent='① Натисни слово у рамці. ② Обери дію нижче. ③ Перевір готове речення.';host.insertBefore(help,wrap);
-  const toolbar=document.createElement('div');toolbar.className='ga-transform-toolbar';host.append(toolbar);
-  const selected=()=>tokens[selectedIndex];
-  const act=(label,fn)=>toolbar.append(btn(label,()=>{if(!selected()){status.textContent='Спочатку обери слово у реченні.';return}fn();draw()}));
-  act('✏️ Змінити',()=>{const v=window.prompt('Нове слово:',selected().text);if(v&&v.trim())selected().text=v.trim()});
-  act('＋ Додати після',()=>{const v=window.prompt('Додати слово після вибраного:');if(v&&v.trim())tokens.splice(selectedIndex+1,0,make(v.trim()))});
-  act('✕ Видалити',()=>{tokens.splice(selectedIndex,1);selectedIndex=Math.min(selectedIndex,tokens.length-1)});
-  act('← Ліворуч',()=>{if(selectedIndex>0){[tokens[selectedIndex-1],tokens[selectedIndex]]=[tokens[selectedIndex],tokens[selectedIndex-1]];selectedIndex--}});
-  act('→ Праворуч',()=>{if(selectedIndex<tokens.length-1){[tokens[selectedIndex+1],tokens[selectedIndex]]=[tokens[selectedIndex],tokens[selectedIndex+1]];selectedIndex++}});
-  toolbar.append(btn('↩ Початкове речення',()=>{tokens=WB_GRAMMAR_EXERCISES.tokenize(source).map((text,i)=>({tokenId:String(exercise.id||'exercise')+':t'+(i+1),text,original:text}));selectedIndex=-1;draw()}));
+  const help=document.createElement('p');help.className='ga-transform-compact-help';help.textContent='Зміни речення відповідно до українського перекладу. Перетягни слово на інше, щоб поміняти їх місцями, або натисни слово для редагування. Потім перевір.';host.insertBefore(help,wrap);
+  const layout=document.createElement('div');layout.className='ga-transform-layout';host.insertBefore(layout,wrap);layout.append(wrap);
+  const toolbar=document.createElement('aside');toolbar.className='ga-transform-context';toolbar.setAttribute('aria-label','Дії з вибраним словом');transformToolbar=toolbar;host.insertBefore(toolbar,status);
+  renderEditor=()=>{
+   toolbar.replaceChildren();const token=tokens[selectedIndex];
+   const heading=document.createElement('strong');heading.textContent=token?'Редагуємо: '+token.text:'Обери слово';toolbar.append(heading);
+   if(!token){const hint=document.createElement('p');hint.textContent='Спочатку натисни слово вище. Тут можна змінити його, додати нове після нього або видалити.';toolbar.append(hint);return}
+   const input=document.createElement('input');input.type='text';input.value=token.text;input.maxLength=80;input.setAttribute('aria-label','Редагувати вибране слово');toolbar.append(input);
+   const actions=document.createElement('div');actions.className='ga-transform-context-actions';toolbar.append(actions);
+   const action=(label,handler)=>{const b=btn(label,handler);b.type='button';actions.append(b);return b};
+   const apply=()=>{const v=input.value.trim();if(!v){status.textContent='Введи слово перед застосуванням.';return}token.text=v;draw();renderEditor()};
+   action('✓ Застосувати',apply);
+   action('+ Додати після',()=>{const v=input.value.trim();if(!v){status.textContent='Введи слово для додавання.';return}tokens.splice(selectedIndex+1,0,make(v));selectedIndex++;draw();renderEditor()});
+   action('✕ Видалити',()=>{tokens.splice(selectedIndex,1);selectedIndex=Math.min(selectedIndex,tokens.length-1);draw();renderEditor()});
+   input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();apply()}if(e.key==='Escape'){e.preventDefault();draw();renderEditor()}});
+  };
+  toolbar.addEventListener('click',e=>e.stopPropagation());
+  const reset=btn('↩ Початкове речення',()=>{tokens=WB_GRAMMAR_EXERCISES.tokenize(source).map((text,i)=>({tokenId:String(exercise.id||'exercise')+':t'+(i+1),text,original:text}));selectedIndex=-1;draw();renderEditor()});reset.className='ga-transform-reset';host.append(reset);
+  // Render after initial slots exist; the menu always follows the selected slot.
+  draw();renderEditor();
  }
  const check=document.createElement('button');check.type='button';check.textContent='✅ Перевірити речення';check.addEventListener('click',()=>submit(sentence()));host.append(check);
  draw();return {disable(){wrap.querySelectorAll('button,input').forEach(el=>el.disabled=true);check.disabled=true}};
@@ -3336,7 +3735,7 @@ function gaG4Question(){
  if(x.exerciseType==='build')return gaBuildQuestion(x);
  const host=area.querySelector('#ga-topic-body')||area.querySelector('#ga-region-view')||area;
  const title={gap:'🧩 Заповни пропуск',error:'🔍 Знайди помилку',transform:'🔄 Перетвори речення'}[x.exerciseType]||'Тренування';
- host.innerHTML=`<div class="ga-card ga-task-card ga-g4-card"><h3>${title} · ${gaIndex+1}/${gaQueue.length}</h3><p class="ga-muted">${esc(TOPICS.find(t=>t.id===x.topicId)?.name||x.topicId)} · Рівень ${x.difficulty}</p><p class="ga-muted">${x.exerciseType==='transform'?'📋 Інструкція: ':''}${esc(x.instruction||({gap:'Доповни речення.',error:'Знайди та виправ помилку.',transform:'Перетвори речення.'}[x.exerciseType]))}</p><div class="ga-task-prompt" id="ga-task-prompt">${x.exerciseType==='transform'?'<small style="display:block;font-size:.75em;margin-bottom:8px">📝 Було:</small>':''}${esc(String(x.exerciseType==='transform'&&String(x.prompt||'').includes('Було:')?String(x.prompt).split('Було:').slice(-1)[0].trim():x.prompt||'').replace(/\s*\([^)]*\)/g,''))}</div>${gaContextHint(x)?`<p class="ga-g4-context">💡 ${esc(gaContextHint(x))}</p>`:''}<div id="ga-g4-answer"></div><div id="ga-answer-feedback" role="status" aria-live="polite"></div><div class="ga-task-navigation" id="ga-task-navigation"></div></div>`;
+ host.innerHTML=`<div class="ga-card ga-task-card ga-g4-card"><h3>${title} · ${gaIndex+1}/${gaQueue.length}</h3><p class="ga-muted">${esc(TOPICS.find(t=>t.id===x.topicId)?.name||x.topicId)} · Рівень ${x.difficulty}</p><p class="ga-muted">${x.exerciseType==='transform'?'📋 Інструкція: ':''}${esc(x.instruction||({gap:'Доповни речення.',error:'Знайди та виправ помилку.',transform:'Перетвори речення.'}[x.exerciseType]))}</p><div class="ga-task-prompt" id="ga-task-prompt">${x.exerciseType==='transform'?'<small style="display:block;font-size:.75em;margin-bottom:8px">📝 Було:</small>':''}${esc(String(x.exerciseType==='transform'&&String(x.prompt||'').includes('Було:')?String(x.prompt).split('Було:').slice(-1)[0].trim():x.prompt||'').replace(/\s*\([^)]*\)/g,''))}</div>${gaContextHint(x)?`<p class="ga-g4-context">💡 ${esc(gaContextHint(x))}</p>`:''}${x.exerciseType==='transform'&&x.translation?`<p class="ga-transform-goal"><b>🎯 Збери речення:</b> ${esc(x.translation)}</p>`:''}<div id="ga-g4-answer"></div><div id="ga-answer-feedback" role="status" aria-live="polite"></div><div class="ga-task-navigation" id="ga-task-navigation"></div></div>`;
  const controls=host.querySelector('#ga-g4-answer'),feedback=host.querySelector('#ga-answer-feedback');
  let solved=false;
  function submit(value){
@@ -3580,7 +3979,7 @@ const home=document.querySelector('#page-home .adventure-quests');if(home){const
  const nav=document.querySelector('.bottom-nav'),workbench=nav?.querySelector('[data-go="more"]');if(nav&&workbench)nav.append(workbench);
  function visibility(){const active=page.querySelector('[data-lib][aria-pressed="true"]')?.dataset.lib;const edit=page.classList.contains('wb-edit-mode');for(const [el,kind] of [[word,'words'],[sent,'sentences'],[audio,'listening']])if(el)el.hidden=!(edit&&active===kind)}
  page.addEventListener('click',()=>setTimeout(visibility,0));visibility();
- const more=document.getElementById('moreContent');if(more){const backup=document.createElement('section');backup.className='more-section';backup.innerHTML='<h3>💾 Резервні копії</h3><p>Повна копія прогресу, словника, налаштувань та власних матеріалів.</p><button type="button" id="wb-full-backup">📥 Завантажити повну копію</button>';more.append(backup);backup.querySelector('#wb-full-backup').addEventListener('click',()=>WB_PROGRESS_V2.exportBackup());}
+ const more=document.getElementById('moreContent');if(more){const backup=document.createElement('section');backup.className='more-section wb-backup-panel';backup.innerHTML='<h3>💾 Резервні копії</h3><p>Повна копія прогресу, словника, налаштувань та власних матеріалів.</p><button type="button" id="wb-full-backup">📥 Завантажити повну копію</button>';more.append(backup);backup.querySelector('#wb-full-backup').addEventListener('click',()=>WB_PROGRESS_V2.exportBackup());}
 })();
 </script>
 <script id="wb-secondary-back-navigation">
@@ -3649,9 +4048,9 @@ function renderBuilder(){panel.replaceChildren();const h=document.createElement(
   }
  }
  const quantity=document.createElement('fieldset');quantity.className='ga-v2-options';const legend=document.createElement('legend');legend.textContent='Кількість речень';quantity.append(legend);
- for(const [n,label] of [[5,'5'],[10,'10'],[20,'20'],[0,'Усі']]){const b=button(label,()=>{amount=n;renderBuilder()});b.classList.toggle('chosen',amount===n);quantity.append(b)}content.append(quantity);
+ for(const [n,label] of [[5,'5'],[10,'10'],[20,'20'],[0,'Усі']]){const b=button(label,()=>{amount=n;renderBuilder()});b.classList.toggle('chosen',amount===n);b.setAttribute('aria-pressed',String(amount===n));quantity.append(b)}content.append(quantity);
  const status=document.createElement('fieldset');status.className='ga-v2-options';const title=document.createElement('legend');title.textContent='Статус';status.append(title);
- for(const [flag,label] of [[false,'Усі'],[true,'Вивчаю']]){const b=button(label,()=>{learning=flag;renderBuilder()});b.classList.toggle('chosen',learning===flag);status.append(b)}content.append(status);
+ for(const [flag,label] of [[false,'Усі'],[true,'Вивчаю']]){const b=button(label,()=>{learning=flag;renderBuilder()});b.classList.toggle('chosen',learning===flag);b.setAttribute('aria-pressed',String(learning===flag));status.append(b)}content.append(status);
  const count=document.createElement('p');count.setAttribute('aria-live','polite');content.append(count);
  const launch=button('▶️ Почати тренування',()=>{if(selected.size)window.WB_V2_HUB?.open([...selected],amount,learning)});content.append(launch);
  function update(){const rows=families.filter(f=>selected.has(f.id)).flatMap(f=>f.items);let statuses={};try{statuses=JSON.parse(localStorage.getItem('wordbuilder_grammar_learning_v1')||'{}')}catch{}
@@ -3720,4 +4119,238 @@ body[data-theme="dark"] .ga-v2-drawing-card{background:#304636;color:#f3efd9}
 #page-grammar-academy #ga-blueprint-topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
 #page-grammar-academy #ga-blueprint-topics .ga-card{display:flex;flex-direction:column;gap:8px}
 #page-grammar-academy #ga-blueprint-topics .ga-card button{margin-top:auto}
+</style><script id="wb-p1-theme-accessibility">
+(()=>{'use strict';
+ const toggle=document.getElementById('themeToggle');if(!toggle)return;
+ const sync=()=>{const dark=document.body.dataset.theme==='dark';toggle.setAttribute('aria-pressed',String(dark));toggle.setAttribute('aria-label',dark?'Увімкнути світлу тему':'Увімкнути темну тему');toggle.title=dark?'Світла тема':'Темна тема';};
+ const observer=new MutationObserver(sync);observer.observe(document.body,{attributes:true,attributeFilter:['data-theme']});toggle.addEventListener('click',()=>requestAnimationFrame(sync));sync();
+})();
+</script><script id="wb-p1-navigation-a11y">
+(()=>{'use strict';
+ const items=[...document.querySelectorAll('.bottom-nav .nav-item')];
+ const sync=()=>{const active=document.querySelector('.app-page.active')?.dataset.page;for(const item of items){if(item.dataset.go===active)item.setAttribute('aria-current','page');else item.removeAttribute('aria-current')}};
+ const host=document.querySelector('.page-host');if(host)new MutationObserver(sync).observe(host,{subtree:true,attributes:true,attributeFilter:['class']});
+ sync();
+})();
+</script><script id="wb-p1-vector-icons">
+(()=>{'use strict';
+ const paths={folder:'M3 7V4h7l3 3h8v13H3z',book:'M4 4h7v16H4z M13 4h7v16h-7z',target:'M12 2v4 M12 18v4 M2 12h4 M18 12h4 M12 6a6 6 0 1 0 0 12a6 6 0 1 0 0-12 M12 10a2 2 0 1 0 0 4a2 2 0 1 0 0-4',puzzle:'M4 4h6v3c0 2 4 2 4 0V4h6v6h-3c-2 0-2 4 0 4h3v6h-6v-3c0-2-4-2-4 0v3H4v-6h3c2 0 2-4 0-4H4z',search:'M10 3a7 7 0 1 0 0 14a7 7 0 1 0 0-14 M15 15l6 6',refresh:'M20 7V3l-4 4h4 M20 7a8 8 0 0 0-14-2 M4 17v4l4-4H4 M4 17a8 8 0 0 0 14 2',build:'M4 20V9l8-5l8 5v11z M4 12h16 M12 4v16',link:'M9 8l-2 0a5 5 0 0 0 0 10h4 M15 16h2a5 5 0 0 0 0-10h-4 M8 12h8',audio:'M4 9h4l5-4v14l-5-4H4z M17 8q5 4 0 8',home:'M3 11l9-8l9 8v10H3z M9 21v-7h6v7',map:'M3 5l6-2l6 2l6-2v16l-6 2l-6-2l-6 2z M9 3v16 M15 5v16',box:'M3 7l9-4l9 4v11l-9 4l-9-4z M3 7l9 5l9-5 M12 12v10',gear:'M10 2h4l1 3l3 1l3-1l2 4l-2 2v3l2 2l-2 4l-3-1l-3 1l-1 3h-4l-1-3l-3-1l-3 1l-2-4l2-2v-3L1 9l2-4l3 1l3-1z M12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6'};
+ const svg=key=>`<svg class="wb-pixel-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter" stroke-linecap="square"><path d="${paths[key]||paths.box}"/></svg>`;
+ const types={choice:'target',gap:'puzzle',error:'search',transform:'refresh',build:'build',matching:'link',listening:'audio'};
+ function sync(root){
+  const nodes=[];if(root.nodeType===1&&root.matches?.('.folder-emoji,.sentence-topic-option'))nodes.push(root);
+  if(root.querySelectorAll)nodes.push(...root.querySelectorAll('.folder-emoji,.sentence-topic-option'));
+  for(const el of nodes){if(el.dataset.wbVector==='1')continue;
+   if(el.classList.contains('sentence-topic-option')){el.insertAdjacentHTML('afterbegin',svg('book'));el.dataset.wbVector='1';continue;}
+   if(el.matches('h2,h3,h4,button')){const first=el.firstChild;if(first?.nodeType===3){const match=first.textContent.match(/^\s*[\p{Extended_Pictographic}\uFE0F\u200D]+\s*/u);if(match){first.textContent=first.textContent.slice(match[0].length);el.insertAdjacentHTML('afterbegin',svg('book')+' ');}}el.dataset.wbVector='1';continue;}
+   let kind='folder';if(el.classList.contains('ga-training-tile-icon'))kind=types[el.closest('[data-mode]')?.dataset.mode]||'target';
+   else if(el.closest('.bottom-nav'))kind=({'home':'home','grammar-academy':'book','results':'map','library':'book','more':'box'})[el.closest('[data-go]')?.dataset.go]||'box';
+   el.innerHTML=svg(kind);el.dataset.wbVector='1';el.setAttribute('aria-hidden','true');
+  }
+ }
+ sync(document);
+ const host=document.querySelector('.page-host');if(host)new MutationObserver(changes=>{for(const c of changes)for(const n of c.addedNodes)if(n.nodeType===1)sync(n)}).observe(host,{childList:true,subtree:true});
+})();
+</script><style id="ga-active-training-heading-style">#page-grammar-academy #ga-active-training-name{margin:5px 0 12px;padding:7px 10px;border-left:4px solid #6f8b66;background:#e4d4ae;color:#302519;font-size:17px;font-weight:750}body[data-theme="dark"] #ga-active-training-name{background:#3c5545!important;color:#fff3dc!important;border-color:#a5bf9c}</style><script id="ga-training-back-to-practice">(()=>{const page=document.getElementById('page-grammar-academy');const back=page?.querySelector('.wb-page-back');if(!back)return;back.addEventListener('click',e=>{if(typeof gaFinished==='undefined'||gaFinished||typeof gaSessionId==='undefined'||!gaSessionId||WB_TRAINING_CORE.get('grammar')?.status!=='active')return;e.preventDefault();e.stopImmediatePropagation();confirmTrainingLeave(()=>{gaFinishPartial();gaPracticeTab=true;gaMap();document.querySelector('#grammar-hub-tabs [data-hub="practice"]')?.click();});},true);})();</script><style id="wb-v2-standard-page-ui">
+/* Align dedicated Sentence V2 screen with the application's Minecraft/moss design. */
+#page-sentence-training .hub-training-wrap{background:#f2e0b7!important;border:3px solid #745636!important;border-radius:13px!important;box-shadow:0 5px #493423!important;padding:12px!important;color:#302519!important}
+#page-sentence-training .hub-training-header{margin-bottom:10px!important}
+#page-sentence-training .hub-training-header h2{font-size:clamp(20px,4.6vw,26px)!important;color:#302519!important;font-weight:800!important}
+#page-sentence-training #hub-training-back{background:#526b47!important;color:#fff!important;border:3px solid #344c32!important;box-shadow:0 4px #263a26!important;border-radius:3px!important;text-shadow:0 1px #172517!important}
+#page-sentence-training .v2-card{background:#fff1cd!important;border:3px solid #82613d!important;box-shadow:0 4px #513b29!important;border-radius:8px!important;padding:12px!important;color:#302519!important}
+#page-sentence-training .v2-card .v2-row{gap:7px!important}
+#page-sentence-training .v2-translation-prompt{background:#fff3d6!important;border:3px solid #94743b!important;border-radius:8px!important;color:#302519!important;padding:12px!important;font-weight:800!important}
+#page-sentence-training #v2-answer,#page-sentence-training #v2-bank{background:#f7e7c1!important;border:2px solid #a68759!important;border-radius:6px!important;padding:9px!important;gap:7px!important;box-shadow:none!important}
+#page-sentence-training #v2-answer .v2-slot{background:#e7d6af!important;border:2px solid #99774c!important;border-radius:3px!important;color:#302519!important;box-shadow:0 3px #614b32!important}
+#page-sentence-training #v2-bank button{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+#page-sentence-training #v2-bank .v2-token{border-radius:4px!important;box-shadow:0 3px #65543b!important}
+#page-sentence-training #v2-check,#page-sentence-training #v2-clear,#page-sentence-training #v2-sound{background:#526b47!important;color:#fff!important;border:3px solid #344c32!important;box-shadow:0 4px #263a26!important;border-radius:3px!important;text-shadow:0 1px #1a2a1b!important}
+#page-sentence-training #v2-check:disabled{background:#b8aa89!important;color:#574c39!important;border-color:#9c8b6d!important;box-shadow:0 3px #786b54!important;text-shadow:none!important}
+#page-sentence-training #v2-hint{display:none!important}
+#page-sentence-training :is(button,.v2-slot):focus-visible{outline:3px solid #d6a748!important;outline-offset:2px!important}
+body[data-theme="dark"] #page-sentence-training .hub-training-wrap{background:#263b30!important;border-color:#71866c!important;color:#f6eed9!important}
+body[data-theme="dark"] #page-sentence-training .hub-training-header h2{color:#f6eed9!important}
+body[data-theme="dark"] #page-sentence-training .v2-card{background:#304538!important;border-color:#83977b!important;color:#f6eed9!important}
+body[data-theme="dark"] #page-sentence-training .v2-translation-prompt{background:#3c4631!important;border-color:#a58e5c!important;color:#fff2d3!important}
+body[data-theme="dark"] #page-sentence-training #v2-answer,body[data-theme="dark"] #page-sentence-training #v2-bank{background:#28392f!important;border-color:#6c816b!important}
+body[data-theme="dark"] #page-sentence-training #v2-answer .v2-slot{background:#514b3c!important;border-color:#ad936b!important;color:#fff1d5!important}
+body[data-theme="dark"] #page-sentence-training #v2-check,body[data-theme="dark"] #page-sentence-training #v2-clear,body[data-theme="dark"] #page-sentence-training #v2-sound,body[data-theme="dark"] #page-sentence-training #hub-training-back{background:#435b42!important;color:#fff!important;border-color:#789074!important}
+@media(max-width:480px){#page-sentence-training .hub-training-wrap{padding:9px!important}#page-sentence-training .v2-card{padding:9px!important}#page-sentence-training #v2-answer,#page-sentence-training #v2-bank{padding:7px!important}}
+</style><style id="wb-preacceptance-a11y">
+/* Final UI consistency and keyboard/touch accessibility. */
+.page-host .app-page :is(button,a,input,select,textarea,[role="button"],[tabindex="0"]):focus-visible,
+.ga-v2-picker :is(button,input):focus-visible{outline:3px solid #e5b44f!important;outline-offset:3px!important}
+.page-host .app-page :is(button,[role="button"]){touch-action:manipulation}
+.page-host .app-page :is(.ga-card,.v2-card,.hub-training-wrap,.ga-task-card){min-width:0;max-width:100%;overflow-wrap:break-word}
+.page-host .app-page :is(.ga-main-tabs,.ga-practice-top,.ga-v2-options,.v2-row){min-width:0}
+#page-sentence-training #v2-clear,#page-sentence-training #v2-sound{min-height:44px!important;min-width:44px!important}
+#page-sentence-training #v2-check{min-height:44px!important}
+#page-sentence-training #v2-answer .v2-slot.v2-wrong{background:#9b3131!important;border-color:#ff6262!important;color:#fff!important}
+body[data-theme="dark"] #page-sentence-training #v2-answer .v2-slot.v2-wrong{background:#9b3131!important;border-color:#ff6262!important;color:#fff!important}
+@media(max-width:480px){#page-sentence-training .v2-row{flex-wrap:wrap}#page-sentence-training #v2-bank .v2-token{max-width:100%;overflow-wrap:anywhere}}
+@media(prefers-reduced-motion:reduce){.page-host .app-page :is(button,.v2-token,.ga-card,.matching-card){animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style><style id="wb-grammar-transform-context-v3">
+#page-grammar-academy .ga-g4-card>h3{font-size:clamp(18px,4vw,23px);margin:0 0 5px}
+#page-grammar-academy .ga-g4-card>.ga-muted{font-size:13px;line-height:1.25;margin:4px 0}
+#page-grammar-academy .ga-g4-card .ga-task-prompt{font-size:clamp(19px,4vw,25px);line-height:1.25;padding:10px;margin:9px 0}
+#page-grammar-academy .ga-transform-goal{padding:8px 10px;margin:7px 0;border-left:4px solid #526b47;background:#e5d7b6;color:#302519;font-size:15px;line-height:1.35}
+#page-grammar-academy .ga-transform-compact-help{font-size:13px;line-height:1.3;margin:5px 0 8px}
+#page-grammar-academy .ga-transform-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(132px,37%);gap:8px;align-items:start}
+#page-grammar-academy .ga-transform-layout .ga-inline-editor{min-width:0;margin:0}
+#page-grammar-academy .ga-transform-context{min-width:0;background:#e9dab8;border:2px solid #8b6d48;border-radius:6px;padding:8px;color:#302519}
+#page-grammar-academy .ga-transform-context strong{display:block;font-size:13px;overflow-wrap:anywhere;margin-bottom:6px}
+#page-grammar-academy .ga-transform-context input{width:100%;min-width:0;box-sizing:border-box;padding:7px;font-size:16px}
+#page-grammar-academy .ga-transform-context-actions{display:grid;gap:6px;margin-top:7px}
+#page-grammar-academy .ga-transform-context-actions button{width:100%;min-width:0;white-space:normal;font-size:13px;padding:7px 4px;min-height:40px;background:#526b47;color:#fff}
+#page-grammar-academy .ga-transform-reset{margin:8px 0;background:#8c6d48;color:#fff}
+body[data-theme="dark"] #page-grammar-academy .ga-transform-context{background:#314638;color:#f6eed9;border-color:#879c82}
+body[data-theme="dark"] #page-grammar-academy .ga-transform-goal{background:#344b3b;color:#f6eed9;border-color:#8daa7f}
+@media(max-width:420px){#page-grammar-academy .ga-transform-layout{grid-template-columns:minmax(0,1fr) 128px;gap:5px}#page-grammar-academy .ga-transform-context{padding:5px}}
+
+/* Transform editor: controls below word slots, both themes */
+#page-grammar-academy .ga-transform-layout{display:block!important;width:100%!important}
+#page-grammar-academy .ga-transform-context{display:block!important;margin:8px 0 10px!important;width:100%!important;box-sizing:border-box!important}
+#page-grammar-academy .ga-transform-context-actions{display:flex!important;flex-wrap:wrap!important;gap:6px!important}
+#page-grammar-academy .ga-transform-context-actions button{width:auto!important;flex:1 1 125px!important}
+#page-grammar-academy .ga-transform-compact-help{font-size:13px!important;line-height:1.4!important;margin:5px 0!important}
+
+#page-grammar-academy .ga-transform-layout .ga-token-word{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+#page-grammar-academy .ga-transform-layout .ga-token-word.ga-token-dragging{cursor:grabbing;opacity:.65;outline:3px dashed #e4b64e;transform:scale(1.04)}
+
+/* Workbench and achievements: light-mode parchment consistency */
+body:not([data-theme="dark"]) #page-results #results-overall,body:not([data-theme="dark"]) #page-results #resultsContent{background:#f2e8cc!important;color:#302519!important;border-color:#9c855c!important}
+body:not([data-theme="dark"]) #page-results #results-overall :is(.hero-card,.profile-card,.avatar-card,.stats-card,.stat-card,.achievement-card),body:not([data-theme="dark"]) #page-results #resultsContent :is(.hero-card,.profile-card,.avatar-card,.stats-card,.stat-card,.achievement-card){background:#f6edd8!important;border-color:#a58e67!important;color:#302519!important}
+body:not([data-theme="dark"]) #page-more #appSettings{background:#f2e8cc!important;border:2px solid #9c855c!important;color:#302519!important}
+#page-more #wb-full-backup{background:#526b47!important;color:#fff!important;border-color:#344b31!important;text-shadow:0 1px #22311e!important}
+body[data-theme="dark"] #page-more #wb-full-backup{background:#435b42!important;color:#fff!important;border-color:#293d30!important}
+.bottom-nav{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important;gap:3px!important;padding-left:0!important;padding-right:0!important}
+.bottom-nav .nav-item{min-width:0!important;width:100%!important;box-sizing:border-box!important;margin:0!important}
+
+/* Five visible destinations fill the full Minecraft background width. */
+.bottom-nav{grid-template-columns:repeat(5,minmax(0,1fr))!important;justify-content:stretch!important}
+.bottom-nav .nav-item{min-width:0!important;width:100%!important;max-width:none!important}
+</style>
+<style id="mc-nav-in-shell-fix">
+/* Navigation belongs to the brown Minecraft app panel, not the viewport. */
+main.app-shell{padding-bottom:12px!important}
+main.app-shell>.bottom-nav{
+ position:relative!important;inset:auto!important;left:auto!important;right:auto!important;bottom:auto!important;
+ transform:none!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
+ width:100%!important;max-width:100%!important;min-width:0!important;
+ margin:12px 0 0!important;padding:8px 5px!important;gap:3px!important;
+ box-sizing:border-box!important;border:2px solid #493322!important;border-radius:4px!important;
+ background:#76533e!important;box-shadow:inset 0 2px #987257!important;
+ z-index:1!important;
+}
+main.app-shell>.bottom-nav>.nav-item{min-width:0!important;width:100%!important;max-width:none!important;margin:0!important}
+@media(max-width:560px){main.app-shell{padding-bottom:10px!important}main.app-shell>.bottom-nav{padding:6px 3px!important;gap:2px!important}}
+</style>
+<style id="mc-parchment-panels-final">
+/* One light-mode parchment surface for Achievements and Workbench panels. */
+body:not([data-theme="dark"]) #page-more #appSettings,
+body:not([data-theme="dark"]) #page-more .wb-backup-panel,
+body:not([data-theme="dark"]) #page-results #results-overall,
+body:not([data-theme="dark"]) #page-results #resultsContent,
+body:not([data-theme="dark"]) #page-results .results-game-top,
+body:not([data-theme="dark"]) #page-results .results-game-total {
+ background:#f2e8cc!important;background-image:none!important;
+ border-color:#9c855c!important;color:#302519!important;
+}
+body:not([data-theme="dark"]) #page-more :is(#appSettings,.wb-backup-panel) :is(h3,p,label,small){color:#302519!important}
+body:not([data-theme="dark"]) #page-more .wb-backup-panel #wb-full-backup{
+ background:#526b47!important;color:#fff!important;border-color:#33482f!important;
+ text-shadow:0 1px #172719!important;
+}
+</style><style id="chest-250-ui">
+body:not([data-theme="dark"]) #page-results :is(.results-game-card,.results-game-top,.results-game-total,.results-reward-tile),body:not([data-theme="dark"]) #page-more :is(#appSettings,.wb-backup-panel){background:#e3d5b4!important;background-image:none!important;color:#302519!important;border-color:#90774f!important}
+#inventoryChestReveal{position:fixed;inset:0;z-index:999999;display:grid;place-items:center;background:#09170ecc;padding:18px}
+#inventoryChestReveal[hidden]{display:none!important}
+#inventoryChestReveal .chest-dialog{width:min(340px,100%);background:#e3d5b4;border:5px solid #6b4b2e;box-shadow:0 9px #302216;padding:22px;text-align:center;color:#302519}
+#inventoryChestReveal .chest-icon{font-size:76px;display:block;animation:chestPop .55s steps(5,end) both}
+#inventoryChestReveal .chest-item{font-size:54px;display:block;animation:itemDrop .6s .3s both}
+#inventoryChestReveal button{background:#526b47;color:white;border:3px solid #34452b;padding:10px 22px;font-weight:bold}
+@keyframes chestPop{from{transform:scale(.2)}to{transform:scale(1)}}@keyframes itemDrop{from{opacity:0;transform:translateY(-35px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){#inventoryChestReveal .chest-icon,#inventoryChestReveal .chest-item{animation:none}}
+</style>
+<script>
+const pendingInventoryChests=[];
+function queueInventoryChests(before,after){
+ if(typeof MINECRAFT_ITEMS==='undefined')return;
+ for(let i=Math.floor(before/250);i<Math.min(MINECRAFT_ITEMS.length,Math.floor(after/250));i++)pendingInventoryChests.push(i);
+ if(pendingInventoryChests.length)requestAnimationFrame(showNextInventoryChest);
+}
+function showNextInventoryChest(){
+ if(document.getElementById('inventoryChestReveal')||!pendingInventoryChests.length)return;
+ const i=pendingInventoryChests.shift(),item=MINECRAFT_ITEMS[i];if(!item)return;
+ const overlay=document.createElement('div');overlay.id='inventoryChestReveal';overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');
+ const box=document.createElement('div');box.className='chest-dialog';
+ const title=document.createElement('h2');title.textContent='🎁 Сундук відкрито!';
+ const chest=document.createElement('span');chest.className='chest-icon';chest.textContent='🧰';
+ const prize=document.createElement('span');prize.className='chest-item';prize.textContent=item.icon;
+ const name=document.createElement('p');name.textContent=item.name+' · '+item.at+' 💚';
+ const close=document.createElement('button');close.type='button';close.textContent='Забрати';close.addEventListener('click',()=>{overlay.remove();showNextInventoryChest()});
+ box.append(title,chest,prize,name,close);overlay.append(box);document.body.append(overlay);close.focus();
+}
+</script><style id="library-parchment-tone">
+body:not([data-theme="dark"]) #page-library .wb-library-heading,
+body:not([data-theme="dark"]) #page-library .wb-library-shell,
+body:not([data-theme="dark"]) #page-library .wb-library-shell .wb-library-item,
+body:not([data-theme="dark"]) #page-library .wb-library-shell .library-item,
+body:not([data-theme="dark"]) #page-library .wb-library-shell .wb-r5-list-item,
+body:not([data-theme="dark"]) #page-library .wb-library-shell .wb-lib-entry,
+body:not([data-theme="dark"]) #page-library .wb-library-shell details {
+ background:#e3d5b4!important;background-image:none!important;
+ color:#302519!important;border-color:#90774f!important;
+}
+body:not([data-theme="dark"]) #page-library .wb-library-shell :is(input,select,textarea){background:#f0e5cb!important;color:#302519!important;border-color:#90774f!important}
+</style><style id="folder-minecraft-unified">
+/* Dictionary folder manager: Minecraft parchment + moss, scoped to this widget. */
+body:not([data-theme="dark"]) #foldersSection{background:#e3d5b4!important;border:2px solid #90774f!important;color:#302519!important;border-radius:12px}
+body:not([data-theme="dark"]) #foldersSection .folder-item{background:#f0e5cb!important;border:2px solid #a18a61!important;color:#302519!important;border-radius:5px;box-shadow:0 3px 0 #806647}
+body:not([data-theme="dark"]) #foldersSection .folder-count,body:not([data-theme="dark"]) #foldersSection .muted{color:#594932!important}
+#foldersSection .folder-item{min-height:43px;gap:8px}
+#foldersSection .folder-item-main{min-width:0;flex:1 1 auto}
+#foldersSection .folder-toolbar{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+#foldersSection .folder-toolbar button{max-width:100%;white-space:normal}
+#foldersSection #createFolder{background:#526b47!important;color:#fff!important;border-color:#34472f!important;box-shadow:0 4px 0 #293824!important}
+#foldersSection .folder-toolbar button:disabled{opacity:.55;filter:saturate(.55);cursor:not-allowed}
+#foldersSection .folder-item:has(input:checked){background:#d5dfc2!important;border-color:#526b47!important;box-shadow:inset 0 0 0 2px #78936c,0 3px 0 #806647}
+#foldersSection input[type="checkbox"]{accent-color:#526b47;width:18px;height:18px;flex-shrink:0}
+#foldersSection :is(button,input):focus-visible{outline:3px solid #d6aa54!important;outline-offset:2px}
+body[data-theme="dark"] #foldersSection{background:#28372f!important;color:#f3eddb!important;border:2px solid #71816a!important}
+body[data-theme="dark"] #foldersSection .folder-item{background:#35463b!important;color:#f3eddb!important;border:2px solid #65775e!important;border-radius:5px;box-shadow:0 3px 0 #17251e}
+body[data-theme="dark"] #foldersSection .folder-count,body[data-theme="dark"] #foldersSection .muted{color:#d7d9c8!important}
+body[data-theme="dark"] #foldersSection .folder-item:has(input:checked){background:#506a50!important;border-color:#a5c08d!important}
+@media(max-width:420px){#foldersSection{padding:10px!important}#foldersSection .folder-item{padding:8px!important}}
+</style><style id="grammar-level-word-start-moss">
+/* Grammar level tiles: moss selection, parchment neutral state. */
+#ga-shared-levels{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px!important;width:100%}
+#ga-shared-levels button{min-width:0!important;width:100%!important;min-height:48px!important;padding:9px 5px!important;border:2px solid #8e7752!important;border-radius:4px!important;background:#d9c49c!important;color:#302519!important;box-shadow:0 4px 0 #755a3c!important;text-shadow:none!important;font-weight:800!important;white-space:normal!important}
+#ga-shared-levels button.ga-level-selected,#ga-shared-levels button[aria-pressed="true"]{background:#526b47!important;color:#fff!important;border-color:#344b32!important;box-shadow:inset 0 0 0 2px #91a887,0 4px 0 #293b29!important}
+#ga-shared-levels button.ga-level-selected::first-letter{color:inherit!important}
+body[data-theme="dark"] #ga-shared-levels button{background:#625641!important;color:#f7efd8!important;border-color:#998562!important;box-shadow:0 4px 0 #302b22!important}
+body[data-theme="dark"] #ga-shared-levels button.ga-level-selected,body[data-theme="dark"] #ga-shared-levels button[aria-pressed="true"]{background:#435b42!important;color:#fff!important;border-color:#a2b994!important;box-shadow:inset 0 0 0 2px #6d8a69,0 4px 0 #1d3123!important}
+#ga-shared-levels button:focus-visible{outline:3px solid #e4b65d!important;outline-offset:3px}
+/* Word training start button across all adventures. */
+#startSet,.training-start-btn{background:#526b47!important;color:#fff!important;border:3px solid #344b32!important;box-shadow:0 4px 0 #293b29!important;text-shadow:0 1px #223020!important}
+body[data-theme="dark"] #startSet,body[data-theme="dark"] .training-start-btn{background:#435b42!important;color:#fff!important;border-color:#879f7e!important;box-shadow:0 4px 0 #1c3023!important}
+#startSet:disabled,.training-start-btn:disabled{opacity:.55!important;filter:saturate(.55)!important}
+@media(max-width:360px){#ga-shared-levels{gap:5px!important}#ga-shared-levels button{font-size:12px!important}}
+</style><style id="sentence-fieldset-legends-contrast">
+/* Legible fieldset captions on moss panels in either theme. */
+#page-sentences fieldset legend,#page-grammar fieldset legend,.sentence-settings fieldset legend,.ga-r1-settings fieldset legend{
+ color:#302519!important;background:#e9d9b5!important;border:1px solid #8e7752!important;border-radius:4px!important;
+ padding:3px 9px!important;font-size:15px!important;font-weight:800!important;line-height:1.4!important;
+ text-shadow:none!important;-webkit-text-stroke:0!important;letter-spacing:.01em!important;
+}
+body[data-theme="dark"] #page-sentences fieldset legend,body[data-theme="dark"] #page-grammar fieldset legend,body[data-theme="dark"] .sentence-settings fieldset legend,body[data-theme="dark"] .ga-r1-settings fieldset legend{background:#d5c49d!important;color:#292219!important;border-color:#9c855c!important}
+</style><style id="sentence-legends-light-outline">
+body[data-theme="dark"] #page-sentences fieldset legend,
+body[data-theme="dark"] #page-grammar fieldset legend,
+body[data-theme="dark"] .sentence-settings fieldset legend,
+body[data-theme="dark"] .ga-r1-settings fieldset legend{
+ -webkit-text-stroke:.65px #000!important;
+ paint-order:stroke fill;
+ text-shadow:0 1px 0 #000!important;
+}
 </style></body></html>
