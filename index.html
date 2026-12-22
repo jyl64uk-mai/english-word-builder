@@ -871,7 +871,7 @@ body[data-theme="dark"] #page-grammar-academy{--ga-bg:#263e30;--ga-card:#324b3a;
 #page-grammar-academy .ga-feedback-good,#page-grammar-academy .ga-feedback-bad{padding:14px;border-radius:8px;margin-top:12px}#page-grammar-academy .ga-feedback-good{background:#d4efd3;color:#17421d}#page-grammar-academy .ga-feedback-bad{background:#f8c9c9;color:#6e2020}
 .adventure-quests .ga-home-entry{background:linear-gradient(135deg,#675b97,#443b78)!important;border-color:#b9a9d8!important;color:#fff!important}.adventure-quests .ga-home-entry .adventure-quest-copy strong,.adventure-quests .ga-home-entry .adventure-quest-copy small{color:#fff!important}
 </style>
-<style id="ga-build-style"></style><style id="grammar-academy-expanded-style">
+<style id="grammar-academy-expanded-style">
 #page-grammar-academy .ga-role-subject{background:#c5e2f5;color:#203b4d}#page-grammar-academy .ga-role-helper{background:#f5e8b6;color:#4a3b18}#page-grammar-academy .ga-role-negation{background:#f5c9ca;color:#603039}#page-grammar-academy .ga-role-action{background:#c8e8cf;color:#244832}#page-grammar-academy .ga-role-object{background:#ded0f1;color:#45365d}#page-grammar-academy .ga-role-quality{background:#f4d9b9;color:#543b24}#page-grammar-academy .ga-role-detail{background:#e2e5e3;color:#36423b}#page-grammar-academy .ga-role-quantity{background:#f4e3bd;color:#57401c}#page-grammar-academy .ga-role-neutral{background:#dce1dd;color:#34443a}#page-grammar-academy .ga-wrong{background:#ff9999!important;color:#4a1717!important;border-color:#cc3333!important}#page-grammar-academy .ga-slot{min-width:64px;border-style:dashed}#page-grammar-academy #ga-check:disabled{opacity:.5}
 </style><style id="ga-articles-style">#page-grammar-academy .ga-article-tabs{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}#page-grammar-academy .ga-article-tabs button{flex:1;min-width:150px}#page-grammar-academy .ga-article-examples{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:16px 0}#page-grammar-academy .ga-article-examples>div{background:var(--ga-bg);border:2px solid var(--ga-border);border-radius:9px;padding:13px;display:grid;gap:6px}#page-grammar-academy .ga-article-examples strong{font-size:22px}#page-grammar-academy .ga-article-examples small{font-size:14px}#page-grammar-academy select{font-size:18px;min-height:48px;padding:10px;border:2px solid var(--ga-border);border-radius:8px;background:var(--ga-card);color:var(--ga-text);display:block;margin:10px 0}.ga-article-results{background:#eaf3df;color:#213923;border:3px solid #8ca976;border-radius:14px;padding:20px;margin:14px 0}.ga-article-results h2{color:#213923}.ga-article-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:15px 0}.ga-article-summary>div{background:white;border-radius:9px;padding:12px}.ga-article-summary b{display:block;font-size:24px}.ga-article-results button{margin:6px;padding:12px 16px;border:2px solid #789a59;background:#315e40;color:white;border-radius:7px;font-size:17px}body[data-theme="dark"] .ga-article-results{background:#2b4835;color:#f6f4df}body[data-theme="dark"] .ga-article-results h2{color:#f6f4df}body[data-theme="dark"] .ga-article-summary>div{background:#385a43;color:#f6f4df}</style><style id="ga-region-tabs-style">#page-grammar-academy .ga-main-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:18px 0}#page-grammar-academy .ga-main-tabs button{min-width:0;white-space:normal;padding:12px 7px;font-size:16px}#page-grammar-academy .ga-topic-check{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--ga-border);border-radius:8px;padding:8px 10px;background:var(--ga-card);font-size:16px;cursor:pointer}#page-grammar-academy .ga-topic-check input{width:20px;height:20px;accent-color:#588b43}#page-grammar-academy #ga-shared-count{min-width:150px}#page-grammar-academy .ga-muted{opacity:.82}#page-grammar-academy .ga-card{overflow-wrap:anywhere}@media(max-width:720px){#page-grammar-academy .ga-main-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:360px){#page-grammar-academy .ga-main-tabs{grid-template-columns:1fr}}</style><style id="ga-method-style">#page-grammar-academy .ga-method-sources{margin-top:20px;padding:12px;border:1px solid var(--ga-border);border-radius:9px;color:var(--ga-text)}#page-grammar-academy .ga-method-sources summary{cursor:pointer;font-weight:700}#page-grammar-academy .ga-method-sources a{color:inherit;text-decoration:underline}</style><style id="ga-possessive-style">#page-grammar-academy .ga-possessive-chart{margin-top:18px;border-top:2px dashed var(--ga-border);padding-top:14px}#page-grammar-academy .ga-possessive-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:12px 0}#page-grammar-academy .ga-possessive-grid>*{padding:10px;border:1px solid var(--ga-border);border-radius:5px;background:var(--ga-bg);color:var(--ga-text)}#page-grammar-academy .ga-possessive-grid strong{font-size:19px}</style><style id="ga-valley-note-style">#page-grammar-academy .ga-method-note{font-size:14px;border-left:4px solid var(--ga-border);padding:9px 12px;background:var(--ga-bg);border-radius:4px}</style><style id="grammar-academy-minecraft-light-palette">
 
@@ -2070,6 +2070,7 @@ function showPage(name,context={}){
  }
  if(!document.querySelector('.app-page[data-page="'+name+'"]'))return;
  WB_NAV.record(name,context);
+ if(name==='dictionary'&&vocabRefreshPending){vocabRefreshPending=false;renderVocab();}
  document.querySelectorAll('.app-page').forEach(p=>p.classList.toggle('active',p.dataset.page===name));document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.go===name));if(name==='results')renderUnifiedResults('overall');window.scrollTo({top:0,behavior:'smooth'});}
 // Intercept bottom navigation before existing click handlers can interrupt an unfinished game.
 let trainingNavApproved=false;
@@ -2111,7 +2112,15 @@ document.addEventListener('click',event=>{
   event.preventDefault();event.stopImmediatePropagation();
   confirmTrainingLeave(()=>{
    trainingNavApproved=true;
-   try{if(document.querySelector('.app-page.active')?.dataset.page==='grammar-academy')window.WB_GA_FINISH_PARTIAL?.();if(window.matchingTrainer?.inProgress())window.matchingTrainer.abandon();WB_SESSION_LIFECYCLE.finishAbandoned('sentences-v2');button.click();}finally{trainingNavApproved=false;}
+   try{if(document.querySelector('.app-page.active')?.dataset.page==='grammar-academy')window.WB_GA_FINISH_PARTIAL?.();if(window.matchingTrainer?.inProgress())window.matchingTrainer.abandon();WB_SESSION_LIFECYCLE.finishAbandoned('sentences-v2');
+   // A confirmed exit must close word-training state, not merely hide its screen.
+   const leavingPage=document.querySelector('.app-page.active')?.dataset.page;
+   if(leavingPage==='home'||leavingPage==='training'){
+    activeSet=null;current=null;setStats=null;setPosition=0;
+    flashcardSession=null;flashcardCurrent=null;flashcardQueue=[];
+    hideAllWordTrainingSurfaces();
+   }
+   button.click();}finally{trainingNavApproved=false;}
   });
  },true);
 document.querySelectorAll('.nav-item').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.go)));
@@ -2297,10 +2306,12 @@ function rewardCorrect(points){return addDailyStars(points,'word')}
 let practicedByDay=JSON.parse(appStorage.getItem('wordbuilder_practiced_by_day')||'{}');
 // Older versions marked a word as practiced when it was merely opened; clear today's ambiguous legacy marks once.
 if(!appStorage.getItem('wordbuilder_practice_checkmark_migrated')){delete practicedByDay[todayKey()];appStorage.setItem('wordbuilder_practiced_by_day',JSON.stringify(practicedByDay));appStorage.setItem('wordbuilder_practice_checkmark_migrated','1')}
-function markPracticed(word){let day=todayKey();if(!practicedByDay[day])practicedByDay[day]=[];let key=word.toLowerCase();if(!practicedByDay[day].includes(key)){practicedByDay[day].push(key);appStorage.setItem('wordbuilder_practiced_by_day',JSON.stringify(practicedByDay));renderVocab()}}
-function save(){appStorage.setItem('wordbuilder_vocab',JSON.stringify(vocab));appStorage.setItem('wordbuilder_deleted_words',JSON.stringify([...deletedWords]));saveFolders();renderVocab();renderFolderControls();renderHomeFolders()}
+let vocabRefreshPending=false;
+function refreshVocabWhenVisible(){const page=document.querySelector('.app-page[data-page="dictionary"]');if(page?.classList.contains('active')){vocabRefreshPending=false;renderVocab()}else vocabRefreshPending=true;}
+function markPracticed(word){let day=todayKey();if(!practicedByDay[day])practicedByDay[day]=[];let key=word.toLowerCase();if(!practicedByDay[day].includes(key)){practicedByDay[day].push(key);appStorage.setItem('wordbuilder_practiced_by_day',JSON.stringify(practicedByDay));refreshVocabWhenVisible()}}
+function save(){appStorage.setItem('wordbuilder_vocab',JSON.stringify(vocab));appStorage.setItem('wordbuilder_deleted_words',JSON.stringify([...deletedWords]));saveFolders();refreshVocabWhenVisible();renderFolderControls();renderHomeFolders()}
 function folderName(id){return folders.find(f=>f.id===id)?.name||'Без папки'}
-function renderHomeFolders(){const grid=$('homeFolderGrid');if(!grid)return;grid.innerHTML=folders.map(f=>{const count=vocab.filter(x=>x.folderId===f.id).length;return `<button type="button" class="home-folder-card" data-home-folder="${esc(f.id)}"><strong>📁 ${esc(f.name)}</strong><small>${count} ${count===1?'слово':'слів'} →</small></button>`}).join('');grid.querySelectorAll('[data-home-folder]').forEach(card=>card.onclick=()=>{vocabViewFolder=card.dataset.homeFolder;appStorage.setItem('wordbuilder_vocab_filter',vocabViewFolder);renderVocab();showPage('dictionary')})}
+function renderHomeFolders(){const grid=$('homeFolderGrid');if(!grid)return;const counts=new Map();for(const word of vocab)counts.set(word.folderId,(counts.get(word.folderId)||0)+1);grid.innerHTML=folders.map(f=>{const count=counts.get(f.id)||0;return `<button type="button" class="home-folder-card" data-home-folder="${esc(f.id)}"><strong>📁 ${esc(f.name)}</strong><small>${count} ${count===1?'слово':'слів'} →</small></button>`}).join('');grid.querySelectorAll('[data-home-folder]').forEach(card=>card.onclick=()=>{vocabViewFolder=card.dataset.homeFolder;appStorage.setItem('wordbuilder_vocab_filter',vocabViewFolder);renderVocab();showPage('dictionary')})}
 
 const selectedFolders=new Set();
 function updateFolderToolbar(){const chosen=folders.filter(f=>selectedFolders.has(f.id));$('folderSelectionCount').textContent=`Вибрано: ${chosen.length}`;$('renameSelectedFolder').disabled=chosen.length!==1||chosen[0]?.id==='uncategorized';$('deleteSelectedFolders').disabled=!chosen.length||chosen.some(f=>f.id==='uncategorized');$('clearFolderSelection').disabled=!chosen.length}
@@ -2337,8 +2348,9 @@ function showActionModal(title,content,buttons){
 }
 function renderVocab(){
  const practiced=new Set(practicedByDay[todayKey()]||[]);
+ const folderWordCounts=new Map();for(const word of vocab)folderWordCounts.set(word.folderId,(folderWordCounts.get(word.folderId)||0)+1);
  const filter=$('vocabFolderFilter'),sort=$('vocabSort'),search=$('vocabSearch'),statusFilter=$('vocabStatusFilter');if(!['all','known','learning'].includes(vocabViewStatus))vocabViewStatus='all';if(statusFilter)statusFilter.value=vocabViewStatus;
- if(filter){let previous=vocabViewFolder;filter.innerHTML='<option value="all">Усі папки ('+vocab.length+')</option>'+folders.map(f=>`<option value="${esc(f.id)}">${esc(f.name)} (${vocab.filter(x=>x.folderId===f.id).length})</option>`).join('');if([...filter.options].some(o=>o.value===previous))filter.value=previous;else{vocabViewFolder='all';filter.value='all'}}
+ if(filter){let previous=vocabViewFolder;filter.innerHTML='<option value="all">Усі папки ('+vocab.length+')</option>'+folders.map(f=>`<option value="${esc(f.id)}">${esc(f.name)} (${folderWordCounts.get(f.id)||0})</option>`).join('');if([...filter.options].some(o=>o.value===previous))filter.value=previous;else{vocabViewFolder='all';filter.value='all'}}
  if(sort)sort.value=vocabViewSort;if(search&&search.value!==vocabViewSearch)search.value=vocabViewSearch;
  const term=vocabViewSearch.trim().toLocaleLowerCase();
  const visible=vocab.map((x,index)=>({x,index})).filter(({x})=>(vocabViewFolder==='all'||x.folderId===vocabViewFolder)&&(vocabViewStatus==='all'||flashRecord(x.word).status===vocabViewStatus)&&(!term||String(x.word).toLocaleLowerCase().includes(term)||String(x.translation).toLocaleLowerCase().includes(term)));
@@ -2353,10 +2365,30 @@ function renderVocab(){
  <button type="button" class="danger" id="deleteSelected" ${selectedWords.size?'':'disabled'}>Видалити вибрані</button>
  </div>
  ${visible.length?`<table class="vocab-table"><tr><th></th><th>Англійською</th><th>Переклад</th><th>Папка</th></tr>${visible.map(({x,index})=>`<tr><td><input type="checkbox" class="vocab-select" data-select-index="${index}" aria-label="Вибрати ${esc(x.word)}" ${selectedWords.has(x)?'checked':''}></td><td>${esc(x.word)}${practiced.has(x.word.toLowerCase())?'<span class="practiced-check" title="Правильно написано сьогодні" aria-label="Правильно написано сьогодні">✓</span>':''}<span class="vocab-flash-status">${({new:'🌱 Нове',learning:'📚 Вивчаю',known:'✅ Знаю'})[flashRecord(x.word).status]}</span></td><td>${esc(x.translation)}</td><td><span class="muted small">${esc(folderName(x.folderId))}</span></td></tr>`).join('')}</table>`:'<p class="muted">За вибраними умовами слова не знайдено.</p>'}`:'<p class="muted">Словник поки порожній.</p>';
+ // Selection only changes checkbox states and toolbar; the table DOM stays intact.
+ const vocabPanel=$('vocab');
  const selectVisible=$('selectVisible');
- if(selectVisible)selectVisible.onchange=()=>{visible.forEach(({x})=>selectVisible.checked?selectedWords.add(x):selectedWords.delete(x));renderVocab()};
- $('clearSelection')?.addEventListener('click',()=>{selectedWords.clear();renderVocab()});
- $('vocab').querySelectorAll('[data-select-index]').forEach(cb=>cb.onchange=()=>{const word=vocab[+cb.dataset.selectIndex];if(!word)return;cb.checked?selectedWords.add(word):selectedWords.delete(word);renderVocab()});$('vocab').querySelectorAll('.vocab-table tr').forEach(row=>{if(!row.querySelector('[data-select-index]'))return;row.onclick=e=>{if(e.target.matches('input'))return;const cb=row.querySelector('[data-select-index]');cb.checked=!cb.checked;cb.onchange()}});
+ function refreshSelectionControls(){
+  const count=vocabPanel.querySelector('.selection-count b');if(count)count.textContent=selectedWords.size;
+  for(const id of ['clearSelection','moveSelected','deleteSelected']){const button=$(id);if(button)button.disabled=!selectedWords.size;}
+  if(selectVisible)selectVisible.checked=visible.length>0&&visible.every(({x})=>selectedWords.has(x));
+ }
+ if(selectVisible)selectVisible.onchange=()=>{
+  visible.forEach(({x})=>selectVisible.checked?selectedWords.add(x):selectedWords.delete(x));
+  vocabPanel.querySelectorAll('[data-select-index]').forEach(cb=>{cb.checked=selectedWords.has(vocab[+cb.dataset.selectIndex])});
+  refreshSelectionControls();
+ };
+ $('clearSelection')?.addEventListener('click',()=>{
+  selectedWords.clear();vocabPanel.querySelectorAll('[data-select-index]').forEach(cb=>{cb.checked=false});refreshSelectionControls();
+ });
+ vocabPanel.querySelectorAll('[data-select-index]').forEach(cb=>cb.onchange=()=>{
+  const word=vocab[+cb.dataset.selectIndex];if(!word)return;
+  cb.checked?selectedWords.add(word):selectedWords.delete(word);refreshSelectionControls();
+ });
+ vocabPanel.querySelectorAll('.vocab-table tr').forEach(row=>{
+  const cb=row.querySelector('[data-select-index]');if(!cb)return;
+  row.onclick=e=>{if(e.target.matches('input'))return;cb.checked=!cb.checked;cb.onchange()};
+ });
  $('moveSelected')?.addEventListener('click',moveSelectedWords);
  $('deleteSelected')?.addEventListener('click',deleteSelectedWords);
 }
@@ -2387,7 +2419,7 @@ function moveSelectedWords(){
 $('vocabFolderFilter').onchange=()=>{vocabViewFolder=$('vocabFolderFilter').value;appStorage.setItem('wordbuilder_vocab_filter',vocabViewFolder);renderVocab()};
 $('vocabStatusFilter').onchange=()=>{vocabViewStatus=$('vocabStatusFilter').value;appStorage.setItem('wordbuilder_vocab_status_filter',vocabViewStatus);renderVocab()};
 $('vocabSort').onchange=()=>{vocabViewSort=$('vocabSort').value;appStorage.setItem('wordbuilder_vocab_sort',vocabViewSort);renderVocab()};
-$('vocabSearch').oninput=()=>{vocabViewSearch=$('vocabSearch').value;renderVocab()};
+let vocabSearchTimer; $('vocabSearch').oninput=()=>{vocabViewSearch=$('vocabSearch').value;clearTimeout(vocabSearchTimer);vocabSearchTimer=setTimeout(()=>{vocabSearchTimer=null;renderVocab()},150)};
 
 $('deleteAll').onclick=()=>{
  if(!vocab.length)return alert('Словник уже порожній.');
@@ -2558,7 +2590,7 @@ try{const old=JSON.parse(appStorage.getItem('wordbuilder_flashcards_v1')||'{}');
 let flashcardIndex=0,flashcardCurrent=null,flashcardFilter='all',flashcardQueue=[],flashcardSession=null,flashSwipeX=0;
 function flashKey(w){return String(w||'').trim().toLocaleLowerCase('en')}
 function flashRecord(w){const k=flashKey(w),item=vocab.find(x=>flashKey(x.word)===k),legacy=flashcardStats[k]||{};const status=item?.learningStatus==='known'||item?.learningStatus==='learning'?item.learningStatus:(legacy.status==='known'?'known':'learning');return {...legacy,status,knownCount:legacy.knownCount||0,learnCount:legacy.learnCount||0,streak:legacy.streak||0,lastReview:legacy.lastReview||null}}
-function saveFlash(){appStorage.setItem(FLASHCARD_KEY,JSON.stringify(flashcardStats));renderFlashcardSummary();if(typeof renderVocab==='function')renderVocab()}
+function saveFlash(){appStorage.setItem(FLASHCARD_KEY,JSON.stringify(flashcardStats));renderFlashcardSummary();if(typeof refreshVocabWhenVisible==='function')refreshVocabWhenVisible()}
 function flashCounts(source=vocab){const c={new:0,learning:0,known:0};source.forEach(w=>c[flashRecord(w.word).status==='known'?'known':'learning']++);return c}
 function renderFlashcardSummary(){const c=flashCounts();const home=$('homeFlashSummary');if(home)home.innerHTML=`<span>🌱 ${c.new}</span><span>📚 ${c.learning}</span><span>✅ ${c.known}</span>`;const d=$('flashcardDashboard');if(d)d.innerHTML=`<div class="flashcard-stat">🌱 Нові<b>${c.new}</b></div><div class="flashcard-stat">📚 Вивчаю<b>${c.learning}</b></div><div class="flashcard-stat">✅ Знаю<b>${c.known}</b></div>`}
 function showFlashSurface(){$('spellingTraining')?.classList.add('hidden');$('choiceTraining')?.classList.add('hidden');$('flashcardTraining')?.classList.remove('hidden')}
