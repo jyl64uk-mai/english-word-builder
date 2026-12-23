@@ -1027,6 +1027,12 @@ body[data-theme="dark"] #page-library .wb-library-item details[open]{background:
 #ga-g4-answer .ga-token-input{width:110px;max-width:55vw;min-height:44px;font-size:18px}
 #ga-g4-answer button:focus-visible,#ga-g4-answer input:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
 @media(max-width:430px){#ga-g4-answer .ga-inline-editor{gap:6px}#ga-g4-answer .ga-inline-token{gap:2px;padding:3px}#ga-g4-answer .ga-token-word{font-size:16px;padding:6px}}
+
+body[data-theme="dark"] #page-grammar-academy #ga-g4-answer .ga-inline-token{background:#354a3b;border:1px solid #71856e;box-shadow:none}
+body[data-theme="dark"] #page-grammar-academy #ga-g4-answer .ga-token-word{background:#465c48;color:#f3ebd9;border:1px solid #81947a;box-shadow:inset 0 1px #6d8169,0 2px #283a2d}
+body[data-theme="dark"] #page-grammar-academy #ga-g4-answer .ga-token-input{background:#f4ecd7!important;color:#253327!important;-webkit-text-fill-color:#253327!important;caret-color:#253327!important;border:2px solid #91a78a!important;border-radius:5px!important;opacity:1!important;box-shadow:none!important}
+body[data-theme="dark"] #page-grammar-academy #ga-g4-answer .ga-token-input::selection{background:#9dbf99;color:#16251a}
+body[data-theme="dark"] #page-grammar-academy #ga-g4-answer .ga-token-action{background:#526b47;color:#fff;border-color:#7f9678}
 </style>
 <style id="ga-library-preview-fix">#wb-r5-preview-output{white-space:normal;display:block;overflow-wrap:anywhere}#wb-r5-preview-output button{min-height:44px;margin:4px;padding:8px 12px}#wb-r5-preview-output input{min-height:44px;max-width:100%}#wb-r5-preview-output .ga-inline-editor{display:flex;flex-wrap:wrap;gap:6px}</style><style id="ga-ux-refinement">
 #page-grammar-academy .ga-situation{font-size:14px!important;line-height:1.4!important;opacity:.85;margin:8px 0 4px}
@@ -1761,6 +1767,13 @@ body[data-theme="dark"] .wb-matching-task .wb-match-board .wb-match-ua button.ga
 <style id="ga-ua-card-theme-vars">
 :root,body[data-theme="day"],body[data-theme="light"]{--wb-ga-ua-bg:#d5e6c8;--wb-ga-ua-border:#527257;--wb-ga-ua-text:#243d2d}
 body[data-theme="dark"],body.dark{--wb-ga-ua-bg:#35543c;--wb-ga-ua-border:#527257;--wb-ga-ua-text:#f2ffe9}
+
+/* Grammar matching uses the same chest/ore family as vocabulary matching. */
+#page-grammar-academy .wb-matching-task .wb-match-en button.wb-match-card:not(.matched){background:#69533b!important;background-image:none!important;color:#fff2d7!important;border-color:#947951!important}
+#page-grammar-academy .wb-matching-task .wb-match-ua button.wb-match-card:not(.matched){background:#d5e6c8!important;background-image:none!important;color:#243d2d!important;border-color:#527257!important}
+body[data-theme="dark"] #page-grammar-academy .wb-matching-task .wb-match-en button.wb-match-card:not(.matched){background:#514638!important;color:#f5ecd8!important;border-color:#857151!important}
+body[data-theme="dark"] #page-grammar-academy .wb-matching-task .wb-match-ua button.wb-match-card:not(.matched){background:#35543c!important;color:#f2ffe9!important;border-color:#65846a!important}
+body[data-theme="dark"] #page-grammar-academy .wb-matching-task .wb-match-board button.wb-match-card.matched{background:#426b4c!important;color:#f1f5e8!important;border-color:#739a75!important;box-shadow:inset 0 0 0 1px #557d5b!important}
 </style>
 <style id="r4-unified-training-ui">
 /* R4 approved Home preparation and game palette. Scoped to avoid grammar regressions. */
@@ -1940,7 +1953,7 @@ R4 final dropdown labels: left-aligned, icon + title above full-width select; sa
 R5: grammar training UI; R6: reward chest -> summary -> repeat / learning-only repeat / achievements; do not duplicate rewards. Shared dynamic Знаю/Вивчаю status remains required across applicable modes.
 R4 CSS cleanup: removed 3 superseded blue sentenceExtraWords rules; consolidated R4-specific styling in r4-unified-training-ui. Legacy rules outside R4 require browser regression before deletion.
 -->
-</head>
+<style id="wb-stage7-library-io">#page-library:not(.wb-edit-mode) #wb-r5-add{display:none!important}#page-library #wb-r5-toolbar{display:flex!important;flex-wrap:wrap;gap:10px;margin:12px 0;padding:12px;border:2px solid var(--wb-moss-btn,#526b47);border-radius:10px}#page-library #wb-r5-toolbar:before{content:"📦 Імпорт та експорт бібліотеки";display:block;width:100%;font-weight:800}#page-library #wb-r5-import-review{margin:10px 0}#page-library #wb-library-word-tools{display:flex!important;flex-direction:column;gap:10px}#page-library #wb-library-word-tools #foldersSection{order:1}#page-library #wb-library-word-tools #dictionaryTransfer{order:2}#page-library #wb-library-word-tools #oldImportSection{order:3}</style></head>
 <body><main class="app-shell">
 <div class="app-header"><div><div class="brand-kicker">LEARN • MINE • BUILD • EXPLORE</div><h1>Minecraft English Adventure</h1></div><button aria-label="Увімкнути темну тему" class="theme-toggle" id="themeToggle" title="Змінити тему" type="button">🌙</button></div>
 <div class="page-host">
@@ -2071,7 +2084,7 @@ school — школа" style="width:100%;height:110px;padding:10px;border:1px so
  </section></div>
 <div class="app-page" data-page="results" id="page-results">
 <div class="page-heading"><div class="eyebrow">ТВОЄ ДОСЯГНЕННЯ</div><h2>🏆 ЗАЛ ДОСЯГНЕНЬ</h2><p>Подивись, як пройшла сьогоднішня добірка.</p></div>
-<div class="results-tabs"><button class="secondary results-tab active" data-results-tab="overall" type="button">Загалом</button><button class="secondary results-tab" data-results-tab="grammar" type="button">📜 Граматика</button><button class="secondary results-tab" data-results-tab="words" type="button">Слова</button><button class="secondary results-tab" data-results-tab="sentences" type="button">Речення</button><button class="secondary results-tab" data-results-tab="matching" type="button">📦 Пари слів</button><button class="secondary results-tab" data-results-tab="listening" type="button">🎧 Аудіювання</button></div><div class="results-panel" id="results-grammar"></div><div class="results-panel active" id="results-overall"></div><div class="results-panel" id="results-words"><div id="resultsContent"></div></div><div class="results-panel" id="results-sentences"></div><div class="results-panel" id="results-matching"></div><div class="results-panel" id="results-listening"></div>
+<div class="results-tabs"><button class="secondary results-tab active" data-results-tab="overall" type="button">Загалом</button><button class="secondary results-tab" data-results-tab="history" type="button">📜 Історія</button><button class="secondary results-tab" data-results-tab="grammar" type="button">📜 Граматика</button><button class="secondary results-tab" data-results-tab="words" type="button">Слова</button><button class="secondary results-tab" data-results-tab="sentences" type="button">Речення</button><button class="secondary results-tab" data-results-tab="matching" type="button">📦 Пари слів</button><button class="secondary results-tab" data-results-tab="listening" type="button">🎧 Аудіювання</button></div><div class="results-panel" id="results-grammar"></div><div class="results-panel active" id="results-overall"></div><div class="results-panel" id="results-history"></div><div class="results-panel" id="results-words"><div id="resultsContent"></div></div><div class="results-panel" id="results-sentences"></div><div class="results-panel" id="results-matching"></div><div class="results-panel" id="results-listening"></div>
 <div class="results-actions"><button id="againWords" type="button">Тренувати слова</button><button id="againSentences" type="button">Тренувати речення</button><button id="againListening" type="button">🎧 Аудіювання</button><button class="secondary" id="resultsDictionary" type="button">До словника</button><button aria-hidden="true" class="hidden" id="againTraining" type="button">Legacy</button></div>
 </div>
 </div>
@@ -2081,7 +2094,7 @@ school — школа" style="width:100%;height:110px;padding:10px;border:1px so
  <div class="wb-library-tabs" role="group" aria-label="Категорії матеріалів"><button type="button" data-lib="words">📗 Слова</button><button type="button" data-lib="sentences">🧩 Речення</button><button type="button" data-lib="listening">🎧 Аудіювання</button><button type="button" data-lib="grammar">🪄 Граматика</button></div>
  <div id="wb-lib-back-row" class="wb-lib-back-row" hidden><button type="button" id="wb-lib-back">← Назад до Бібліотеки</button><strong id="wb-lib-current-title"></strong></div><div id="wb-lib-detail" hidden>
 <div class="wb-library-filters"><label>Пошук<input id="wb-lib-search" type="search" placeholder="Знайти матеріал…"></label><label>Тема<select id="wb-lib-topic"><option value="">Усі теми</option></select></label><label>Рівень<select id="wb-lib-level"><option value="">Усі рівні</option><option value="1">L1</option><option value="2">L2</option><option value="3">L3</option></select></label></div>
- <div class="wb-r5-modebar"><button type="button" id="wb-r5-toggle" aria-pressed="false">✏️ Редагувати</button><span id="wb-r5-mode-hint">Режим перегляду</span></div><div class="wb-r5-toolbar" id="wb-r5-toolbar" hidden><button type="button" id="wb-r5-add">＋ Додати</button><button type="button" id="wb-r5-export">Експорт моїх змін</button><button type="button" id="wb-r5-export-all">Резервна копія бібліотеки</button><label>Режим імпорту <select id="wb-r5-mode"><option value="add">Додати нові</option><option value="update">Оновити наявні</option><option value="replace">Замінити власний банк</option></select></label><label class="wb-r5-import-label">📥 Імпорт JSON <input id="wb-r5-import" type="file" accept=".json,application/json"></label></div><p id="wb-r5-message" role="status" aria-live="polite"></p><div id="wb-r5-import-review" hidden><pre id="wb-r5-import-review-text"></pre><button type="button" id="wb-r5-apply">Підтвердити імпорт</button><button type="button" id="wb-r5-dismiss">Скасувати</button></div><div id="wb-library-sentence-tools" hidden class="wb-library-admin-tools"><h2>🧩 Керування реченнями</h2></div><div id="wb-library-listening-tools" hidden class="wb-library-admin-tools"><h2>🎧 Керування аудіюванням</h2></div><div id="wb-library-word-tools" hidden><h2>📁 Керування словником</h2><p>Папки, слова та імпорт словника.</p></div><p id="wb-lib-count" role="status"></p><div id="wb-lib-items" class="wb-library-items"></div><div class="wb-library-pages"><button type="button" id="wb-lib-prev">← Назад</button><span id="wb-lib-page"></span><button type="button" id="wb-lib-next">Далі →</button></div>
+ <div class="wb-r5-modebar"><button type="button" id="wb-r5-toggle" aria-pressed="false">✏️ Редагувати</button><span id="wb-r5-mode-hint">Режим перегляду</span></div><div class="wb-r5-toolbar" id="wb-r5-toolbar"><button type="button" id="wb-r5-add">＋ Додати</button><button type="button" id="wb-r5-export">Експорт моїх змін</button><button type="button" id="wb-r5-export-all">Резервна копія бібліотеки</button><label>Режим імпорту <select id="wb-r5-mode"><option value="add">Додати нові</option><option value="update">Оновити наявні</option><option value="replace">Замінити власний банк</option></select></label><label class="wb-r5-import-label">📥 Імпорт JSON <input id="wb-r5-import" type="file" accept=".json,application/json"></label></div><p id="wb-r5-message" role="status" aria-live="polite"></p><div id="wb-r5-import-review" hidden><pre id="wb-r5-import-review-text"></pre><button type="button" id="wb-r5-apply">Підтвердити імпорт</button><button type="button" id="wb-r5-dismiss">Скасувати</button></div><div id="wb-library-sentence-tools" hidden class="wb-library-admin-tools"><h2>🧩 Керування реченнями</h2></div><div id="wb-library-listening-tools" hidden class="wb-library-admin-tools"><h2>🎧 Керування аудіюванням</h2></div><div id="wb-library-word-tools" hidden><h2>📁 Керування словником</h2><p>Папки, слова та імпорт словника.</p></div><p id="wb-lib-count" role="status"></p><div id="wb-lib-items" class="wb-library-items"></div><div class="wb-library-pages"><button type="button" id="wb-lib-prev">← Назад</button><span id="wb-lib-page"></span><button type="button" id="wb-lib-next">Далі →</button></div>
  </div>
  </div><!-- wb-lib-detail -->
 <div id="wb-r5-editor" hidden class="wb-r5-editor"><div class="wb-r5-editor-card"><h2 id="wb-r5-editor-title">Редагувати матеріал</h2><p>Категорія: <strong id="wb-r5-kind"></strong>. Зміни вбудованого матеріалу зберігаються окремо.</p><form id="wb-r5-form"><input type="hidden" name="source"><label>ID<input name="id" required maxlength="120" pattern="[a-zA-Z0-9_.:-]{3,120}"></label><label>Текст / завдання<textarea name="title" required maxlength="1200" rows="3"></textarea></label><label>Тема (ID)<input name="topicId" maxlength="160"></label><div class="wb-grammar-editor-fields" id="wb-grammar-editor-fields" hidden>
@@ -2150,7 +2163,18 @@ const WB_PROGRESS_V2=(()=>{
  function list(){return rows(safeRead(KEY,[]))}
  function grantOnce(id,points,kind='sentence'){const key='wordbuilder_r01_reward_grants_v1',ledger=safeRead(key,{});if(ledger[id])return false;ledger[id]={points,kind,date:new Date().toISOString()};appStorage.setItem(key,JSON.stringify(ledger));try{addDailyStars(points,kind)}catch(error){console.warn('Reward grant failed',error);delete ledger[id];appStorage.setItem(key,JSON.stringify(ledger));return false}return true}
  function saveLegacy(key,record,limit){const arr=rows(safeRead(key,[]));if(arr.some(x=>x.id===record.id))return false;arr.push(record);appStorage.setItem(key,JSON.stringify(arr.slice(-limit)));migrate();return true}
- function exportBackup(){const items={};for(let i=0;i<appStorage.length;i++){const key=appStorage.key(i);if(key!==null)items[key]=appStorage.getItem(key)}const data={format:'english-word-builder-backup',schemaVersion:2,createdAt:new Date().toISOString(),baselineSha256:'560c3d0afcf3fff630206e77eccb22a61302f0bc61080ce04dd5a0419f852d3e',persistent:appStorage.persistent,items};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='english-word-builder-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+ async function exportBackup(){
+  const items={};for(let i=0;i<appStorage.length;i++){const key=appStorage.key(i);if(key!==null)items[key]=appStorage.getItem(key)}
+  const data={format:'english-word-builder-backup',schemaVersion:2,createdAt:new Date().toISOString(),baselineSha256:'560c3d0afcf3fff630206e77eccb22a61302f0bc61080ce04dd5a0419f852d3e',persistent:appStorage.persistent,items};
+  const text=JSON.stringify(data,null,2),name='english-word-builder-backup-'+new Date().toISOString().slice(0,10)+'.json';
+  if(typeof window.showSaveFilePicker==='function'){
+   try{const handle=await window.showSaveFilePicker({suggestedName:name,types:[{description:'JSON',accept:{'application/json':['.json']}}]});const stream=await handle.createWritable();await stream.write(text);await stream.close();return {saved:true,records:Object.keys(items).length}}
+   catch(error){if(error.name==='AbortError')return {saved:false,cancelled:true};console.warn('File picker failed; trying download',error)}
+  }
+  const blob=new Blob([text],{type:'application/json;charset=utf-8'}),url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;a.download=name;a.style.display='none';document.body.appendChild(a);
+  a.click();a.remove();return {saved:false,records:Object.keys(items).length,downloadRequested:true,url,name,text}
+ }
  function showResults(){const host=document.getElementById('results-grammar');if(!host)return;const data=list().filter(x=>x.domain==='grammar');const total=data.reduce((n,x)=>n+x.total,0),correct=data.reduce((n,x)=>n+x.correct,0),first=data.reduce((n,x)=>n+(x.firstTryCorrect||0),0),points=data.reduce((n,x)=>n+x.points,0);host.replaceChildren();const h=document.createElement('h3');h.textContent='Граматика · Історія тренувань';host.append(h);const summary=document.createElement('p');summary.textContent=`Тренувань: ${data.length} · Завдань: ${total} · Правильно: ${correct} · З першої спроби: ${first} · Смарагди: ${points}`;host.append(summary);const recent=document.createElement('div');for(const row of data.slice(-30).reverse()){const item=document.createElement('p');const when=row.completedAt?new Date(row.completedAt):null;item.textContent=`${when&&!isNaN(when)?when.toLocaleDateString('uk-UA'):'Без дати'} · ${row.topicId||'Граматика'} · ${row.correct}/${row.total} · +${row.points}`;recent.append(item)}host.append(recent)}
  function diagnostics(){return {baselineSha256:'560c3d0afcf3fff630206e77eccb22a61302f0bc61080ce04dd5a0419f852d3e',persistent:appStorage.persistent,keys:sources.map(([key,domain])=>({key,domain,records:rows(safeRead(key,[])).length})),normalized:list().length}}
  return {migrate,list,grantOnce,saveLegacy,exportBackup,showResults,diagnostics};
@@ -2163,22 +2187,52 @@ const WB_SENTENCE_BLOCKS=Object.freeze({
  token(word,role='object'){const safeText=String(word).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');return `<span class="v2-token v2-${role}">${safeText}</span>`},
  shuffle(items){const result=items.slice();for(let i=result.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[result[i],result[j]]=[result[j],result[i]]}return result}
 });
+// Stage 1: non-destructive, versioned in-memory session contract. Legacy persistence stays authoritative.
+const WB_STORAGE_OWNERS=Object.freeze({
+ sessions:['wordbuilder_word_sessions_v1','wordbuilder_sentence_stats_v1','wordbuilder_sentence_v2_sessions_v1','wordbuilder_grammar_sessions_v2','wordbuilder_grammar_articles_sessions_v1'],
+ normalizedHistory:'wordbuilder_sessions_normalized_v2',
+ library:'wordbuilder_library_user_v1',
+ statuses:['wordbuilder_grammar_learning_v1','wordbuilder_sentence_learning_v1','wordbuilder_v2_known_v1'],
+ policy:'Legacy stores remain authoritative; normalized sessions are an additive compatibility view.'
+});
+const WB_TRAINING_CONTRACT=Object.freeze({
+ version:2,
+ normalizeConfig(domain,config={}){
+  const c=config&&typeof config==='object'&&!Array.isArray(config)?config:{};
+  const list=v=>Array.isArray(v)?v.slice():[];
+  return {schemaVersion:2,trainingType:String(domain),materialIds:list(c.materialIds),folderIds:list(c.folderIds),topicIds:list(c.topicIds),levels:list(c.levels),exerciseTypes:list(c.exerciseTypes),filters:c.filters&&typeof c.filters==='object'?{...c.filters}:{},settings:{...c},totalTasks:Math.max(0,Number(c.count)||0)};
+ },
+ normalizeResult(session,record={}){
+  const r=record&&typeof record==='object'?record:{};
+  const attempts=session.attempts||[];
+  const first=new Map();for(const attempt of attempts)if(!first.has(attempt.exerciseId))first.set(attempt.exerciseId,attempt.correct);
+  const total=Number(r.total??session.contract.totalTasks)||0;
+  const correct=Number(r.correct??r.completed??session.completed)||0;
+  return {schemaVersion:2,id:String(r.id||session.id),sessionId:session.id,trainingType:session.domain,config:session.contract,totalTasks:total,correctTasks:correct,firstTryCorrect:Number(r.firstTry??r.firstTryCorrect??[...first.values()].filter(Boolean).length)||0,attemptCount:attempts.length,points:Number(r.points??r.earnedPoints??0)||0,startedAt:session.startedAt,completedAt:session.completedAt,status:session.status,results:Array.isArray(r.results)?r.results:[],rewardGrantId:r.rewardGrantId||null};
+ }
+});
 const WB_TRAINING_CORE=(()=>{
  const active=new Map(),handlers=new Map();
  const newId=domain=>domain+'-'+Date.now()+'-'+Math.random().toString(36).slice(2,10);
- function register(domain,adapter){handlers.set(domain,adapter)}
- function start(domain,config={},id){const session={id:id||newId(domain),domain,config,startedAt:new Date().toISOString(),status:'active',attempts:[],completed:0};active.set(domain,session);return session}
+ function register(domain,adapter){if(!domain||!adapter||typeof adapter!=='object')return false;handlers.set(domain,adapter);return true}
+ function start(domain,config={},id){
+  const existing=active.get(domain);if(existing?.status==='active')existing.status='abandoned';
+  const contract=WB_TRAINING_CONTRACT.normalizeConfig(domain,config);
+  const session={id:id||newId(domain),domain,config,contract,startedAt:new Date().toISOString(),completedAt:null,status:'active',attempts:[],completed:0,result:null};
+  active.set(domain,session);return session;
+ }
  function attempt(domain,exerciseId,answer,correct){const s=active.get(domain);if(!s||s.status!=='active')return false;s.attempts.push({exerciseId:String(exerciseId??''),answer:String(answer??''),correct:!!correct,at:new Date().toISOString()});return true}
- function finish(domain,record){const s=active.get(domain);if(!s||s.status==='completed')return false;s.status='completed';s.completedAt=new Date().toISOString();s.completed=record?.completed??record?.correct??0;s.recordId=record?.id||s.id;return true}
+ function finish(domain,record){const s=active.get(domain);if(!s||s.status!=='active')return false;s.status=record?.abandoned?'abandoned':'completed';s.completedAt=new Date().toISOString();s.completed=record?.completed??record?.correct??0;s.recordId=record?.id||s.id;s.result=WB_TRAINING_CONTRACT.normalizeResult(s,record);return true}
  function get(domain){return active.get(domain)||null}
  function catalog(){return [...handlers.keys()]}
- return {register,start,attempt,finish,get,catalog};
+ function snapshot(domain){const s=get(domain);return s?JSON.parse(JSON.stringify(s)):null}
+ return {register,start,attempt,finish,get,catalog,snapshot};
 })();
 // R6: shared lifecycle facade; delegates to the existing session core.
 // No storage keys, rewards or training adapters are changed.
 const WB_SESSION_LIFECYCLE=Object.freeze({
  isActive(domain){return WB_TRAINING_CORE.get(domain)?.status==='active'},
- finishAbandoned(domain){if(!this.isActive(domain))return false;return WB_TRAINING_CORE.finish(domain,{completed:0})}
+ finishAbandoned(domain){if(!this.isActive(domain))return false;return WB_TRAINING_CORE.finish(domain,{completed:0,abandoned:true})}
 });
 // R5: versioned content overlays. Built-in content is never overwritten.
 const WB_LIBRARY_STORE=(()=>{
@@ -2200,9 +2254,24 @@ const WB_LIBRARY_STORE=(()=>{
  function save(record){const error=valid(record);if(error)throw Error(error);const data=read(),list=data.records;const i=list.findIndex(x=>x.id===record.id&&x.category===record.category);const r={...copy(record),schemaVersion:SCHEMA,contentVersion:i>=0?(Number(list[i].contentVersion)||0)+1:1,updatedAt:new Date().toISOString()};if(i>=0)list[i]=r;else list.push(r);persist(list);return r}
  function merge(category,builtin){const custom=read().records.filter(x=>x.category===category),overrides=new Map(custom.filter(x=>x.source==='override').map(x=>[x.id,x]));const combined=builtin.map(x=>{const o=overrides.get(String(x.id));return o?{...x,...o,source:'Мої зміни',_builtin:x}: {...x,source:x.source||'Вбудовані',_builtin:x}});const ids=new Set(combined.map(x=>String(x.id)));for(const x of custom){if(x.source==='user'&&!ids.has(x.id)){combined.push({...x,source:'Мої матеріали'});ids.add(x.id)}}return combined.filter(x=>!x.archived)}
  function exportPack(records){return {format:'english-word-builder-library',schemaVersion:SCHEMA,exportedAt:new Date().toISOString(),records:copy(records)}}
- function planImport(payload,mode='add'){if(!payload||payload.format!=='english-word-builder-library'||payload.schemaVersion!==SCHEMA||!Array.isArray(payload.records))throw Error('Невідомий формат або версія файлу');if(payload.records.length>10000)throw Error('Завеликий пакет (понад 10 000 записів)');const existing=read().records,known=new Map(existing.map(x=>[x.category+':'+x.id,x])),seen=new Set(),stats={new:0,updated:0,unchanged:0,invalid:0,conflicts:0},accepted=[],errors=[];
-  payload.records.forEach((item,i)=>{const error=valid(item),key=item?.category+':'+item?.id;if(error||seen.has(key)){stats.invalid++;errors.push('Рядок '+(i+1)+': '+(error||'Повторний ID'));return}seen.add(key);const old=known.get(key);if(old){if(mode==='add'){stats.conflicts++;return}const comparable=x=>JSON.stringify(Object.fromEntries(Object.entries(x).filter(([k])=>!['updatedAt','contentVersion','schemaVersion'].includes(k)).sort(([a],[b])=>a.localeCompare(b))));if(comparable(old)===comparable(item)){stats.unchanged++;return}stats.updated++}else stats.new++;accepted.push(copy(item))});return {stats,accepted,errors}}
- function applyImport(plan,mode='add',category=null){if(plan.stats.invalid)throw Error('Спочатку виправ помилки імпорту');const current=read().records;const incoming=plan.accepted;const keys=new Set(incoming.map(x=>x.category+':'+x.id));let next=current.filter(x=>!keys.has(x.category+':'+x.id));next=next.concat(incoming.map(x=>({...x,contentVersion:(Number(x.contentVersion)||0)+1,updatedAt:new Date().toISOString()})));persist(next);return next.length}
+ function planImport(payload,mode='add'){if(!['add','new','update','merge','replace'].includes(mode))throw Error('Невідомий режим імпорту');if(!payload||payload.format!=='english-word-builder-library'||payload.schemaVersion!==SCHEMA||!Array.isArray(payload.records))throw Error('Невідомий формат або версія файлу');if(payload.records.length>10000)throw Error('Завеликий пакет (понад 10 000 записів)');const existing=read().records,known=new Map(existing.map(x=>[x.category+':'+x.id,x])),seen=new Set(),stats={new:0,updated:0,unchanged:0,invalid:0,conflicts:0},accepted=[],errors=[];
+  payload.records.forEach((item,i)=>{const error=valid(item),key=item?.category+':'+item?.id;if(error||seen.has(key)){stats.invalid++;errors.push('Рядок '+(i+1)+': '+(error||'Повторний ID'));return}seen.add(key);const old=known.get(key);if(old){if(mode==='add'||mode==='new'){stats.conflicts++;return}const comparable=x=>JSON.stringify(Object.fromEntries(Object.entries(x).filter(([k])=>!['updatedAt','contentVersion','schemaVersion'].includes(k)).sort(([a],[b])=>a.localeCompare(b))));if(comparable(old)===comparable(item)){stats.unchanged++;if(mode==='replace')accepted.push(copy(item));return}stats.updated++}else {if(mode==='update'){stats.conflicts++;return}stats.new++}accepted.push(copy(item))});return {stats,accepted,errors}}
+ function applyImport(plan,mode='add',category=null){
+  if(plan.stats.invalid)throw Error('Спочатку виправ помилки імпорту');
+  if(!['new','add','update','merge','replace'].includes(mode))throw Error('Невідомий режим імпорту');
+  const current=read().records,incoming=plan.accepted;
+  if(mode==='replace'){
+   if(!TYPES.includes(category)||incoming.some(x=>x.category!==category))throw Error('Заміна дозволена лише для однієї вибраної категорії');
+   // Replace the selected category, never unrelated libraries or progress.
+   const next=current.filter(x=>x.category!==category);
+   next.push(...incoming.map(x=>({...x,contentVersion:(Number(current.find(y=>y.category===x.category&&y.id===x.id)?.contentVersion)||0)+1,updatedAt:new Date().toISOString()})));
+   persist(next);return next.length;
+  }
+  const keys=new Set(incoming.map(x=>x.category+':'+x.id));
+  const next=current.filter(x=>!keys.has(x.category+':'+x.id));
+  next.push(...incoming.map(x=>({...x,contentVersion:(Number(current.find(y=>y.category===x.category&&y.id===x.id)?.contentVersion)||0)+1,updatedAt:new Date().toISOString()})));
+  persist(next);return next.length;
+ }
  return {read,save,merge,valid,exportPack,planImport,applyImport,KEY};
 })();
 
@@ -2224,9 +2293,68 @@ function readEmbeddedPreset(id){try{return JSON.parse(document.getElementById(id
 const PRESET_VOCABULARY=readEmbeddedPreset('presetVocabulary');
 const PRESET_SENTENCES=readEmbeddedPreset('presetSentences');
 
+// Stage 3 shared completion policy. Trainers retain their own rendering adapters.
+const WB_COMPLETION_POLICY=Object.freeze({
+ firstTry(attempts){return Number(attempts)===1},
+ key(row){return String(row?.exerciseType||'')+'|'+String(row?.id??row?.sentenceId??row?.word??'')},
+ learningFromResults(queue,results){
+  const byId=new Map((Array.isArray(results)?results:[]).filter(Boolean).map(r=>[String(r.id),r]));
+  return (Array.isArray(queue)?queue:[]).filter((item,i)=>byId.get(String(item.id??i))?.firstTry===false);
+ },
+ learningRows(context){
+  const c=context||{},rows=Array.isArray(c.results)?c.results:[];
+  const read=key=>{try{return JSON.parse(appStorage.getItem(key)||'{}')||{}}catch{return {}}};
+  if(c.type==='sentences-v2')return this.learningFromResults(c.queue,rows);
+  if(c.type==='grammar')return rows.filter(r=>window.WB_GA_COMPLETION_ADAPTER?.status(r)==='learning');
+  if(c.type==='words'||c.type==='matching')return rows.filter(r=>typeof wordIsLearning==='function'&&wordIsLearning(r.word));
+  if(c.type==='listening'){const state=read('ewb-listening-knowledge-v1');return rows.filter(r=>state[r.id]==='learning')}
+  if(c.type==='sentences'){const state=read('wordbuilder_sentence_learning_v1');return rows.filter(r=>state[r.sentenceId]==='learning')}
+  return [];
+ },
+ replayQueue(queue){return Array.isArray(queue)?queue.filter(Boolean).slice():[]}
+});
+// Stage 3: one completion surface, shown only after the reward is claimed.
+const WB_TRAINING_COMPLETION=(()=>{
+ const button=(text,handler,disabled=false)=>{const b=document.createElement('button');b.type='button';b.textContent=text;b.disabled=disabled;b.addEventListener('click',handler);return b};
+ const read=(key)=>{try{return JSON.parse(appStorage.getItem(key)||'{}')||{}}catch{return {}}};
+ const matchingWord=r=>typeof wordIsLearning==='function'&&wordIsLearning(r.word);
+ function learningRows(c){return WB_COMPLETION_POLICY.learningRows(c)}
+ function launch(c,learning){
+  const rows=learning?learningRows(c):c.results;
+  if(learning&&!rows.length)return false;
+  if(c.type==='sentences-v2')return window.WB_V2_COMPLETION_ADAPTER?.replay(WB_COMPLETION_POLICY.replayQueue(learning?rows:c.queue))===true;
+  if(c.type==='listening'&&learning&&typeof window.WB_LISTENING_REVIEW_LEARNING==='function')return window.WB_LISTENING_REVIEW_LEARNING();
+  if(c.type==='grammar'&&window.WB_GA_COMPLETION_ADAPTER&&Array.isArray(c.queue)){const ids=new Set(rows.map(r=>WB_COMPLETION_POLICY.key(r)));return window.WB_GA_COMPLETION_ADAPTER.replay(WB_COMPLETION_POLICY.replayQueue(learning?c.queue.filter(x=>ids.has(WB_COMPLETION_POLICY.key(x))):c.queue),learning?'learning':'repeat')===true}
+  if(c.type==='grammar')return false
+  const ids={words:learning?'replayLearningWords':'replayAllWords',sentences:learning?'replayLearningSentences':'replayAllSentences',matching:learning?'matchingReplayLearning':'matchingReplayAll',listening:learning?'listeningReview':'listeningRetry'};
+  const el=document.getElementById(ids[c.type]);if(!el||el.disabled)return false;
+  el.click();return true;
+ }
+ function open(context){
+  const c={...context,results:Array.isArray(context.results)?context.results:[]};
+  document.getElementById('wb-completion-overlay')?.remove();
+  const overlay=document.createElement('div');overlay.id='wb-completion-overlay';overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');overlay.setAttribute('aria-label','Тренування завершено');
+  const card=document.createElement('section');card.className='wb-completion-card';
+  const title=document.createElement('h2');title.textContent='🏆 ТРЕНУВАННЯ ЗАВЕРШЕНО!';card.append(title);
+  const total=Math.max(0,Number(c.total??c.results.length)||0),first=Math.max(0,Number(c.first??0)||0),points=Math.max(0,Number(c.points)||0);
+  const pct=total?Math.round(first/total*100):0;
+  const lead=document.createElement('div');lead.className='wb-completion-score';lead.textContent=pct+'%';card.append(lead);
+  const subtitle=document.createElement('p');subtitle.className='wb-completion-muted';subtitle.textContent='З першої спроби';card.append(subtitle);
+  const stats=document.createElement('div');stats.className='wb-completion-stats';
+  [['Завдань',total],['З першої спроби',first],['Смарагдів','+'+points+' 💚'],['Повторити',learningRows(c).length]].forEach(([label,value])=>{const item=document.createElement('div');const strong=document.createElement('strong');strong.textContent=String(value);const small=document.createElement('span');small.textContent=label;item.append(strong,small);stats.append(item)});card.append(stats);
+  const heading=document.createElement('h3');heading.textContent='Що робимо далі?';card.append(heading);
+  const close=()=>overlay.remove();
+  const run=learning=>{if(launch(c,learning)){close();return;}else{const note=card.querySelector('.wb-completion-note')||document.createElement('p');note.className='wb-completion-note';note.textContent='Повторення зараз недоступне для цих матеріалів.';note.setAttribute('role','status');card.append(note);}};
+  card.append(button('🔁 Повторити',()=>run(false)));
+  const learning=learningRows(c);card.append(button('📖 Повторити невивченні',()=>run(true),!learning.length));
+  card.append(button('🏆 Результати',()=>{close();showPage('results');renderUnifiedResults(c.type==='grammar'?'grammar':c.type==='sentences-v2'?'sentences':c.type)}));
+  overlay.append(card);document.body.append(overlay);card.querySelector('button')?.focus();
+ }
+ return Object.freeze({open,learningRows});
+})();
 // Celebration is visual only. Reward points have already been awarded by each trainer.
 let rewardCelebrationCleanup=null;
-function showTrainingReward(amount,maximum){
+function showTrainingReward(amount,maximum,completionContext=null){
  if(rewardCelebrationCleanup)rewardCelebrationCleanup();
  const count=Math.max(0,Math.floor(Number(amount)||0));
  const max=Number(maximum);
@@ -2259,7 +2387,7 @@ function showTrainingReward(amount,maximum){
  const close=()=>{if(closed)return;closed=true;timers.forEach(clearTimeout);if(counter)clearInterval(counter);document.removeEventListener('keydown',keyHandler);overlay.remove();if(rewardCelebrationCleanup===close)rewardCelebrationCleanup=null;previousFocus?.focus?.();};
  const keyHandler=e=>{if(e.key==='Escape'){e.preventDefault();close()}if(e.key==='Tab'){e.preventDefault();scene.querySelector('.reward-close').focus();}};
  document.addEventListener('keydown',keyHandler);
- scene.querySelector('.reward-close').addEventListener('click',close);scene.querySelector('.reward-close').focus();rewardCelebrationCleanup=close;
+ scene.querySelector('.reward-close').addEventListener('click',()=>{close();if(completionContext)WB_TRAINING_COMPLETION.open({...completionContext,points:count,maximum:max});});scene.querySelector('.reward-close').focus();rewardCelebrationCleanup=close;
  const delay=reduced?0:1050;
  timers.push(setTimeout(()=>{
   if(closed)return;
@@ -2534,6 +2662,7 @@ if(!rewardData.days)rewardData.days={};if(!rewardData.goalBonusDays)rewardData.g
 if(!rewardData.goal||rewardData.goal<20)rewardData.goal=50;$('dailyGoal').value=String(rewardData.goal||50);
 function saveRewards(){appStorage.setItem('wordbuilder_rewards',JSON.stringify(rewardData))}
 saveRewards();
+const WB_AUDIO_POLICY=Object.freeze({enabled(){const toggle=document.getElementById('speechSetting');if(toggle)return !!toggle.checked;try{return appStorage.getItem('wordbuilder_speech_enabled')!=='false'}catch{return true}}});
 const SPEECH_SETTING_KEY='wordbuilder_speech_enabled';const speechEnabledSaved=appStorage.getItem(SPEECH_SETTING_KEY);const speechDefault=speechEnabledSaved===null?true:speechEnabledSaved==='true';$('speechEnabled').checked=speechDefault;$('speechSetting').checked=speechDefault;$('speechSetting').onchange=()=>{$('speechEnabled').checked=$('speechSetting').checked;appStorage.setItem(SPEECH_SETTING_KEY,String($('speechSetting').checked));if(!$('speechSetting').checked&&'speechSynthesis' in window)(window.speechSynthesis.cancel(),activeEnglishUtterance=null);let complete=current&&selected.filter(Boolean).length===[...current.word].length;$('speakRow').classList.toggle('hidden',!complete||!$('speechEnabled').checked)};
 function dateShift(date,delta){let d=new Date(date+'T12:00:00');d.setDate(d.getDate()+delta);return d.toLocaleDateString('en-CA')}
 function dayStars(d){const v=rewardData.days[d];return typeof v==='number'?v:(v?.totalStars||0)}
@@ -2759,11 +2888,11 @@ function updateWordLearningStatus(word,firstTry){persistWordStatus(word,firstTry
 function wordIsLearning(word){return flashRecord(word).status!=='known'}
 function checkChoiceAnswer(button,correct){if(choiceSolved)return;choiceAttempts++;if(button.dataset.choiceAnswer===correct){choiceSolved=true;if(wordTrainingMode==='translation-to-word')speakEnglish(choiceCurrent.word);updateWordLearningStatus(choiceCurrent.word,choiceAttempts===1);button.classList.add('correct');const points=choiceAttempts===1?3:choiceAttempts===2?2:1;setStats.earnedPoints+=points;if(choiceAttempts===1)setStats.firstTryCorrect++;else setStats.retriedCorrect++;setStats.recorded.push(currentSetWordIndex);setStats.results.push({word:choiceCurrent.word,translation:choiceCurrent.translation,attempts:choiceAttempts,points,firstTry:choiceAttempts===1,mode:wordTrainingMode});markPracticed(choiceCurrent.word);rewardCorrect(points);$('choiceFeedback').textContent=`Правильно! +${points} 💚 🎉`;$('choiceScore').textContent=`${setStats.earnedPoints} 💚`;$('choiceAnswers').querySelectorAll('button').forEach(x=>x.disabled=true);$('choiceNext').textContent=setPosition>=activeSet.length?'Завершити':'Далі →';$('choiceNext').disabled=false;scrollTrainingActionIntoView($('choiceNext'))}else{updateWordLearningStatus(choiceCurrent.word,false);button.classList.add('wrong');button.disabled=true;$('choiceFeedback').textContent='Спробуй ще раз. Правильна відповідь ще серед варіантів.'}}
 $('choiceNext').onclick=()=>startChoiceQuestion();
-function finishChoiceSet(){const total=setStats?.total||0,earned=setStats?.earnedPoints||0,max=setStats?.maxPoints||total*3,percent=max?Math.round(earned/max*100):0;const tone=percent<=30?'score-red':percent<=70?'score-orange':percent<=90?'score-yellow':'score-green';const modeName=wordTrainingMode==='word-to-translation'?'Англійське слово → переклад':'Переклад → англійське слово';const rows=(setStats?.results||[]).map(r=>`<tr><td>${esc(r.word)}</td><td>${esc(r.translation)}</td><td>${r.attempts}</td><td>${r.points}/3</td></tr>`).join('');storeWordSession(setStats);$('resultsContent').innerHTML=`<div class="results-card"><div class="set-completion-title">🏆 ТРЕНУВАННЯ ЗАВЕРШЕНО!</div><div class="set-completion-score ${tone}">${percent}%</div><div class="set-completion-caption">${modeName} • ${earned} із ${max} балів • з першої спроби: ${setStats.firstTryCorrect}</div></div><div style="overflow-x:auto;margin-top:16px"><table><tr><th>Слово</th><th>Переклад</th><th>Спроби</th><th>Бали</th></tr>${rows}</table></div>`;activeSet=null;choiceCurrent=null;showPage('results');renderUnifiedResults('words');showTrainingReward(earned,max)}
+function finishChoiceSet(){const total=setStats?.total||0,earned=setStats?.earnedPoints||0,max=setStats?.maxPoints||total*3,percent=max?Math.round(earned/max*100):0;const tone=percent<=30?'score-red':percent<=70?'score-orange':percent<=90?'score-yellow':'score-green';const modeName=wordTrainingMode==='word-to-translation'?'Англійське слово → переклад':'Переклад → англійське слово';const rows=(setStats?.results||[]).map(r=>`<tr><td>${esc(r.word)}</td><td>${esc(r.translation)}</td><td>${r.attempts}</td><td>${r.points}/3</td></tr>`).join('');storeWordSession(setStats);$('resultsContent').innerHTML=`<div class="results-card"><div class="set-completion-title">🏆 ТРЕНУВАННЯ ЗАВЕРШЕНО!</div><div class="set-completion-score ${tone}">${percent}%</div><div class="set-completion-caption">${modeName} • ${earned} із ${max} балів • з першої спроби: ${setStats.firstTryCorrect}</div></div><div style="overflow-x:auto;margin-top:16px"><table><tr><th>Слово</th><th>Переклад</th><th>Спроби</th><th>Бали</th></tr>${rows}</table></div>`;activeSet=null;choiceCurrent=null;showPage('results');renderUnifiedResults('words');showTrainingReward(earned,max,{type:'words',results:setStats?.results||[],total:setStats?.total||0,first:(setStats?.results||[]).filter(r=>r.firstTry).length})}
 $('trainingFolder').onchange=()=>{};
 $('trainingMode').onchange=()=>{activeSet=null};$('wordLearningScope').addEventListener('change',updateTrainingFolderStatus);
 $('startSet').onclick=()=>{let amount=$('trainingMode').value;let source=pendingWordReplay?vocab.filter(x=>pendingWordReplay.has(x.word.toLocaleLowerCase())):vocab.filter(x=>selectedTrainingFolders.has(x.folderId));pendingWordReplay=null;if($('wordLearningScope')?.value==='learning')source=source.filter(x=>wordIsLearning(x.word));if(!source.length)return alert('Немає слів для обраного фільтра. Перевір папки або обери всі слова.');let all=amount==='all',size=all?source.length:parseInt(amount,10);activeSet=shuffle([...source]).slice(0,Math.min(size,source.length));setPosition=0;const maxPer=wordTrainingMode==='flashcards'?1:3;setStats={settings:{folders:[...selectedTrainingFolders],count:$('trainingMode').value,mode:wordTrainingMode,scope:$('wordLearningScope').value},total:activeSet.length,firstTryCorrect:0,retriedCorrect:0,earnedPoints:0,maxPoints:activeSet.length*maxPer,results:[],recorded:[],mode:wordTrainingMode};currentSetWordIndex=null;document.getElementById('trainingSection')?.classList.add('wb-word-playing');const wbPlayTitle=document.getElementById('wb-word-play-title');if(wbPlayTitle)wbPlayTitle.textContent=({spelling:'⛏ Шахта слів',flashcards:'📇 Картки знань','word-to-translation':'🔎 Пошук скарбів','translation-to-word':'🧭 Компас слів'})[wordTrainingMode]||'Тренування слів';$('setStatus').className='small muted';$('setStatus').textContent=`Обрано ${activeSet.length} слів. ${wordTrainingMode==='spelling'?'Складай слова з літер.':wordTrainingMode==='flashcards'?'Гортай картки та розподіляй слова.':'Обирай одну відповідь із п’яти.'}`;if(wordTrainingMode==='spelling'){showTrainingSurface(false);startSetWord()}else if(wordTrainingMode==='flashcards'){startFlashcards()}else{showTrainingSurface(true);startChoiceQuestion()}};
-function startSetWord(){if(!activeSet||setPosition>=activeSet.length){let total=setStats?.total||0,earned=setStats?.earnedPoints||0,max=setStats?.maxPoints||total*3,percent=max?Math.round((earned/max)*100):0;let tone=percent<=30?'score-red':percent<=70?'score-orange':percent<=90?'score-yellow':'score-green';let rows=(setStats?.results||[]).map(r=>`<tr><td>${esc(r.word)}</td><td>${esc(r.translation)}</td><td>${r.attempts}</td><td>${r.firstTry?'Так':'Ні'}</td><td><b>${r.points}/3</b></td></tr>`).join('');storeWordSession(setStats);$('setStatus').className='small muted';$('setStatus').textContent='Тренування завершено.';$('resultsContent').innerHTML=`<div class="results-card"><div class="set-completion-title">🏆 ТРЕНУВАННЯ ЗАВЕРШЕНО! 🏆</div><div class="set-completion-score ${tone}">${percent}%</div><div class="set-completion-caption">Набрано ${earned} із ${max} балів • з першої спроби: ${setStats?.firstTryCorrect||0} • після повторних спроб: ${setStats?.retriedCorrect||0}</div></div><div style="overflow-x:auto;margin-top:16px"><table><tr><th>Слово</th><th>Переклад</th><th>Спроби</th><th>З першої</th><th>Бали</th></tr>${rows}</table></div>`;activeSet=null;current=null;currentSetWordIndex=null;$('prompt').textContent='Чудова робота!';$('hint').textContent='';$('answer').innerHTML=$('tiles').innerHTML='';$('speakRow').classList.add('hidden');$('feedback').textContent='';updateCheckButton();showPage('results');renderUnifiedResults('words');showTrainingReward(earned,max);return}currentSetWordIndex=setPosition;current=activeSet[setPosition++];prepareCurrent()}
+function startSetWord(){if(!activeSet||setPosition>=activeSet.length){let total=setStats?.total||0,earned=setStats?.earnedPoints||0,max=setStats?.maxPoints||total*3,percent=max?Math.round((earned/max)*100):0;let tone=percent<=30?'score-red':percent<=70?'score-orange':percent<=90?'score-yellow':'score-green';let rows=(setStats?.results||[]).map(r=>`<tr><td>${esc(r.word)}</td><td>${esc(r.translation)}</td><td>${r.attempts}</td><td>${r.firstTry?'Так':'Ні'}</td><td><b>${r.points}/3</b></td></tr>`).join('');storeWordSession(setStats);$('setStatus').className='small muted';$('setStatus').textContent='Тренування завершено.';$('resultsContent').innerHTML=`<div class="results-card"><div class="set-completion-title">🏆 ТРЕНУВАННЯ ЗАВЕРШЕНО! 🏆</div><div class="set-completion-score ${tone}">${percent}%</div><div class="set-completion-caption">Набрано ${earned} із ${max} балів • з першої спроби: ${setStats?.firstTryCorrect||0} • після повторних спроб: ${setStats?.retriedCorrect||0}</div></div><div style="overflow-x:auto;margin-top:16px"><table><tr><th>Слово</th><th>Переклад</th><th>Спроби</th><th>З першої</th><th>Бали</th></tr>${rows}</table></div>`;activeSet=null;current=null;currentSetWordIndex=null;$('prompt').textContent='Чудова робота!';$('hint').textContent='';$('answer').innerHTML=$('tiles').innerHTML='';$('speakRow').classList.add('hidden');$('feedback').textContent='';updateCheckButton();showPage('results');renderUnifiedResults('words');showTrainingReward(earned,max,{type:'words',results:setStats?.results||[],total:setStats?.total||0,first:(setStats?.results||[]).filter(r=>r.firstTry).length});return}currentSetWordIndex=setPosition;current=activeSet[setPosition++];prepareCurrent()}
 function prepareCurrent(){if(!current)return;selected=[];checked=false;wrongAttempts=0;currentWordSolved=false;updateCheckButton();$('feedback').textContent='';$('prompt').textContent=current.translation;$('hint').textContent=`(${current.word.length} літер)${activeSet?` • слово ${setPosition} із ${activeSet.length}`:''}`;let letters=[...current.word];let extra=$('extraLetters').checked?Math.max(0,Math.min(20,parseInt($('extraCount').value)||0)):0;const alphabet='abcdefghijklmnopqrstuvwxyz';for(let k=0;k<extra;k++)letters.push(alphabet[Math.floor(Math.random()*alphabet.length)]);shuffle(letters);current.letters=letters.map((ch,i)=>({ch,id:i}));draw()}
 function start(){if(activeSet){startSetWord();return}if(!vocab.length){current=null;$('prompt').textContent='Додай слова до словника';$('hint').textContent='';$('answer').innerHTML=$('tiles').innerHTML='';return}current=vocab[Math.floor(Math.random()*vocab.length)];prepareCurrent()}
 function draw(){if(!current)return;$('answer').innerHTML='';let target=[...current.word];for(let i=0;i<target.length;i++){let b=document.createElement('button');b.className='letter slot'+(selected[i]?' filled':'');b.textContent=selected[i]?.ch||' ';b.onclick=()=>{if(currentWordSolved||!selected[i])return;selected[i]=null;checked=false;$('feedback').textContent='';draw()};$('answer').append(b)}
@@ -2826,6 +2955,20 @@ function renderResultsGameCard(wordResults,sentenceResults,wordPoints,wordMax,se
 function renderUnifiedResults(active='overall'){const ws=(wbReadSessions(WORD_SESSIONS_KEY)||[]).filter(row=>row&&typeof row==='object'&&Array.isArray(row.results)),ss=wbReadSentenceStats()||[];const wordResults=ws.flatMap(x=>x.results||[]),sentenceResults=ss.flatMap(x=>x.results||[]);const wordPoints=ws.reduce((n,x)=>n+(x.points||0),0),wordMax=ws.reduce((n,x)=>n+(x.maxPoints||0),0),sentencePoints=ss.reduce((n,x)=>n+(x.points||0),0),sentenceMax=ss.reduce((n,x)=>n+(x.maxPoints||0),0);$('results-overall').innerHTML=renderResultsGameCard(wordResults,sentenceResults,wordPoints,wordMax,sentencePoints,sentenceMax);$('results-sentences').innerHTML=sentenceResults.length?`<div class="result-summary-grid"><div class="result-summary-card">Речень<b>${sentenceResults.length}</b></div><div class="result-summary-card">З першої спроби<b>${sentenceResults.filter(x=>x.firstTry).length}</b></div><div class="result-summary-card">Базові бали<b>${sentencePoints}/${sentenceMax}</b></div><div class="result-summary-card">Смарагди отримано<b>${sentencePoints*2}</b></div></div>`:'<p class="muted">Тренувань речень ще немає.</p>';const lastWord=ws[ws.length-1],lastSentence=ss[ss.length-1];
 if(lastWord){const rr=lastWord.results||[];const rows=rr.map(r=>`<tr><td>${esc(r.word||'')}</td><td>${esc(r.translation||'')}</td><td>${wordIsLearning(r.word)?'📚 Вивчаю':'✅ Знаю'}</td><td>${r.attempts|| (r.choice==='known'?1:'—')}</td></tr>`).join('');$('resultsContent').innerHTML=`<h3>Останнє тренування · ${rr.length} слів</h3><p>Бали: ${lastWord.points||0} / ${lastWord.maxPoints||0} · Знаю: ${rr.filter(r=>!wordIsLearning(r.word)).length} · Вивчаю: ${rr.filter(r=>wordIsLearning(r.word)).length}</p><div class="results-actions"><button type="button" id="replayAllWords">Повторити</button><button type="button" id="replayLearningWords">Тренувати ті, що вивчаю</button></div><div style="overflow-x:auto"><table><thead><tr><th>Слово</th><th>Переклад</th><th>Статус</th><th>Спроб</th></tr></thead><tbody>${rows}</tbody></table></div>`;for(const [id,scope] of [['replayAllWords','all'],['replayLearningWords','learning']])$(id).onclick=()=>{showPage('training');if(lastWord.mode){const card=document.querySelector(`[data-word-mode="${lastWord.mode}"]`);card?.click()}$('wordLearningScope').value=scope;const settings=lastWord.settings||{};if(Array.isArray(settings.folders))selectedTrainingFolders=new Set(settings.folders);pendingWordReplay=new Set(rr.map(r=>String(r.word).toLocaleLowerCase()));$('trainingMode').value='all';$('startSet').click()}}
 if(lastSentence){const rr=lastSentence.results||[];const rows=rr.map(r=>`<tr><td>${esc(r.sentence||'')}</td><td>${esc(r.translation||'')}</td><td>${(JSON.parse(appStorage.getItem('wordbuilder_sentence_learning_v1')||'{}'))[r.sentenceId]==='known'?'✅ Знаю':'📚 Вивчаю'}</td><td>${r.attempts||1}</td></tr>`).join('');$('results-sentences').innerHTML=`<h3>Останнє тренування · ${rr.length} речень</h3><p>Бали: ${lastSentence.points||0} / ${lastSentence.maxPoints||0} · З першої спроби: ${rr.filter(r=>r.firstTry).length}</p><div class="results-actions"><button type="button" id="replayAllSentences">Повторити</button><button type="button" id="replayLearningSentences">Тренувати ті, що вивчаю</button></div><div style="overflow-x:auto"><table><thead><tr><th>Речення</th><th>Переклад</th><th>Статус</th><th>Спроб</th></tr></thead><tbody>${rows}</tbody></table></div>`;for(const [id,scope] of [['replayAllSentences','all'],['replayLearningSentences','learning']])$(id).onclick=()=>{SentenceBuilder.replay(lastSentence,scope)}}
+// Stage 4: Sentence Builder V2 has a separate history store from the legacy sentence trainer.
+// Always render it from persisted data so switching tabs cannot erase the result.
+try{
+ const v2=JSON.parse(appStorage.getItem('wordbuilder_sentence_v2_sessions_v1')||'[]');
+ if(Array.isArray(v2)&&v2.length){
+  const latest=v2[v2.length-1];
+  const card=document.createElement('section');card.className='v2-results-summary';card.id='v2-results-summary';
+  const h=document.createElement('h3');h.textContent='🏰 Конструктор речень · Результати';card.append(h);
+  const summary=document.createElement('p');summary.textContent=`Тренувань: ${v2.length} · Остання сесія: ${Number(latest.completed)||0}/${Number(latest.total)||0} · З першої спроби: ${Number(latest.firstTry)||0} · Смарагдів: +${Number(latest.stars)||0}`;card.append(summary);
+  const list=document.createElement('details');const title=document.createElement('summary');title.textContent='Завдання останньої сесії';list.append(title);
+  for(const item of (Array.isArray(latest.results)?latest.results:[])){const row=document.createElement('p');row.textContent=`${item.firstTry===false?'📖':'✅'} ${item.sentence||''}`;list.append(row)}
+  card.append(list);$('results-sentences').prepend(card);
+ }
+}catch(e){console.warn('Sentence Builder V2 results unavailable',e)}
 if(typeof window.renderListeningResults==='function')window.renderListeningResults();renderMatchingAchievements();WB_PROGRESS_V2.migrate();WB_PROGRESS_V2.showResults();document.querySelectorAll('.results-tab').forEach(b=>b.classList.toggle('active',b.dataset.resultsTab===active));document.querySelectorAll('.results-panel').forEach(p=>p.classList.toggle('active',p.id==='results-'+active))}
 function renderMatchingAchievements(){
  const host=document.getElementById('results-matching');if(!host)return;
@@ -2834,10 +2977,10 @@ function renderMatchingAchievements(){
  const total=all.reduce((n,x)=>n+(x.results?.length||0),0),first=all.reduce((n,x)=>n+(x.results||[]).filter(r=>r.firstTry).length,0),earned=all.reduce((n,x)=>n+(x.points||0),0),max=all.reduce((n,x)=>n+(x.maxPoints||0),0),last=all[all.length-1],rows=(last.results||[]).map(r=>`<tr><td>${esc(r.word||'')}</td><td>${esc(r.translation||'')}</td><td>${r.attempts||'—'}</td><td>+${r.points||0}</td></tr>`).join('');
  host.innerHTML=`<h3>📦 Скарбниця слів · Досягнення</h3><div class="result-summary-grid"><div class="result-summary-card">Тренувань<b>${all.length}</b></div><div class="result-summary-card">Знайдено пар<b>${total}</b></div><div class="result-summary-card">З першої спроби<b>${first}</b></div><div class="result-summary-card">Точність<b>${total?Math.round(first/total*100):0}%</b></div><div class="result-summary-card">Зароблено смарагдів<b>${earned} / ${max}</b></div></div><h3>Останнє тренування · ${(last.results||[]).length} пар</h3><p>💚 ${last.points||0} / ${last.maxPoints||0} · З першої спроби: ${(last.results||[]).filter(r=>r.firstTry).length}</p><div class="results-actions"><button type="button" id="matchingReplayAll">🔁 Повторити</button><button type="button" id="matchingReplayLearning">📖 Тренувати ті, що вивчаю</button></div><div style="overflow-x:auto"><table><thead><tr><th>Слово</th><th>Переклад</th><th>Спроб</th><th>Смарагди</th></tr></thead><tbody>${rows}</tbody></table></div>`;
  host.querySelector('#matchingReplayAll').onclick=()=>window.matchingTrainer?.replaySaved(last,false);
- const bad=(last.results||[]).some(r=>!r.firstTry);host.querySelector('#matchingReplayLearning').disabled=!bad;
+ const bad=(last.results||[]).some(r=>!r.firstTry);host.querySelector('#matchingReplayLearning').disabled=!(last.results||[]).some(r=>wordIsLearning(r.word));
  host.querySelector('#matchingReplayLearning').onclick=()=>window.matchingTrainer?.replaySaved(last,true);
 }
-document.querySelectorAll('.results-tab').forEach(b=>b.onclick=()=>renderUnifiedResults(b.dataset.resultsTab));
+document.querySelectorAll('.results-tab').forEach(b=>b.onclick=()=>{renderUnifiedResults(b.dataset.resultsTab);if(b.dataset.resultsTab==='history')WB_STAGE4_HISTORY.render()});
 
 let pendingWordReplay=null;
 const FLASHCARD_KEY='wordbuilder_flashcards_v2';
@@ -2855,7 +2998,7 @@ function buildFlashQueue(){const source=activeSet||[];flashcardQueue=source.filt
 function startFlashcards(){showFlashSurface();buildFlashQueue();flashcardSession={reviewed:0,new:0,learning:0,known:0,points:0,results:[]};if(!flashcardQueue.length){alert('У вибраному списку немає карток із таким статусом.');return}flashcardNext();requestAnimationFrame(()=>document.getElementById('flashcardCard')?.scrollIntoView({block:'center',behavior:'instant'}))}
 function flashcardNext(){if(!flashcardQueue.length||flashcardIndex>=flashcardQueue.length){finishFlashcards();return}flashcardCurrent=flashcardQueue[flashcardIndex++];const dir=document.querySelector('input[name="flashcardDirection"]:checked')?.value||'word';$('flashcardWord').textContent=dir==='word'?flashcardCurrent.word:flashcardCurrent.translation;$('flashcardTranslation').textContent=dir==='word'?flashcardCurrent.translation:flashcardCurrent.word;$('flashcardTranslation').style.display='none';$('flashcardTranslate')?.setAttribute('aria-expanded','false');$('flashcardTranslate')?.classList.remove('is-revealed');$('flashcardProgress').textContent=`Картка ${flashcardIndex} із ${flashcardQueue.length}`;const rec=flashRecord(flashcardCurrent.word),labels={new:'🌱 Нове',learning:'📚 Вивчаю',known:'✅ Знаю'};$('flashcardCurrentStatus').textContent=labels[rec.status];$('flashcardCard').classList.remove('swipe-left','swipe-right');if(dir==='word')speakEnglish(flashcardCurrent.word)}
 function classifyFlash(status){if(!flashcardCurrent)return;const k=flashKey(flashcardCurrent.word),r={...flashRecord(flashcardCurrent.word)};if(status==='known'){r.knownCount++;r.streak=(r.streak||0)+1;r.status='known'}else{r.learnCount++;r.streak=0;r.status='learning'}r.lastReview=new Date().toISOString();flashcardStats[k]=r;persistWordStatus(flashcardCurrent.word,r.status);const points=status==='known'?2:1;if(points)rewardCorrect(points);markPracticed(flashcardCurrent.word);flashcardSession.reviewed++;flashcardSession[status]++;flashcardSession.points+=points;flashcardSession.results.push({word:flashcardCurrent.word,translation:flashcardCurrent.translation,status:r.status,choice:status,points});saveFlash();flashcardNext()}
-function finishFlashcards(){if(!flashcardSession)return;const rows=flashcardSession.results.map(r=>`<tr><td>${esc(r.word)}</td><td>${esc(r.translation)}</td><td>${r.choice==='known'?'✅ Знаю':'📚 Вивчаю'}</td><td>+${r.points}</td></tr>`).join('');const stats={total:flashcardSession.reviewed,earnedPoints:flashcardSession.points,maxPoints:flashcardSession.reviewed*2,mode:'flashcards',results:flashcardSession.results};storeWordSession(stats);$('resultsContent').innerHTML=`<div class="results-card"><div class="set-completion-title">📇 КАРТКИ ЗАВЕРШЕНО!</div><div class="set-completion-score score-green">${flashcardSession.points} 💚</div><div class="set-completion-caption">Переглянуто: ${flashcardSession.reviewed} • Вивчаю: ${flashcardSession.learning} • Знаю: ${flashcardSession.known}</div></div><div style="overflow-x:auto;margin-top:16px"><table><tr><th>Слово</th><th>Переклад</th><th>Вибір</th><th>Смарагди</th></tr>${rows}</table></div>`;activeSet=null;flashcardCurrent=null;renderFlashcardSummary();showPage('results');renderUnifiedResults('words');showTrainingReward(stats.earnedPoints,stats.maxPoints)}
+function finishFlashcards(){if(!flashcardSession)return;const rows=flashcardSession.results.map(r=>`<tr><td>${esc(r.word)}</td><td>${esc(r.translation)}</td><td>${r.choice==='known'?'✅ Знаю':'📚 Вивчаю'}</td><td>+${r.points}</td></tr>`).join('');const stats={total:flashcardSession.reviewed,earnedPoints:flashcardSession.points,maxPoints:flashcardSession.reviewed*2,mode:'flashcards',results:flashcardSession.results};storeWordSession(stats);$('resultsContent').innerHTML=`<div class="results-card"><div class="set-completion-title">📇 КАРТКИ ЗАВЕРШЕНО!</div><div class="set-completion-score score-green">${flashcardSession.points} 💚</div><div class="set-completion-caption">Переглянуто: ${flashcardSession.reviewed} • Вивчаю: ${flashcardSession.learning} • Знаю: ${flashcardSession.known}</div></div><div style="overflow-x:auto;margin-top:16px"><table><tr><th>Слово</th><th>Переклад</th><th>Вибір</th><th>Смарагди</th></tr>${rows}</table></div>`;activeSet=null;flashcardCurrent=null;renderFlashcardSummary();showPage('results');renderUnifiedResults('words');showTrainingReward(stats.earnedPoints,stats.maxPoints,{type:'words',results:stats.results,total:stats.total,first:stats.results.filter(r=>r.choice==='known').length})}
 const flashTranslation=$('flashcardTranslation');
 const flashTranslateButton=$('flashcardTranslate');
 flashTranslateButton?.addEventListener('click',e=>{
@@ -3019,7 +3162,7 @@ function sentenceDistractors(sentence,count){if(!count)return[];const used=new S
 
  function check(){if(!session)return;if(session.solved){nextSentence();return}const target=tokenize(session.current.sentence).map(x=>x.text),answer=session.selected.map(x=>x?.text||'');session.attempts++;let good=target.length===answer.length&&target.every((x,i)=>x===answer[i]);const buttons=[...$('sentenceAnswer').querySelectorAll('[data-slot]')];buttons.forEach((b,i)=>b.classList.add(target[i]===answer[i]?'correct':'wrong'));if(!good){setSentenceLearning(session.current.id,false);$('sentenceFeedback').textContent='Червоні елементи стоять не на своїх місцях. Виправ речення та перевір ще раз.';return}session.solved=true;setSentenceLearning(session.current.id,session.attempts===1);const pts=+session.current.difficulty||1,stars=pts*2;if(!session.recorded.has(session.current.id)){session.recorded.add(session.current.id);session.points+=pts;session.results.push({sentenceId:session.current.id,sentence:session.current.sentence,translation:session.current.translation,difficulty:pts,points:pts,stars,attempts:session.attempts,firstTry:session.attempts===1});addDailyStars(stars,'sentence')}$('sentenceFeedback').textContent=`Правильно! +${stars} 💚 🎉`;if(!session.spoken){speakEnglish(session.current.sentence);session.spoken=true}renderTraining()}
  // Short original, game-inspired reward chime; generated locally without audio assets.
- function finish(){const first=session.results.filter(x=>x.firstTry).length,quality=session.results.length?Math.round(first/session.results.length*100):0;const stats=read(KEYS.stats,{sessions:[],totalPoints:0,maxPoints:0,completed:0});stats.sessions=(stats.sessions||[]).concat([{id:session.id,date:new Date().toISOString(),points:session.points,maxPoints:session.maxPoints,settings:session.settings,results:session.results}]).slice(-200);stats.totalPoints=(stats.totalPoints||0)+session.points;stats.maxPoints=(stats.maxPoints||0)+session.maxPoints;stats.completed=(stats.completed||0)+session.results.length;write(KEYS.stats,stats);renderDashboard();showPage('results');renderUnifiedResults('sentences');showTrainingReward(session.points*2,session.maxPoints*2)}
+ function finish(){const first=session.results.filter(x=>x.firstTry).length,quality=session.results.length?Math.round(first/session.results.length*100):0;const stats=read(KEYS.stats,{sessions:[],totalPoints:0,maxPoints:0,completed:0});stats.sessions=(stats.sessions||[]).concat([{id:session.id,date:new Date().toISOString(),points:session.points,maxPoints:session.maxPoints,settings:session.settings,results:session.results}]).slice(-200);stats.totalPoints=(stats.totalPoints||0)+session.points;stats.maxPoints=(stats.maxPoints||0)+session.maxPoints;stats.completed=(stats.completed||0)+session.results.length;write(KEYS.stats,stats);renderDashboard();showPage('results');renderUnifiedResults('sentences');showTrainingReward(session.points*2,session.maxPoints*2,{type:'sentences',results:session.results,total:session.results.length,first:session.results.filter(r=>r.firstTry).length})}
  function renderLibrary(){const topic=$('sentenceLibraryTopic');topic.innerHTML='<option value="all">Усі теми</option>'+topics.map(t=>`<option value="${esc(t.id)}">${esc(t.name)}</option>`).join('');topic.value=libraryTopic;const term=librarySearch.trim().toLocaleLowerCase();const list=sentences.filter(s=>(libraryTopic==='all'||s.topicIds?.includes(libraryTopic))&&(libraryDifficulty==='all'||String(s.difficulty)===libraryDifficulty)&&(!term||s.sentence.toLocaleLowerCase().includes(term)||s.translation.toLocaleLowerCase().includes(term)));$('sentenceLibrary').innerHTML=`<p class="small muted">Показано ${list.length} із ${sentences.length}</p>`+list.slice(0,250).map(s=>`<div class="sentence-list-card"><b>${esc(s.sentence)}</b><p>${esc(s.translation)}</p><span class="small muted">Рівень ${s.difficulty} • ${(s.topicIds||[]).map(id=>esc(topics.find(t=>t.id===id)?.name||id)).join(', ')}</span></div>`).join('')+(list.length>250?'<p class="muted">Показано перші 250 записів. Уточни фільтр або пошук.</p>':'')}
  function validate(data){if(!data||data.format!=='english-word-builder-sentence-pack'||![1,2].includes(+data.version)||!Array.isArray(data.topics)||!Array.isArray(data.sentences))throw new Error('Формат не підтримується. Очікується english-word-builder-sentence-pack версії 1 або 2.');const validTopics=[],topicIds=new Set(),problems=[];for(const t of data.topics){if(!t||typeof t.id!=='string'||!t.id.trim()||typeof t.name!=='string'||!t.name.trim()||topicIds.has(t.id)){problems.push('Некоректна або дубльована тема');continue}topicIds.add(t.id);validTopics.push({id:t.id.trim(),name:t.name.trim(),formula:String(t.formula||'')})}const validSentences=[],ids=new Set(),texts=new Set();let duplicates=0,invalid=0;for(const r of data.sentences){const text=normalize(r?.sentence);if(!r||typeof r.id!=='string'||ids.has(r.id)||!text||texts.has(text)||typeof r.translation!=='string'||!r.translation.trim()||![1,2,3].includes(+r.difficulty)||!Array.isArray(r.topicIds)||!r.topicIds.length||r.topicIds.some(x=>!topicIds.has(x))){if(texts.has(text))duplicates++;else invalid++;continue}ids.add(r.id);texts.add(text);validSentences.push({...r,sentence:r.sentence.trim(),translation:r.translation.trim(),difficulty:+r.difficulty,topicIds:[...new Set(r.topicIds)]})}return{validTopics,validSentences,helpers:data.helperWords||{},duplicates,invalid,problems}}
  function chooseFile(){$('sentenceFile').click()}
@@ -3169,7 +3312,7 @@ function finish(){
  history.unshift({date:new Date().toISOString(),total:n,correct,points,maxPoints:n*3,topicIds:session.topicIds,results:session.results});
  try{appStorage.setItem(HISTORY,JSON.stringify(history.slice(0,100)))}catch(e){console.warn(e)}
  $('listeningSummary').textContent=`Правильних з першої спроби: ${correct} із ${n}. Смарагди: ${points} / ${n*3}.`;
- screen('results');showPage('results');renderUnifiedResults('listening');showTrainingReward(points,n*3);
+ screen('results');showPage('results');renderUnifiedResults('listening');showTrainingReward(points,n*3,{type:'listening',results:session.results,total:n,first:session.results.filter(r=>r.firstTry||r.correct&&r.attempts===1).length});
 }
 function renderLibrary(){const sel=$('listeningLibraryTopic');if(!sel)return;const previous=sel.value;sel.replaceChildren();const all=document.createElement('option');all.value='all';all.textContent='Усі теми';sel.append(all);for(const t of pack.grammarTopics||[]){const o=document.createElement('option');o.value=t.id;o.textContent=t.name;sel.append(o)}sel.value=[...sel.options].some(x=>x.value===previous)?previous:'all';drawLibrary()}
 function drawLibrary(){const target=$('listeningLibrary');if(!target)return;const topic=$('listeningLibraryTopic').value;const questions=pack.questions.filter(q=>topic==='all'||(q.topicIds||[]).includes(topic));$('listeningLibraryCount').textContent=`${questions.length} запитань • ${(pack.grammarTopics||[]).length} тем`;target.replaceChildren();for(const q of questions){const article=document.createElement('article');const title=document.createElement('strong');title.textContent=(q.topicIds||[]).map(id=>pack.grammarTopics?.find(t=>t.id===id)?.name||id).join(' · ')||'Без теми';const question=document.createElement('p');question.textContent=q.question;const prompt=document.createElement('p');prompt.textContent='❓ '+(q.questionPrompt||'');const ol=document.createElement('ol');for(const option of q.options){const li=document.createElement('li');li.textContent=option;ol.append(li)}article.append(title,question,prompt,ol);target.append(article)}}
@@ -3186,6 +3329,7 @@ $('listeningBack').addEventListener('click',()=>{if(session&&$('listeningPlay')&
 // On confirmed departure clear the listening session; on cancel leave it untouched.
 document.querySelectorAll('.bottom-nav .nav-item').forEach(button=>button.addEventListener('click',()=>{if(session&&!$('listeningPlay').hidden)abandonListening()}));
 $('listeningRetry').addEventListener('click',()=>start(previousSelection));
+window.WB_LISTENING_REVIEW_LEARNING=()=>{const states=knowledge();const ids=new Set((session.results||[]).filter(r=>states[r.id]==='learning').map(r=>r.id));const queue=shuffle(pack.questions.filter(q=>ids.has(q.id)));if(!queue.length)return false;session={queue,index:0,answered:false,wrongAttempts:0,results:[],topicIds:previousSelection.slice()};screen('play');showPage('sentences');draw();return true};
 $('listeningReview').addEventListener('click',()=>{const wrong=new Set(session.results.filter(r=>!r.correct).map(r=>r.id));const queue=shuffle(pack.questions.filter(q=>wrong.has(q.id)));if(!queue.length)return;session={queue,index:0,answered:false,wrongAttempts:0,results:[],topicIds:previousSelection.slice()};screen('play');draw()});
 $('listeningToSetup').addEventListener('click',()=>{session=null;screen('setup');renderTopics(previousSelection)});
 $('listeningImport').addEventListener('click',()=>$('listeningFile').click());
@@ -3217,7 +3361,7 @@ byId('matchFolderPicker').addEventListener('keydown',e=>{if(e.key==='Escape'){e.
 function screen(which){['Setup','Play','Results'].forEach(k=>byId('match'+k).hidden=k!==which);}
 function open(){state.done=true;state.pendingReplay=null;if(!state.selectedFolders.size){let saved=null;try{saved=JSON.parse(appStorage.getItem('wordbuilder_match_folders_v2')||'null')}catch(e){}const valid=new Set(folders.map(f=>f.id));if(Array.isArray(saved))state.selectedFolders=new Set(saved.filter(id=>valid.has(id)));if(!state.selectedFolders.size)state.selectedFolders=new Set(folders.map(f=>f.id));}renderMatchFolders();screen('Setup');showPage('matching');}
 function start(items){const candidates=items||pool();const val=byId('matchCount').value;const count=items?candidates.length:(val==='all'?candidates.length:Math.min(Number(val),candidates.length));if(!count){byId('matchAvailable').textContent='Оберіть папку з доступними словами.';return;}
- state.queue=items?items.slice():candidates.slice(0,count);state.originalWords=state.queue.slice();state.round=0;state.results=[];state.points=0;state.done=false;state.settings={folderIds:[...state.selectedFolders],count:byId('matchCount').value,scope:byId('matchScope').value};screen('Play');showPage('matching');nextRound();}
+ state.queue=items?items.slice():candidates.slice(0,count);state.originalWords=state.queue.slice();state.round=0;state.results=[];state.points=0;state.done=false;state.settings={folderIds:[...state.selectedFolders],count:byId('matchCount').value,scope:byId('matchScope').value};WB_TRAINING_CORE.start('matching',{folderIds:state.settings.folderIds,count:state.queue.length,filters:{scope:state.settings.scope},settings:state.settings});screen('Play');showPage('matching');nextRound();}
 function nextRound(){state.roundItems=state.queue.slice(state.round*5,(state.round+1)*5);state.attempts=new Map();state.matched=new Set();state.selectedOre=null;state.selectedChest=null;state.oreOrder=null;
  if(!state.roundItems.length){finish();return;}
  byId('matchNext').disabled=true;byId('matchNext').textContent='Далі →';byId('matchFeedback').textContent='Обери руду та скриню або перетягни руду до скрині.';
@@ -3235,20 +3379,20 @@ function makeItem(item,type){const b=document.createElement('button');b.type='bu
 function draw(){const ch=byId('matchChests'),or=byId('matchOres');ch.replaceChildren();or.replaceChildren();state.roundItems.forEach(item=>ch.append(makeItem(item,'chest')));if(!state.oreOrder||state.oreRound!==state.round){state.oreOrder=shuffleMatch(state.roundItems);state.oreRound=state.round;}state.oreOrder.forEach(item=>or.append(makeItem(item,'ore')));}
 function choose(type,key){if(state.done||state.matched.has(key)||byId('matchNext').disabled===false)return;if(type==='ore')state.selectedOre=key;else{state.selectedChest=key;const item=state.queue[key];if(item)speakEnglish(item.word);}
  if(state.selectedOre!==null&&state.selectedChest!==null){attempt(state.selectedOre,state.selectedChest);state.selectedOre=null;state.selectedChest=null;}draw();}
-function attempt(ore,chest){if(state.matched.has(ore)||state.matched.has(chest))return;const tries=(state.attempts.get(ore)||0)+1;state.attempts.set(ore,tries);
+function attempt(ore,chest){if(state.matched.has(ore)||state.matched.has(chest))return;const tries=(state.attempts.get(ore)||0)+1;state.attempts.set(ore,tries);WB_TRAINING_CORE.attempt('matching',state.queue[ore]?.word||String(ore),state.queue[chest]?.word||String(chest),ore===chest);
  if(ore!==chest){byId('matchFeedback').textContent='Спробуй ще раз! Руда повертається на місце.';return;}
  const item=state.queue[ore],points=Math.max(1,4-tries);state.matched.add(ore);state.points+=points;state.results.push({word:item.word,translation:item.translation,points,attempts:tries,firstTry:tries===1});updateWordLearningStatus(item.word,tries===1);addDailyStars(points,'word');byId('matchFeedback').textContent='✅ Скриню відкрито! +'+points+' 💚';byId('matchProgress').textContent='Раунд '+(state.round+1)+' / '+Math.ceil(state.queue.length/5)+' · Знайдено: '+state.results.length+'/'+state.queue.length+' · 💚 '+state.points;
  if(state.matched.size===state.roundItems.length){byId('matchFeedback').textContent='⚒️ Раунд завершено! 💚 '+state.points+' / '+(state.queue.length*3);byId('matchNext').textContent=state.results.length===state.queue.length?'Завершити':'Далі →';byId('matchNext').disabled=false;scrollTrainingActionIntoView(byId('matchNext'));}}
-function finish(){if(state.done)return;state.done=true;const stats={mode:'matching',earnedPoints:state.points,maxPoints:state.queue.length*3,settings:state.settings,results:state.results};storeWordSession(stats);screen('Results');showPage('results');renderUnifiedResults('matching');const first=state.results.filter(x=>x.firstTry).length;byId('matchSummary').textContent='✅ Пар: '+state.results.length+' · З першої спроби: '+first+' · 💚 '+state.points+' / '+stats.maxPoints;byId('matchLearningReplay').disabled=!state.results.some(x=>!x.firstTry);showTrainingReward(state.points,stats.maxPoints);}
+function finish(){if(state.done)return;state.done=true;const stats={mode:'matching',earnedPoints:state.points,maxPoints:state.queue.length*3,settings:state.settings,results:state.results};WB_TRAINING_CORE.finish('matching',{total:state.queue.length,correct:state.results.length,firstTry:state.results.filter(x=>x.firstTry).length,points:state.points,results:state.results});storeWordSession(stats);screen('Results');showPage('results');renderUnifiedResults('matching');const first=state.results.filter(x=>x.firstTry).length;byId('matchSummary').textContent='✅ Пар: '+state.results.length+' · З першої спроби: '+first+' · 💚 '+state.points+' / '+stats.maxPoints;byId('matchLearningReplay').disabled=!state.results.some(x=>!x.firstTry);showTrainingReward(state.points,stats.maxPoints,{type:'matching',results:state.results,total:state.queue.length,first:state.results.filter(r=>r.firstTry).length});}
 byId('openMatchingTrainer').addEventListener('click',open);
 byId('matchStart').addEventListener('click',()=>start());byId('matchCount').addEventListener('change',available);byId('matchScope').addEventListener('change',available);
 byId('matchNext').addEventListener('click',()=>{state.round++;nextRound();});
 byId('matchReplay').addEventListener('click',()=>start(state.originalWords));
-byId('matchLearningReplay').addEventListener('click',()=>{const bad=new Set(state.results.filter(x=>!x.firstTry).map(x=>norm(x.word)));start(state.originalWords.filter(x=>bad.has(norm(x.word))));});
+byId('matchLearningReplay').addEventListener('click',()=>{const bad=new Set(state.results.filter(x=>wordIsLearning(x.word)).map(x=>norm(x.word)));start(state.originalWords.filter(x=>bad.has(norm(x.word))));});
 byId('matchSettings').addEventListener('click',()=>{screen('Setup');renderMatchFolders();});
-byId('matchQuit').addEventListener('click',()=>{confirmTrainingLeave(()=>{if(state.results.length)finish();else state.done=true;screen('Setup');renderMatchFolders();});});
-window.matchingTrainer={inProgress:()=>!state.done&&document.querySelector('.app-page.active')?.dataset.page==='matching',abandon:()=>{if(!state.done){if(state.results.length)finish();else state.done=true;}},open,replaySaved:(saved,learning)=>{
- const source=(saved.results||[]).filter(r=>!learning||!r.firstTry).map(r=>vocab.find(w=>norm(w.word)===norm(r.word)&&norm(w.translation)===norm(r.translation))).filter(Boolean);
+byId('matchQuit').addEventListener('click',()=>{confirmTrainingLeave(()=>{WB_SESSION_LIFECYCLE.finishAbandoned('matching');state.done=true;screen('Setup');renderMatchFolders();});});
+window.matchingTrainer={inProgress:()=>!state.done&&document.querySelector('.app-page.active')?.dataset.page==='matching',abandon:()=>{if(!state.done){WB_SESSION_LIFECYCLE.finishAbandoned('matching');state.done=true;}},open,replaySaved:(saved,learning)=>{
+ const source=(saved.results||[]).filter(r=>!learning||wordIsLearning(r.word)).map(r=>vocab.find(w=>norm(w.word)===norm(r.word)&&norm(w.translation)===norm(r.translation))).filter(Boolean);
  if(!source.length)return;
  state.done=true;state.selectedFolders=new Set(saved.settings?.folderIds||source.map(x=>x.folderId));renderMatchFolders();
  byId('matchCount').value=saved.settings?.count||'all';byId('matchScope').value=learning?'learning':(saved.settings?.scope||'all');
@@ -3373,13 +3517,14 @@ function demo(f){
  const chosen=forms[f.id];if(!chosen)return example(f);return chosen[{positive:0,negative:1,question:2}[variant]??0];
 }
 function drawDemo(f){document.querySelectorAll('#v2-pronouns button').forEach(b=>b.classList.toggle('v2-active',(b.textContent===pronoun||(f.id==='there'&&b.textContent===(pronoun==='They'?'Багато предметів':'Один предмет')))));document.querySelectorAll('#v2-variants button').forEach((b,i)=>b.classList.toggle('v2-active',['positive','negative','question'][i]===variant));const sentence=demo(f);$('v2-demo').innerHTML=tokens(splitSentence(sentence))+'<span aria-label="Розділовий знак">'+(sentence.endsWith('?')?'?':'.')+'</span>';$('v2-demo').dataset.sentence=sentence;$('v2-demo-note').textContent=['basic','be','can','have','simple','continuous','there','questions','past'].includes(f.id)?'Це навчальний зразок. Тренування використовує речення з твого словника.':'Приклад із наявної теми.'}
-function speak(text){if(!text||!('speechSynthesis' in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-GB';u.rate=.85;speechSynthesis.speak(u)}catch{}}
+function speak(text){if(!WB_AUDIO_POLICY.enabled()||!text||!('speechSynthesis' in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-GB';u.rate=.85;speechSynthesis.speak(u)}catch{}}
+let v2FirstTryOutcomes=new Map();
 function start(m){const f=getFamily();if(!f)return map();mode='build';queue=f.items.filter(s=>s&&typeof s.sentence==='string'&&splitSentence(s.sentence).length>=3&&(family==='hub-selection'||levels.has(Number(s.difficulty)))).slice();
 if(family==='hub-selection'&&window.__wbV2HubSettings){const cfg=window.__wbV2HubSettings;queue=queue.filter(x=>(cfg.levels||[1,2,3]).includes(Number(x.difficulty)));
  if(cfg.learning){let statuses={};try{statuses=JSON.parse(localStorage.getItem('wordbuilder_grammar_learning_v1')||'{}')}catch{}
  queue=queue.filter(x=>{const id=String(x.id||'');return id.startsWith('ga-v2:')?statuses[id.split(':').slice(2).join(':')]?.status!=='known':!window.WB_V2_HUB?.known(id)});}
  trainingCount=cfg.count;}
-for(let i=queue.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[queue[i],queue[j]]=[queue[j],queue[i]]}queue=queue.slice(0,trainingCount===0?queue.length:trainingCount);index=0;correct=0;attempts=0;sessionStars=0;sessionMaxStars=queue.reduce((n,x)=>n+2*(Number(x.difficulty)||1),0);sessionFirstTry=0;sessionRewarded=new Set();v2CoreId=WB_TRAINING_CORE.start('sentences-v2',{family,levels:[...levels],count:queue.length}).id;v2CoreFinished=false;if(!queue.length)renderTask();else next()}
+for(let i=queue.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[queue[i],queue[j]]=[queue[j],queue[i]]}queue=queue.slice(0,trainingCount===0?queue.length:trainingCount);index=0;correct=0;attempts=0;v2FirstTryOutcomes=new Map();sessionStars=0;sessionMaxStars=queue.reduce((n,x)=>n+2*(Number(x.difficulty)||1),0);sessionFirstTry=0;sessionRewarded=new Set();v2CoreId=WB_TRAINING_CORE.start('sentences-v2',{family,levels:[...levels],count:queue.length}).id;v2CoreFinished=false;if(!queue.length)renderTask();else next()}
 function next(){const f=getFamily();if(!f)return map();if(index>=queue.length)return finish();task=queue[index];selected=[];hint=0;attempts=0;visible=true;renderTask()}
 function renderTask(){const f=getFamily();const body=shell(f,{build:'Будуємо',transform:'Перетворюємо',repair:'Ремонтуємо'}[mode]);if(!queue.length){body.innerHTML='<div class="v2-card"><p>Для цієї теми поки немає придатних речень. Додай їх у бібліотеці V1.</p></div>';return}const words=splitSentence(task.sentence),roles=sentenceRoles(words),seed=words.map((w,i)=>({word:w,id:i}));const mixed=WB_SENTENCE_BLOCKS.shuffle(seed);
 const p=progress()[f.id]||{};body.innerHTML=`<div class="v2-card"><div class="v2-row"><strong>Завдання ${index+1} / ${queue.length}</strong><span>🏆 ${correct} правильних</span><span>💚 ${sessionStars} / ${sessionMaxStars}</span><span>🧱 ${Math.min(10,p.completed||0)} / 10 блоків споруди</span></div><div class="v2-progress"><span style="width:${index/queue.length*100}%"></span></div><p>${mode==='build'?'Заповни порожні слоти словами. Крапку додавати не потрібно.':mode==='transform'?'Склади речення за зразком із цієї теми.':'Знайди правильний порядок блоків.'}</p><p class="v2-translation-prompt">${safe(task.translation||'Склади правильне англійське речення.')}</p><div class="v2-zone" id="v2-answer" aria-label="Складене речення"></div><h3>Блоки</h3><div class="v2-zone" id="v2-bank" aria-label="Доступні слова"></div><div class="v2-row"><button id="v2-check" type="button">✅ Перевірити</button><button id="v2-clear" type="button" aria-label="Спочатку" title="Спочатку">↩️</button><button id="v2-hint" type="button" hidden aria-hidden="true" tabindex="-1">💡 Підказка</button><button id="v2-sound" class="wb-audio-icon" type="button" aria-label="Прослухати речення" title="Прослухати речення">🔊</button></div><div id="v2-feedback" role="status"></div></div>`;
@@ -3398,17 +3543,44 @@ function draw(){
  bank.filter(x=>!selected.includes(x.id)).forEach(x=>{const b=button('',()=>{const empty=selected.findIndex(v=>v===null||v===undefined);if(empty<0)return;selected[empty]=x.id;draw()});b.setAttribute('aria-label','Додати '+x.word);b.innerHTML=tokens([x.word],[roles[x.id]]);bankZone.append(b)});
  $('v2-check').disabled=selected.some(x=>x===null||x===undefined);
 }
-draw();$('v2-clear').onclick=()=>{selected=Array(words.length).fill(null);draw();$('v2-feedback').textContent=''};$('v2-sound').onclick=()=>speak(task.sentence);$('v2-hint').onclick=()=>{hint++;const roleNames={subject:'Хто? / Підмет',helper:'Помічник',negation:'Заперечення',action:'Дія',object:'Предмет / інше',quality:'Ознака',detail:'Деталь'};const pattern=words.map((word,i)=>{const role=roles[i];return `<span class="v2-token v2-${role}" title="${safe(roleNames[role]||'Слово')}">${safe(roleNames[role]||'Слово')}</span>`}).join('');$('v2-feedback').innerHTML=`<div class="v2-tip"><b>📜 Креслення речення</b><p>Склади блоки в такому порядку:</p><div class="v2-row">${pattern}<span class="v2-auto-punct">${String(task.sentence).trim().endsWith('?')?'?':'.'}</span></div></div>`};$('v2-check').onclick=()=>{attempts++;const ok=selected.length===words.length&&selected.every((id,i)=>words[id]===words[i]);WB_TRAINING_CORE.attempt('sentences-v2',task.id||String(index),selected.map(id=>words[id]||'').join(' '),ok);if(ok){correct++;if(attempts===1){sessionFirstTry++;if(!String(task.id||'').startsWith('ga-v2:')){try{const k='wordbuilder_v2_known_v1',v=JSON.parse(localStorage.getItem(k)||'{}');v[String(task.id)]=true;localStorage.setItem(k,JSON.stringify(v))}catch{}}}const earned=2*(Number(task.difficulty)||1);if(!sessionRewarded.has(task.id||index)){sessionRewarded.add(task.id||index);sessionStars+=earned;try{addDailyStars(earned,'sentence')}catch(e){console.warn('V2 daily reward unavailable',e)}}const pr=progress();pr[f.id]=pr[f.id]||{completed:0};pr[f.id].completed=(pr[f.id].completed||0)+1;save(pr);$('v2-feedback').innerHTML=`<div class="v2-good v2-result">✨ Правильно! +${earned} 💚 та 1 будівельний блок</div>`;const checkBtn=$('v2-check');checkBtn.textContent=index===queue.length-1?'🏆 Завершити':'➡️ Наступне';checkBtn.onclick=()=>{index++;next()};checkBtn.classList.add('v2-next-ready');speak(task.sentence)}else{document.querySelectorAll('#v2-answer .v2-slot').forEach((b,i)=>{b.classList.toggle('v2-wrong',words[selected[i]]!==words[i])});$('v2-feedback').innerHTML='<div class="v2-error">Червоні блоки стоять не на своїх місцях. Спробуй ще раз!</div>'}}}
+draw();$('v2-clear').onclick=()=>{selected=Array(words.length).fill(null);draw();$('v2-feedback').textContent=''};$('v2-sound').onclick=()=>speak(task.sentence);$('v2-hint').onclick=()=>{hint++;const roleNames={subject:'Хто? / Підмет',helper:'Помічник',negation:'Заперечення',action:'Дія',object:'Предмет / інше',quality:'Ознака',detail:'Деталь'};const pattern=words.map((word,i)=>{const role=roles[i];return `<span class="v2-token v2-${role}" title="${safe(roleNames[role]||'Слово')}">${safe(roleNames[role]||'Слово')}</span>`}).join('');$('v2-feedback').innerHTML=`<div class="v2-tip"><b>📜 Креслення речення</b><p>Склади блоки в такому порядку:</p><div class="v2-row">${pattern}<span class="v2-auto-punct">${String(task.sentence).trim().endsWith('?')?'?':'.'}</span></div></div>`};$('v2-check').onclick=()=>{attempts++;const ok=selected.length===words.length&&selected.every((id,i)=>words[id]===words[i]);WB_TRAINING_CORE.attempt('sentences-v2',task.id||String(index),selected.map(id=>words[id]||'').join(' '),ok);if(ok){correct++;v2FirstTryOutcomes.set(String(task.id||index),WB_COMPLETION_POLICY.firstTry(attempts));
+ if(!String(task.id||'').startsWith('ga-v2:')){
+  try{const k='wordbuilder_v2_known_v1',v=JSON.parse(appStorage.getItem(k)||'{}');v[String(task.id||index)]=WB_COMPLETION_POLICY.firstTry(attempts);appStorage.setItem(k,JSON.stringify(v))}catch(e){console.warn('V2 learning state unavailable',e)}
+ }
+ if(attempts===1){sessionFirstTry++;}const earned=2*(Number(task.difficulty)||1);if(!sessionRewarded.has(task.id||index)){sessionRewarded.add(task.id||index);sessionStars+=earned;try{addDailyStars(earned,'sentence')}catch(e){console.warn('V2 daily reward unavailable',e)}}const pr=progress();pr[f.id]=pr[f.id]||{completed:0};pr[f.id].completed=(pr[f.id].completed||0)+1;save(pr);$('v2-feedback').innerHTML=`<div class="v2-good v2-result">✨ Правильно! +${earned} 💚 та 1 будівельний блок</div>`;const checkBtn=$('v2-check');checkBtn.textContent=index===queue.length-1?'🏆 Завершити':'➡️ Наступне';checkBtn.onclick=()=>{index++;next()};checkBtn.classList.add('v2-next-ready');speak(task.sentence)}else{document.querySelectorAll('#v2-answer .v2-slot').forEach((b,i)=>{b.classList.toggle('v2-wrong',words[selected[i]]!==words[i])});$('v2-feedback').innerHTML='<div class="v2-error">Червоні блоки стоять не на своїх місцях. Спробуй ще раз!</div>'}}}
 function finish(){
  if(v2CoreFinished)return;v2CoreFinished=true;
- const f=getFamily(),p=progress()[f.id]||{},results=queue.map((x,i)=>({sentence:x.sentence,translation:x.translation||'',difficulty:Number(x.difficulty)||1}));
- const record={id:v2CoreId||'v2-'+Date.now(),date:new Date().toISOString(),family:f.id,topic:f.name,completed:correct,total:queue.length,firstTry:sessionFirstTry,stars:sessionStars,maxStars:sessionMaxStars,results};
+ const f=getFamily(),p=progress()[f.id]||{},results=queue.map((x,i)=>({id:x.id,sentence:x.sentence,translation:x.translation||'',difficulty:Number(x.difficulty)||1,firstTry:v2FirstTryOutcomes.get(String(x.id||i))===true}));
+ const record={id:v2CoreId||'v2-'+Date.now(),date:new Date().toISOString(),family:f.id,topic:f.name,completed:correct,total:queue.length,firstTry:sessionFirstTry,stars:sessionStars,maxStars:sessionMaxStars,queue:queue.slice(),results};
  const historyKey='wordbuilder_sentence_v2_sessions_v1';let history=[];try{history=JSON.parse(appStorage.getItem(historyKey)||'[]');if(!Array.isArray(history))history=[]}catch{}WB_TRAINING_CORE.finish('sentences-v2',record);WB_PROGRESS_V2.saveLegacy(historyKey,record,100)
  showPage('results');
  document.querySelector('[data-results-tab="sentences"]')?.click();
- let host=$('v2-results-summary');if(!host){host=document.createElement('section');host.id='v2-results-summary';host.className='v2-results-summary';const page=$('results-sentences');page?.prepend(host)}
- if(host){host.innerHTML=`<h2>🏰 Sentence Builder V2 · Результати</h2><p><b>${safe(f.name)}</b> · ${correct} / ${queue.length} речень</p><div class="v2-results-grid"><div>💚 Смарагди <b>+${sessionStars}</b></div><div>🎯 Максимум <b>${sessionMaxStars}</b></div><div>🌟 З першої спроби <b>${sessionFirstTry}</b></div><div>🧱 Блоків споруди <b>${Math.min(10,p.completed||0)}/10</b></div></div><p>Смарагди вже зараховано до спільного балансу.</p>`;host.append(button('🔁 Повторити тему',()=>{showPage('sentences-v2');start('build')}),button('🗺️ Мапа V2',()=>{showPage('sentences-v2');map()}))}
+ showTrainingReward(sessionStars,sessionMaxStars,{type:'sentences-v2',queue:queue.slice(),results,first:sessionFirstTry,total:queue.length});
 }
+window.WB_V2_COMPLETION_ADAPTER=Object.freeze({
+ isLearning(x){
+  const id=String(x?.id||'');
+  if(id.startsWith('ga-v2:')){try{const states=JSON.parse(appStorage.getItem('wordbuilder_grammar_learning_v1')||'{}');return states[id.split(':').slice(2).join(':')]?.status!=='known'}catch{return true}}
+  return !window.WB_V2_HUB?.known(id);
+ },
+ replay(rows){
+  // Reuse the exact completed-session rows. Do not call start(), which reshuffles
+  // and truncates the source pool before the learning subset can be selected.
+  if(!Array.isArray(rows)||!rows.length)return false;
+  const valid=rows.filter(x=>x&&typeof x.sentence==='string'&&splitSentence(x.sentence).length>=3);
+  if(!valid.length)return false;
+  const hub=window.WB_HUB_TRAINING_PAGE;
+  if(!hub||typeof hub.enter!=='function')return false;
+  family='hub-selection';mode='build';queue=valid.slice();
+  index=0;correct=0;attempts=0;v2FirstTryOutcomes=new Map();sessionStars=0;sessionFirstTry=0;
+  sessionRewarded=new Set();sessionMaxStars=queue.reduce((n,x)=>n+2*(Number(x.difficulty)||1),0);
+  v2CoreId=WB_TRAINING_CORE.start('sentences-v2',{family,levels:[...levels],count:queue.length}).id;
+  v2CoreFinished=false;
+  hub.enter(); // Mount the V2 renderer on the dedicated page before rendering.
+  next();
+  return true;
+ }
+});
 $('v2-home').addEventListener('click',map);$('openSentenceV2')?.addEventListener('click',open);
 // New entrance on home page, without replacing any existing adventure controls.
 window.GrammarSharedV2={splitSentence,sentenceRoles,speak};
@@ -3532,7 +3704,7 @@ const STORE='wordbuilder_grammar_academy_progress_v1';let memory={};function loa
 let current=null,exercise=null,answered=false,polarity='positive',pronoun='He',count=2;
 function btn(text,action,cls=''){const b=document.createElement('button');b.type='button';b.textContent=text;b.className=cls;b.addEventListener('click',action);return b}
 let mission=null,missionIndex=0,missionCorrect=0,missed=0,activeTopicId=null,selectedVariant=0;
-function speech(text){if(!text||!('speechSynthesis' in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-GB';u.rate=.85;speechSynthesis.speak(u)}catch{}}
+function speech(text){if(!WB_AUDIO_POLICY.enabled()||!text||!('speechSynthesis' in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-GB';u.rate=.85;speechSynthesis.speak(u)}catch{}}
 function renderPage(){showPage('grammar-academy');map()}
 function topicExercises(id){return EXERCISES.filter(x=>x.topicIds.includes(id))}
 function topicStatus(id){const state=load(),items=topicExercises(id),passed=items.filter(x=>state[x.id]?.correct).length;return {passed,total:items.length,mastered:items.length>=3&&passed/items.length>=.8&&items.filter(x=>x.focus.includes(id)&&state[x.id]?.correct).length>=2}}
@@ -3586,7 +3758,7 @@ function articleGuide(){const body=document.getElementById('ga-article-body');co
  const variants=['I see a hand.','I see hands.','I see my hand.','I see a small hand.','I see an old house.','I see the hand.','I see two hands.','I see my small hands.'];let active=0;const controls=document.getElementById('ga-article-forms'),sample=document.getElementById('ga-article-sample');variants.forEach((text,i)=>controls.append(btn(['A','Множина','My','A + ознака','An + ознака','The','Число','My + множина'][i],()=>{active=i;update()},i===0?'ga-active':'')));function update(){sample.textContent=variants[active];controls.querySelectorAll('button').forEach((b,i)=>b.classList.toggle('ga-active',i===active))}update();document.getElementById('ga-article-listen').onclick=()=>speech(variants[active]);/* Single training action is in article header. */}
 function articleQuestion(){if(articleIndex>=articleQueue.length)return articleFinish();const ex=articleQueue[articleIndex];articleAttempts=0;const body=document.getElementById('ga-article-body');body.innerHTML=`<div class="ga-card"><p><b>Речення ${articleIndex+1}/${articleQueue.length}</b> · Рівень ${ex.difficulty} · ${esc(ex.source)}</p><h3>Обери, що поставити на місце ___</h3><p class="ga-stem">${esc(ex.stem)}</p><p class="ga-muted">«—» означає: нічого не додавати.</p><div class="ga-options" id="ga-article-options"></div><div id="ga-article-feedback" role="status" aria-live="polite"></div></div>`;const opts=document.getElementById('ga-article-options');ex.options.forEach(value=>opts.append(btn(value,()=>{articleAttempts++;WB_TRAINING_CORE.attempt('articles',ex.id,value,value===ex.answer);const feedback=document.getElementById('ga-article-feedback');if(value!==ex.answer){feedback.className='ga-feedback-bad';feedback.textContent='Не зовсім. Зверни увагу на число, прикметник або присвійне слово.';return}articleCorrect++;if(articleAttempts===1)articleFirstTry++;const earned=ex.difficulty*2;articlePoints+=earned;articleRecords.push({id:ex.id,difficulty:ex.difficulty,firstTry:articleAttempts===1,points:earned});feedback.className='ga-feedback-good';feedback.textContent=`✅ ${ex.sentence} · ${ex.explain} · +${earned} 💚`;opts.querySelectorAll('button').forEach(b=>b.disabled=true);speech(ex.sentence);feedback.append(btn(articleIndex===articleQueue.length-1?'🏆 Завершити':'➡️ Наступне',()=>{articleIndex++;articleQuestion()}))}))) }
 let articleSessionId=null,articleFinished=false;
-function articleFinish(){if(articleFinished)return;articleFinished=true;const key='wordbuilder_grammar_articles_sessions_v1',record={id:articleSessionId||'articles-'+Date.now(),date:new Date().toISOString(),topic:'articles',correct:articleCorrect,total:articleQueue.length,firstTry:articleFirstTry,points:articlePoints,results:articleRecords};let old=[];try{old=JSON.parse(appStorage.getItem(key)||'[]');if(!Array.isArray(old))old=[]}catch{}WB_TRAINING_CORE.finish('articles',record);WB_PROGRESS_V2.saveLegacy(key,record,100);WB_PROGRESS_V2.grantOnce(record.id,articlePoints,'sentence');showPage('results');renderUnifiedResults('overall');WB_PROGRESS_V2.showResults();document.querySelector('[data-results-tab="grammar"]')?.click();gaR4ResultPanel(record);showTrainingReward(record.points,articleQueue.reduce((sum,exercise)=>sum+2*(Number(exercise.difficulty)||1),0));}
+function articleFinish(){if(articleFinished)return;articleFinished=true;const key='wordbuilder_grammar_articles_sessions_v1',record={id:articleSessionId||'articles-'+Date.now(),date:new Date().toISOString(),topic:'articles',correct:articleCorrect,total:articleQueue.length,firstTry:articleFirstTry,points:articlePoints,results:articleRecords};let old=[];try{old=JSON.parse(appStorage.getItem(key)||'[]');if(!Array.isArray(old))old=[]}catch{}WB_TRAINING_CORE.finish('articles',record);WB_PROGRESS_V2.saveLegacy(key,record,100);WB_PROGRESS_V2.grantOnce(record.id,articlePoints,'sentence');showPage('results');renderUnifiedResults('overall');WB_PROGRESS_V2.showResults();document.querySelector('[data-results-tab="grammar"]')?.click();gaR4ResultPanel(record);showTrainingReward(record.points,articleQueue.reduce((sum,exercise)=>sum+2*(Number(exercise.difficulty)||1),0),{type:'grammar',results:record.results,total:record.total,first:record.firstTry,queue:gaQueue.slice()});}
 
 // Unified, reviewed topic cards and multi-topic training for Grammar Academy.
 const GA_LESSONS={
@@ -3890,6 +4062,39 @@ function gaPool(ids,type,levels){
  const shuffled=WB_SENTENCE_BLOCKS.shuffle(rows),seen=new Set();
  return shuffled.filter(x=>{const key=x.familyId||x.id;if(seen.has(key))return false;seen.add(key);return true});
 }
+// Stage 5: non-destructive audit of the ten remaining grammar topics.
+// This reads the same gaPool as training and library; it never creates a second bank.
+const WB_GA_STAGE5_AUDIT=Object.freeze({
+ topics:['possessives','place','adjectives','quantities','imperatives','habits','comparisons','rules','time','advanced'],
+ run(){
+  const report=[];
+  for(const topic of this.topics){
+   const byType={},issues=[],fingerprints=new Map();
+   for(const kind of ['choice','gap','error','transform','build','matching']){
+    const rows=gaPool([topic],kind,new Set([1,2,3]));byType[kind]=rows.length;
+    const ids=new Set();
+    for(const x of rows){
+     const id=String(x.id||'');if(!id)issues.push({kind,id,reason:'missing-id'});
+     if(ids.has(id))issues.push({kind,id,reason:'duplicate-id'});ids.add(id);
+     const prompt=String(x.completedSentence||x.stem||x.prompt||x.sentence||'').trim().toLowerCase().replace(/\s+/g,' ');
+     if(!prompt)issues.push({kind,id,reason:'missing-prompt'});
+     const key=kind+'|'+prompt+'|'+String(x.answer||'').trim().toLowerCase();
+     if(prompt&&fingerprints.has(key)&&fingerprints.get(key)!==id)issues.push({kind,id,reason:'same-content',other:fingerprints.get(key)});
+     else fingerprints.set(key,id);
+     if(kind==='choice'){
+      const options=[...new Set((x.options||[]).map(String))];
+      if(!options.includes(String(x.answer||'')))issues.push({kind,id,reason:'answer-not-in-options'});
+      if(options.filter(v=>v!==String(x.answer||'')).length<1)issues.push({kind,id,reason:'missing-distractor'});
+     }
+     if(kind==='matching'&&(!String(x.translation||'').trim()||!String(x.completedSentence||x.prompt||'').trim()))issues.push({kind,id,reason:'incomplete-pair'});
+     if(![1,2,3].includes(Number(x.difficulty)))issues.push({kind,id,reason:'invalid-level'});
+    }
+   }
+   report.push({topic,byType,issues});
+  }
+  return report;
+ }
+});
 // Single canonical projection for the grammar library and topic cards.
 // Training availability is defined only by gaPool; no independent legacy catalog.
 function gaLibraryBank(ids){
@@ -4179,7 +4384,7 @@ function gaListeningQuestion(){
  const audio=host.querySelector('#ga-listen-audio'),work=host.querySelector('#ga-listen-work'),feedback=host.querySelector('#ga-listen-feedback'),next=host.querySelector('#ga-listen-next');
  let attempts=0,done=false;
  const play=rate=>{if(!audioSupported){feedback.textContent='Озвучування недоступне у цьому браузері. Спробуй Chrome або Edge.';return}
-  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(x.audioSentence);u.lang='en-GB';u.rate=rate;u.onerror=()=>{if(!done)feedback.textContent='Не вдалося відтворити аудіо. Можна повторити або повернутися до налаштувань.'};speechSynthesis.speak(u)}catch{feedback.textContent='Не вдалося відтворити аудіо.'}};
+  if(!WB_AUDIO_POLICY.enabled())return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(x.audioSentence);u.lang='en-GB';u.rate=rate;u.onerror=()=>{if(!done)feedback.textContent='Не вдалося відтворити аудіо. Можна повторити або повернутися до налаштувань.'};speechSynthesis.speak(u)}catch{feedback.textContent='Не вдалося відтворити аудіо.'}};
  audio.append(btn('🔊',()=>play(0.9)),btn('🐢 Повільно',()=>play(0.7)),btn('← Вийти',()=>{try{speechSynthesis.cancel()}catch{}confirmTrainingLeave(()=>{gaFinishPartial();gaMap()})}));
  if(!audioSupported){feedback.textContent='Цей браузер не підтримує озвучування. Тренування недоступне.';next.append(btn('← До налаштувань',()=>gaMap()));return}
  const norm=t=>String(t||'').trim().toLowerCase().replace(/[.,!?;:]+$/,'').replace(/\s+/g,' ');
@@ -4272,13 +4477,13 @@ function gaMatchingQuestion(){
   if(!chosen){feedback.textContent='Спочатку обери англійське речення.';return}
   const source=batch.find(item=>item.id===chosen);attempts.set(source.id,(attempts.get(source.id)||0)+1);
   WB_TRAINING_CORE.attempt('grammar',source.id,x.id,source.id===x.id);
-  if(source.id!==x.id){b.classList.remove('wrong');void b.offsetWidth;b.classList.add('wrong');setTimeout(()=>b.classList.remove('wrong'),450);feedback.textContent='❌ Не та пара. Спробуй ще раз.';return}
+  if(source.id!==x.id){gaLearningSet(source,'learning',false);b.classList.remove('wrong');void b.offsetWidth;b.classList.add('wrong');setTimeout(()=>b.classList.remove('wrong'),450);feedback.textContent='❌ Не та пара. Спробуй ще раз.';return}
   completed.add(x.id);const progress=host.querySelector('#ga-match-progress');if(progress)progress.textContent='💎 '+completed.size+' / '+batch.length+' пар знайдено';gaCorrect++;const first=(attempts.get(x.id)||1)===1;if(first)gaFirst++;
   const earned=2*(Number(x.difficulty)||1);gaEarned+=earned;
   gaRecords.push({id:x.id,topicId:x.topicId,subtopicId:x.subtopicId||x.topicId,exerciseType:'matching',attempts:attempts.get(x.id)||1,firstTry:first,difficulty:x.difficulty,points:earned,familyId:x.familyId});
   host.querySelectorAll('button[data-key]').forEach(el=>{if(el.dataset.key===x.id){el.disabled=true;el.classList.add('matched');el.style.setProperty('background','#9ce1aa','important');el.style.setProperty('background-color','#9ce1aa','important');el.style.setProperty('color','#123d29','important');el.style.setProperty('border-color','#187b45','important');el.setAttribute('aria-label','✓ Пару знайдено: '+el.textContent);el.setAttribute('aria-pressed','false')}});
   chosen=null;left.querySelectorAll('button').forEach(el=>{el.classList.remove('selected');el.setAttribute('aria-pressed','false')});feedback.textContent='✅ Правильно! Знайдено '+completed.size+' із '+batch.length+' пар.';
-  if(completed.size===batch.length){const go=btn(gaIndex+batch.length>=gaQueue.length?'🏆 Завершити':'Далі →',()=>{gaIndex+=batch.length;gaQuestion()});next.append(go)}
+  if(completed.size===batch.length){const isLast=gaIndex+batch.length>=gaQueue.length;const go=btn(isLast?'🏆 Завершити':'Далі →',()=>{go.disabled=true;gaIndex+=batch.length;if(isLast)gaFinish();else gaQuestion()});go.type='button';next.append(go)}
  }
 }
 function gaQuestion(){
@@ -4426,7 +4631,7 @@ function gaWordEditor(host,exercise,submit){
   // Render after initial slots exist; the menu always follows the selected slot.
   draw();renderEditor();
  }
- const check=document.createElement('button');check.type='button';check.textContent='✅ Перевірити речення';check.addEventListener('click',()=>submit(sentence()));host.append(check);
+ const check=document.createElement('button');check.type='button';check.textContent='✅ Перевірити речення';check.classList.add('ga-training-primary-action');check.addEventListener('click',()=>submit(sentence()));host.append(check);
  draw();return {disable(){wrap.querySelectorAll('button,input').forEach(el=>el.disabled=true);check.disabled=true}};
 }
 function gaG4Question(){
@@ -4504,12 +4709,33 @@ function gaFinishPartial(){
  return true;
 }
 window.WB_GA_FINISH_PARTIAL=gaFinishPartial;
-function gaFinish(){if(gaFinished)return;gaFinished=true;const record={id:gaSessionId||'ga-session-'+Date.now(),date:new Date().toISOString(),context:gaContext,correct:gaCorrect,total:gaQueue.length,firstTry:gaFirst,points:gaEarned,results:gaRecords};const key='wordbuilder_grammar_sessions_v2';let sessions=[];try{sessions=JSON.parse(appStorage.getItem(key)||'[]');if(!Array.isArray(sessions))sessions=[]}catch{}gaLastRecord=record;gaLearningApplyResults(record.results);WB_TRAINING_CORE.finish('grammar',record);WB_PROGRESS_V2.saveLegacy(key,record,150);WB_PROGRESS_V2.grantOnce(record.id,gaEarned,'sentence');showPage('results');renderUnifiedResults('overall');WB_PROGRESS_V2.showResults();document.querySelector('[data-results-tab="grammar"]')?.click();gaR4ResultPanel(record);showTrainingReward(record.points,gaQueue.reduce((sum,exercise)=>sum+2*(Number(exercise.difficulty)||1),0));gaMap();}
+function gaFinish(){if(gaFinished)return;gaFinished=true;const record={id:gaSessionId||'ga-session-'+Date.now(),date:new Date().toISOString(),context:gaContext,correct:gaCorrect,total:gaQueue.length,firstTry:gaFirst,points:gaEarned,queue:gaQueue.slice(),results:gaRecords};const key='wordbuilder_grammar_sessions_v2';let sessions=[];try{sessions=JSON.parse(appStorage.getItem(key)||'[]');if(!Array.isArray(sessions))sessions=[]}catch{}gaLastRecord=record;gaLearningApplyResults(record.results);WB_TRAINING_CORE.finish('grammar',record);WB_PROGRESS_V2.saveLegacy(key,record,150);WB_PROGRESS_V2.grantOnce(record.id,gaEarned,'sentence');showPage('results');renderUnifiedResults('overall');WB_PROGRESS_V2.showResults();document.querySelector('[data-results-tab="grammar"]')?.click();gaR4ResultPanel(record);showTrainingReward(record.points,gaQueue.reduce((sum,exercise)=>sum+2*(Number(exercise.difficulty)||1),0),{type:'grammar',results:record.results,total:record.total,first:record.firstTry,queue:gaQueue.slice()});gaMap();}
 
 // Stage 7: replay and spaced review use the existing exercise IDs and repository.
 function gaStage7History(){
  try{const rows=JSON.parse(appStorage.getItem('wordbuilder_grammar_sessions_v2')||'[]');return Array.isArray(rows)?rows.filter(r=>r&&Array.isArray(r.results)):[]}catch{return []}
 }
+function gaReplayCompletedQueue(items,label){
+ const queue=Array.isArray(items)?items.filter(x=>x&&x.id&&x.exerciseType):[];
+ if(!queue.length)return false;
+ const kinds=[...new Set(queue.map(x=>x.exerciseType))];
+ if(kinds.includes('listening')&&!gaAudioAvailable())return false;
+ gaQueue=WB_SENTENCE_BLOCKS.shuffle(queue.slice());gaIndex=0;gaCorrect=0;gaFirst=0;gaEarned=0;gaRecords=[];
+ gaContext={review:true,source:label,topicIds:[...new Set(queue.map(x=>x.topicId))]};
+ gaG4ActiveConfig={exerciseType:kinds.length>1?'mixed':kinds[0]};
+ gaSessionId='ga-session-'+Date.now()+'-'+Math.random().toString(36).slice(2);gaFinished=false;
+ WB_TRAINING_CORE.start('grammar',{topicIds:gaContext.topicIds,levels:[...new Set(queue.map(x=>x.difficulty))],count:queue.length,exerciseTypes:kinds,schemaVersion:2,review:true},gaSessionId);
+ showPage('grammar-academy');gaQuestion();return true;
+}
+window.WB_GA_COMPLETION_ADAPTER=Object.freeze({
+ replay:gaReplayCompletedQueue,status:gaLearningGet,
+ sentenceFor(id,topicId){
+  const topics=topicId?[topicId]:TOPICS.map(t=>t.id);
+  const rows=gaPool(topics,'matching',new Set([1,2,3]));
+  const row=rows.find(x=>String(x.id)===String(id));
+  return row?String(row.completedSentence||row.prompt||row.sentence||'').trim():'';
+ }
+});
 function gaStage7Launch(entries,label){
  const requested=[...new Map(entries.filter(r=>r&&r.id&&r.topicId&&r.exerciseType).map(r=>[r.exerciseType+'|'+r.id,r])).values()];
  const ids=[...new Set(requested.map(r=>r.topicId))];
@@ -4517,14 +4743,14 @@ function gaStage7Launch(entries,label){
  const available=new Map();
  kinds.forEach(kind=>gaPool(ids,kind,new Set([1,2,3])).forEach(x=>available.set(kind+'|'+x.id,x)));
  const queue=requested.map(r=>available.get(r.exerciseType+'|'+r.id)).filter(Boolean);
- if(kinds.includes('listening')&&!gaAudioAvailable()){alert('Озвучування недоступне. Повторення не розпочато.');return}
- if(!queue.length){alert('Ці вправи більше не доступні в банку. Перевір Бібліотеку.');return}
+ if(kinds.includes('listening')&&!gaAudioAvailable()){alert('Озвучування недоступне. Повторення не розпочато.');return false}
+ if(!queue.length){alert('Ці вправи більше не доступні в банку. Перевір Бібліотеку.');return false}
  gaQueue=queue;gaIndex=0;gaCorrect=0;gaFirst=0;gaEarned=0;gaRecords=[];
  gaContext={review:true,source:label,topicIds:ids};
  gaG4ActiveConfig={exerciseType:kinds.length>1?'mixed':kinds[0]};
  gaSessionId='ga-session-'+Date.now()+'-'+Math.random().toString(36).slice(2);gaFinished=false;
  WB_TRAINING_CORE.start('grammar',{topicIds:ids,levels:[1,2,3],count:queue.length,exerciseTypes:kinds,schemaVersion:2,review:true},gaSessionId);
- showPage('grammar-academy');gaQuestion();
+ showPage('grammar-academy');gaQuestion();return true;
 }
 function gaStage7Learning(){
  // Latest attempt per exercise determines whether it still needs practice.
@@ -4532,7 +4758,7 @@ function gaStage7Learning(){
  gaStage7History().forEach(session=>(session.results||[]).forEach(r=>{
   if(r&&r.id&&r.exerciseType)latest.set(r.exerciseType+'|'+r.id,r);
  }));
- return [...latest.values()].filter(r=>!r.firstTry);
+ return [...latest.values()].filter(r=>gaLearningGet(r)==='learning');
 }
 function gaR4ResultPanel(record){
  const page=document.getElementById('page-results');if(!page)return;
@@ -4596,11 +4822,11 @@ const home=document.querySelector('#page-home .adventure-quests');if(home){const
  }
  const d=document.createElement('details'),summary=document.createElement('summary');summary.textContent='Переглянути завдання';d.append(summary);const description=document.createElement('p');description.textContent=[x.instruction||'',x.detail||''].filter(Boolean).join(' · ')||'Пояснення не додано';d.append(description);if(Array.isArray(x.options)&&x.options.length){const options=document.createElement('div');options.className='wb-library-answer-options';const caption=document.createElement('strong');caption.textContent='Варіанти відповідей:';options.append(caption);const list=document.createElement('ul');for(const text of x.options){const li=document.createElement('li');li.textContent=String(text);list.append(li)}options.append(list);d.append(options)}if(category!=='listening'&&x.answer!=null){const answer=document.createElement('p');answer.textContent='Правильна відповідь: '+x.answer;d.append(answer)}const id=document.createElement('small');id.textContent='ID: '+(x.id||'не задано');d.append(id);card.append(d);card.dataset.r5Id=String(x.id);const actions=document.createElement('div');actions.className='wb-r5-actions wb-r5-item-actions';for(const [act,label] of [['edit','✏️ Редагувати'],['copy','📋 Копіювати'],['archive','🗃️ Архів']]){const b=document.createElement('button');b.type='button';b.dataset.r5Action=act;b.textContent=label;actions.append(b)}if(category==='grammar'&&x.status==='archived'){const restore=document.createElement('button');restore.type='button';restore.dataset.r5Action='restore';restore.textContent='Відновити';actions.append(restore)}card.append(actions);host.append(card)}if(!filtered.length){const empty=document.createElement('p');empty.textContent='Матеріалів за цими фільтрами не знайдено.';host.append(empty)}$('wb-lib-count').textContent='Знайдено: '+filtered.length;$('wb-lib-page').textContent=(offset+1)+' / '+Math.max(1,Math.ceil(filtered.length/SIZE));$('wb-lib-prev').disabled=offset===0;$('wb-lib-next').disabled=(offset+1)*SIZE>=filtered.length}
  window.WB_LIBRARY_CURRENT=()=>rows;window.WB_LIBRARY_REFRESH=()=>{const wasEditing=document.getElementById('wb-r5-toggle')?.getAttribute('aria-pressed')==='true';change(category);if(wasEditing)document.getElementById('wb-r5-toggle')?.click()};window.WB_LIBRARY_EDITING=()=>document.getElementById('wb-r5-toggle')?.getAttribute('aria-pressed')==='true';
- function change(kind){category=kind;statusFilter.hidden=kind!=='grammar';statusFilter.value='';offset=0;document.getElementById('wb-lib-detail').hidden=false;document.getElementById('wb-lib-back-row').hidden=true;document.getElementById('wb-lib-current-title').textContent=({words:'📗 Слова',sentences:'🧩 Речення',listening:'🎧 Аудіювання',grammar:'🪄 Граматика'})[kind]||kind;document.getElementById('wb-r5-toggle')?.setAttribute('aria-pressed','false');document.getElementById('page-library')?.classList.remove('wb-edit-mode');const bar=document.getElementById('wb-r5-toolbar');if(bar)bar.hidden=true;const hint=document.getElementById('wb-r5-mode-hint');if(hint)hint.textContent='Режим перегляду';const tools=document.getElementById('wb-library-word-tools');if(tools)tools.hidden=kind!=='words';$('wb-lib-search').value='';$('wb-lib-level').value='';tabs.forEach(t=>t.setAttribute('aria-pressed',String(t.dataset.lib===kind)));try{rows=load()}catch(error){console.warn('Library catalog',error);rows=[]}refreshTopics();render()}
+ function change(kind){category=kind;statusFilter.hidden=kind!=='grammar';statusFilter.value='';offset=0;document.getElementById('wb-lib-detail').hidden=false;document.getElementById('wb-lib-back-row').hidden=true;document.getElementById('wb-lib-current-title').textContent=({words:'📗 Слова',sentences:'🧩 Речення',listening:'🎧 Аудіювання',grammar:'🪄 Граматика'})[kind]||kind;document.getElementById('wb-r5-toggle')?.setAttribute('aria-pressed','false');document.getElementById('page-library')?.classList.remove('wb-edit-mode');const bar=document.getElementById('wb-r5-toolbar');if(bar)bar.hidden=false;const hint=document.getElementById('wb-r5-mode-hint');if(hint)hint.textContent='Режим перегляду';const tools=document.getElementById('wb-library-word-tools');if(tools)tools.hidden=kind!=='words';$('wb-lib-search').value='';$('wb-lib-level').value='';tabs.forEach(t=>t.setAttribute('aria-pressed',String(t.dataset.lib===kind)));try{rows=load()}catch(error){console.warn('Library catalog',error);rows=[]}refreshTopics();render()}
  tabs.forEach(t=>t.addEventListener('click',()=>change(t.dataset.lib)));$('wb-lib-search').addEventListener('input',()=>{offset=0;render()});['wb-lib-topic','wb-lib-level'].forEach(id=>$(id).addEventListener('change',()=>{offset=0;render()}));$('wb-lib-prev').addEventListener('click',()=>{offset=Math.max(0,offset-1);render()});$('wb-lib-next').addEventListener('click',()=>{offset++;render()});
  
  const nav=document.querySelector('.bottom-nav');if(nav){const b=document.createElement('button');b.className='nav-item';b.type='button';b.dataset.go='library';b.innerHTML='<span aria-hidden="true" class="mc-nav-icon">📚</span><small>Бібліотека</small>';b.addEventListener('click',()=>{change('words');showPage('library')});nav.append(b)}
- function overview(){document.getElementById('wb-lib-detail').hidden=true;document.getElementById('wb-lib-back-row').hidden=true;document.getElementById('wb-r5-editor').hidden=true;document.getElementById('wb-r5-toggle').setAttribute('aria-pressed','false');page.classList.remove('wb-edit-mode');document.getElementById('wb-r5-toolbar').hidden=true;tabs.forEach(t=>t.setAttribute('aria-pressed','false'))}
+ function overview(){document.getElementById('wb-lib-detail').hidden=true;document.getElementById('wb-lib-back-row').hidden=true;document.getElementById('wb-r5-editor').hidden=true;document.getElementById('wb-r5-toggle').setAttribute('aria-pressed','false');page.classList.remove('wb-edit-mode');document.getElementById('wb-r5-toolbar').hidden=false;tabs.forEach(t=>t.setAttribute('aria-pressed','false'))}
  document.getElementById('wb-lib-back').addEventListener('click',()=>change('words'));
  window.WB_LIBRARY_OVERVIEW=()=>change('words');
  change('words');
@@ -4628,7 +4854,7 @@ const home=document.querySelector('#page-home .adventure-quests');if(home){const
  }
  return {...(kind==='grammar'&&editing?editing:{}),...extra,id:f.namedItem('id').value.trim(),category:kind,source:f.namedItem('source').value,title:f.namedItem('title').value.trim(),prompt:f.namedItem('title').value.trim(),topicId:f.namedItem('topicId').value.trim(),level:Number(f.namedItem('level').value),difficulty:Number(f.namedItem('level').value),detail:f.namedItem('detail').value.trim(),options:f.namedItem('options').value.split('\n').map(x=>x.trim()).filter(Boolean),answer:f.namedItem('answer').value.trim(),correctAnswer:f.namedItem('answer').value.trim(),...(kind==='grammar'?{exerciseType:f.namedItem('exerciseType').value,translation:f.namedItem('translation').value.trim()}:{}),archived:kind==='grammar'?extra.status==='archived':editing?.archived||false,originalId:base?.id||null}}
  function refresh(){window.WB_LIBRARY_REFRESH?.();}
- $('wb-r5-toggle').addEventListener('click',()=>{const enabled=$('wb-r5-toggle').getAttribute('aria-pressed')!=='true';$('wb-r5-toggle').setAttribute('aria-pressed',String(enabled));page.classList.toggle('wb-edit-mode',enabled);$('wb-r5-toolbar').hidden=!enabled;$('wb-r5-mode-hint').textContent=enabled?'Режим редагування: дії доступні для матеріалів':'Режим перегляду';if(!enabled)closeEditor()});
+ $('wb-r5-toggle').addEventListener('click',()=>{const enabled=$('wb-r5-toggle').getAttribute('aria-pressed')!=='true';$('wb-r5-toggle').setAttribute('aria-pressed',String(enabled));page.classList.toggle('wb-edit-mode',enabled);$('wb-r5-toolbar').hidden=false;$('wb-r5-mode-hint').textContent=enabled?'Режим редагування: дії доступні для матеріалів':'Режим перегляду';if(!enabled)closeEditor()});
  $('wb-r5-add').addEventListener('click',()=>openEditor());$('wb-r5-cancel').addEventListener('click',closeEditor);
  form.addEventListener('submit',e=>{e.preventDefault();try{const data=dataFromForm();if(data.category==='grammar'){delete data._builtin;delete data.kind;if(data.correctAnswer!==editing?.answer)data.acceptedAnswers=[data.correctAnswer];data.status=data.status||'draft';data.archived=data.status==='archived';data.interactionMode=({choice:'choice',gap:'text-input',error:'word-edit',transform:'word-edit',build:'word-build'})[data.exerciseType];}if(data.category==='grammar'&&data.source==='user'&&data.status==='published'&&data.exerciseType==='choice'&&(data.options.length<2||!data.options.includes(data.answer)))throw Error('Додай щонайменше два варіанти, включно з правильною відповіддю.');const r=WB_LIBRARY_STORE.save(data);closeEditor();refresh();msg('Збережено: '+r.id)}catch(error){msg(error.message,true)}});
  $('wb-r5-preview').addEventListener('click',()=>{
@@ -4655,7 +4881,8 @@ const home=document.querySelector('#page-home .adventure-quests');if(home){const
  $('wb-r5-export').addEventListener('click',()=>{const records=WB_LIBRARY_STORE.read().records.filter(x=>x.category===getKind());safeFile('wordbuilder-'+getKind()+'-my-materials.json',WB_LIBRARY_STORE.exportPack(records));msg('Експортовано власні зміни: '+records.length)});
  $('wb-r5-export-all').addEventListener('click',()=>{const records=WB_LIBRARY_STORE.read().records;safeFile('wordbuilder-library-user-backup.json',WB_LIBRARY_STORE.exportPack(records));msg('Експортовано всі власні матеріали: '+records.length)});
  $('wb-r5-import').addEventListener('change',async e=>{const file=e.target.files?.[0];e.target.value='';if(!file)return;try{if(file.size>8*1024*1024)throw Error('Файл завеликий (понад 8 МБ)');const data=JSON.parse(await file.text());const mode=$('wb-r5-mode').value;importPlan=WB_LIBRARY_STORE.planImport(data,mode);importCategory=getKind();$('wb-r5-import-review').hidden=false;$('wb-r5-import-review-text').textContent=`Нові: ${importPlan.stats.new} · Оновлення: ${importPlan.stats.updated} · Без змін: ${importPlan.stats.unchanged} · Конфлікти: ${importPlan.stats.conflicts} · Помилки: ${importPlan.stats.invalid}`+(importPlan.errors.length?'\n'+importPlan.errors.slice(0,5).join('\n'):'');$('wb-r5-apply').disabled=!!importPlan.stats.invalid;msg('Перевір результати імпорту перед підтвердженням.')}catch(error){importPlan=null;msg('Імпорт: '+error.message,true)}});
- $('wb-r5-apply').addEventListener('click',()=>{if(!importPlan)return;try{const mode=$('wb-r5-mode').value;if(mode==='replace'&&importPlan.accepted.some(x=>x.category!==importCategory))throw Error('Для заміни банку імпортуй файл лише вибраної категорії');if(mode==='replace'&&!confirm('Замінити власний банк вибраної категорії? Спершу експортуй резервну копію.'))return;if(mode==='replace')safeFile('wordbuilder-before-replace-backup.json',WB_LIBRARY_STORE.exportPack(WB_LIBRARY_STORE.read().records));WB_LIBRARY_STORE.applyImport(importPlan,mode,importCategory);importPlan=null;$('wb-r5-import-review').hidden=true;refresh();msg('Імпорт завершено. Історію тренувань не змінено.')}catch(error){msg(error.message,true)}});
+ $('wb-r5-apply').addEventListener('click',()=>{if(!importPlan)return;try{if(getKind()!==importCategory)throw Error('Категорію змінено. Обери файл ще раз.');const mode=$('wb-r5-mode').value;if(mode==='replace'&&importPlan.accepted.some(x=>x.category!==importCategory))throw Error('Для заміни банку імпортуй файл лише вибраної категорії');if(mode==='replace'&&!confirm('Замінити власний банк вибраної категорії? Спершу експортуй резервну копію.'))return;if(mode==='replace')safeFile('wordbuilder-before-replace-backup.json',WB_LIBRARY_STORE.exportPack(WB_LIBRARY_STORE.read().records));WB_LIBRARY_STORE.applyImport(importPlan,mode,importCategory);importPlan=null;$('wb-r5-import-review').hidden=true;refresh();msg('Імпорт завершено. Історію тренувань не змінено.')}catch(error){msg(error.message,true)}});
+ $('wb-r5-mode').addEventListener('change',()=>{importPlan=null;$('wb-r5-import-review').hidden=true;msg('Режим змінено. Обери файл ще раз для нового попереднього перегляду.')});
  $('wb-r5-dismiss').addEventListener('click',()=>{$('wb-r5-import-review').hidden=true;importPlan=null});
 })();
 
@@ -4680,7 +4907,7 @@ const home=document.querySelector('#page-home .adventure-quests');if(home){const
  const nav=document.querySelector('.bottom-nav'),workbench=nav?.querySelector('[data-go="more"]');if(nav&&workbench)nav.append(workbench);
  function visibility(){const active=page.querySelector('[data-lib][aria-pressed="true"]')?.dataset.lib;const edit=page.classList.contains('wb-edit-mode');for(const [el,kind] of [[word,'words'],[sent,'sentences'],[audio,'listening']])if(el)el.hidden=!(edit&&active===kind)}
  page.addEventListener('click',()=>setTimeout(visibility,0));visibility();
- const more=document.getElementById('moreContent');if(more){const backup=document.createElement('section');backup.className='more-section wb-backup-panel';backup.innerHTML='<h3>💾 Резервні копії</h3><p>Повна копія прогресу, словника, налаштувань та власних матеріалів.</p><button type="button" id="wb-full-backup">📥 Завантажити повну копію</button>';more.append(backup);backup.querySelector('#wb-full-backup').addEventListener('click',()=>WB_PROGRESS_V2.exportBackup());
+ const more=document.getElementById('moreContent');if(more){const backup=document.createElement('section');backup.className='more-section wb-backup-panel';backup.innerHTML='<h3>💾 Резервні копії</h3><p>Повна копія прогресу, словника, налаштувань та власних матеріалів.</p><button type="button" id="wb-full-backup">📥 Завантажити повну копію</button>';more.append(backup);backup.querySelector('#wb-full-backup').addEventListener('click',async()=>{const button=backup.querySelector('#wb-full-backup');button.disabled=true;try{const result=await WB_PROGRESS_V2.exportBackup();const note=backup.querySelector('#wb-backup-status')||document.createElement('p');note.id='wb-backup-status';note.setAttribute('role','status');note.textContent=result.cancelled?'Збереження скасовано.':result.downloadRequested?'Запит на завантаження надіслано браузеру. Якщо файл не з’явився, перевір дозвіл на завантаження.':'Резервну копію збережено.';backup.append(note);if(result.url){const old=backup.querySelector('#wb-backup-manual');if(old){URL.revokeObjectURL(old.href);old.remove()}const link=document.createElement('a');link.id='wb-backup-manual';link.href=result.url;link.download=result.name;link.textContent='⬇️ Завантажити JSON вручну';link.style.cssText='display:block;padding:12px;margin:10px 0;background:#526b47;color:white;font-weight:800;border-radius:8px;text-align:center';backup.append(link);const copy=document.createElement('button');copy.type='button';copy.textContent='📋 Скопіювати JSON';copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(result.text);note.textContent='JSON скопійовано. Збережи його у файл .json.'}catch(e){note.textContent='Копіювання недоступне: '+e.message}});backup.append(copy)}}catch(error){console.error('Backup export failed',error);const note=backup.querySelector('#wb-backup-status')||document.createElement('p');note.id='wb-backup-status';note.textContent='Не вдалося зберегти копію: '+error.message;backup.append(note)}finally{button.disabled=false}});
  // Restore is opt-in, validates the full payload before any write, and rolls back on storage errors.
  const restore=document.createElement('button');restore.type='button';restore.id='wb-full-restore';restore.textContent='📤 Відновити з копії';
  const input=document.createElement('input');input.type='file';input.accept='.json,application/json';input.hidden=true;
@@ -5219,21 +5446,79 @@ body[data-theme="dark"] #page-grammar-academy #grammar-v2-panel button.ga-v2-lau
 body[data-theme="dark"] #page-grammar-academy #grammar-v2-panel button.ga-v2-launch,body[data-theme="dark"] #page-grammar-academy #grammar-v2-panel button.ga-v2-launch:disabled{background:#435b42!important;background-color:#435b42!important;color:#fff!important;border-color:#84977d!important;box-shadow:inset 0 2px #70856e,0 4px 0 #25372a!important}
 </style><style id="training-action-standard-v1">
 /* Training navigation: moss Back and Next, consistent with the approved word-choice play screen. */
-#page-training :is(#choiceNext,#trainingHomeReturn),
-#page-sentences :is(#sentenceBackToSetup,#listeningBack,#listeningNext,#matchQuit,#matchNext),
-#page-grammar-academy :is(#ga-setup-back,.ga-topic-return),
-#page-sentence-training #hub-training-back{
+#page-training :is(#choiceNext,#trainingHomeReturn,#check),
+#page-sentences :is(#sentenceBackToSetup,#sentenceCheck,#listeningBack,#listeningNext,#matchQuit,#matchNext),
+#page-grammar-academy :is(#ga-setup-back,.ga-topic-return,#ga-check,#ga-g5-check,.ga-training-primary-action,#ga-task-navigation > button),
+#page-sentence-training :is(#hub-training-back,#v2-check){
  background:#526b47!important;background-image:none!important;color:#fff!important;border:2px solid #354b34!important;border-bottom:5px solid #293e2b!important;border-radius:5px!important;box-shadow:inset 0 2px 0 #839977,0 3px 0 #293e2b!important;text-shadow:none!important;font-weight:850!important;opacity:1;min-height:43px!important;padding:9px 14px!important;
 }
-#page-training #choiceNext,#page-sentences :is(#listeningNext,#matchNext){min-height:56px!important;font-size:clamp(18px,4vw,22px)!important;text-align:center!important;width:min(100%,340px)!important;max-width:100%!important;margin-inline:auto!important;border-radius:8px!important}
-#page-sentences #matchNext{display:block!important}
-#page-training #choiceNext:disabled,#page-sentences :is(#listeningNext,#matchNext):disabled{opacity:.55!important;cursor:not-allowed!important}
-body[data-theme="dark"] #page-training :is(#choiceNext,#trainingHomeReturn),body[data-theme="dark"] #page-sentences :is(#sentenceBackToSetup,#listeningBack,#listeningNext,#matchQuit,#matchNext),body[data-theme="dark"] #page-grammar-academy :is(#ga-setup-back,.ga-topic-return),body[data-theme="dark"] #page-sentence-training #hub-training-back{background:#435b42!important;color:#fff!important;border-color:#84977d!important;border-bottom-color:#25372a!important;box-shadow:inset 0 2px #70856e,0 3px 0 #25372a!important}
-@media(max-width:390px){#page-training #choiceNext,#page-sentences :is(#listeningNext,#matchNext){width:100%!important}}
+#page-training :is(#choiceNext,#check),#page-sentences :is(#sentenceCheck,#listeningNext,#matchNext),#page-sentence-training #v2-check,#page-grammar-academy :is(#ga-check,#ga-g5-check,.ga-training-primary-action,#ga-task-navigation > button){min-height:56px!important;font-size:clamp(18px,4vw,22px)!important;text-align:center!important;width:min(100%,340px)!important;max-width:100%!important;margin-inline:auto!important;border-radius:8px!important}
+#page-sentences #matchNext,#page-grammar-academy :is(.ga-training-primary-action,#ga-task-navigation > button){display:block!important}
+#page-training :is(#choiceNext,#check):disabled,#page-sentences :is(#sentenceCheck,#listeningNext,#matchNext):disabled,#page-sentence-training #v2-check:disabled,#page-grammar-academy :is(#ga-check,#ga-g5-check,.ga-training-primary-action,#ga-task-navigation > button):disabled{opacity:.55!important;cursor:not-allowed!important}
+body[data-theme="dark"] #page-training :is(#choiceNext,#trainingHomeReturn,#check),body[data-theme="dark"] #page-sentences :is(#sentenceBackToSetup,#sentenceCheck,#listeningBack,#listeningNext,#matchQuit,#matchNext),body[data-theme="dark"] #page-grammar-academy :is(#ga-setup-back,.ga-topic-return,#ga-check,#ga-g5-check,.ga-training-primary-action,#ga-task-navigation > button),body[data-theme="dark"] #page-sentence-training :is(#hub-training-back,#v2-check){background:#435b42!important;color:#fff!important;border-color:#84977d!important;border-bottom-color:#25372a!important;box-shadow:inset 0 2px #70856e,0 3px 0 #25372a!important}
+@media(max-width:390px){#page-training :is(#choiceNext,#check),#page-sentences :is(#sentenceCheck,#listeningNext,#matchNext),#page-sentence-training #v2-check,#page-grammar-academy :is(#ga-check,#ga-g5-check,.ga-training-primary-action,#ga-task-navigation > button){width:100%!important}}
+
+/* Stage 2: shared play-header geometry without altering individual answer mechanics. */
+#page-sentences :is(.sentence-training-head,.listening-play-head,.match-top-actions),
+#page-sentence-training .hub-training-header,
+#page-grammar-academy .ga-task-card>h3{box-sizing:border-box}
+#page-sentences :is(.sentence-training-head,.listening-play-head){display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+#page-sentences .match-top-actions{display:flex;justify-content:flex-end;gap:10px;margin:8px 0 12px}
+#page-grammar-academy :is(#ga-task-navigation,#ga-listen-next,#ga-match-next){margin-top:12px}
+#page-grammar-academy .ga-task-card>h3{line-height:1.3;overflow-wrap:anywhere}
+
+#wb-completion-overlay{position:fixed;inset:0;z-index:10050;background:rgba(22,31,24,.86);display:flex;align-items:center;justify-content:center;overflow:auto;padding:14px}
+#wb-completion-overlay .wb-completion-card{width:min(100%,440px);max-height:calc(100dvh - 28px);overflow:auto;padding:18px;background:#e9dfc4;color:#302a1e;border:4px solid #786847;border-radius:12px;box-shadow:inset 0 0 0 3px #b7a47d,0 15px 35px #162118}
+#wb-completion-overlay h2{text-align:center;background:#526b47;color:#fff5df;border:2px solid #354b34;border-radius:7px;padding:13px 7px;font-size:clamp(17px,4vw,21px);margin:0}
+#wb-completion-overlay .wb-completion-score{text-align:center;color:#46653b;font-weight:900;font-size:46px;margin-top:12px}
+#wb-completion-overlay .wb-completion-muted{text-align:center;margin:0 0 13px}
+#wb-completion-overlay .wb-completion-stats{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+#wb-completion-overlay .wb-completion-stats>div{background:#f9f1dc;border:2px solid #a28e69;border-radius:6px;padding:12px 6px;text-align:center}
+#wb-completion-overlay .wb-completion-stats strong{display:block;font-size:22px;color:#405d37}
+#wb-completion-overlay .wb-completion-stats span{font-size:12px}
+#wb-completion-overlay h3{text-align:center;margin:18px 0 10px}
+#wb-completion-overlay button{display:block;width:100%;margin:9px 0;padding:12px 8px;min-height:52px;background:#526b47;color:#fff;border:2px solid #354b34;border-bottom:5px solid #293e2b;border-radius:7px;font-size:17px;font-weight:800;cursor:pointer}
+#wb-completion-overlay button:disabled{opacity:.5;cursor:not-allowed}
+#wb-completion-overlay button:focus-visible{outline:3px solid #b9cfa3;outline-offset:2px}
+body[data-theme="dark"] #wb-completion-overlay .wb-completion-card{background:#303d32;color:#f0e8d5;border-color:#65775f}
+body[data-theme="dark"] #wb-completion-overlay .wb-completion-stats>div{background:#3d4e40;border-color:#75856a}
+body[data-theme="dark"] #wb-completion-overlay .wb-completion-score,body[data-theme="dark"] #wb-completion-overlay .wb-completion-stats strong{color:#b9d1a5}
+body[data-theme="dark"] #wb-completion-overlay button{background:#435b42;border-color:#84977d;border-bottom-color:#25372a}
 </style><style id="training-action-standard-grammar-next">
 #page-grammar-academy :is(#ga-listen-next,#ga-match-next) > button{display:block!important;width:min(100%,340px)!important;max-width:100%!important;min-height:56px!important;margin:12px auto!important;padding:10px 18px!important;background:#526b47!important;background-image:none!important;color:#fff!important;border:2px solid #354b34!important;border-bottom:5px solid #293e2b!important;border-radius:8px!important;box-shadow:inset 0 2px #839977,0 3px 0 #293e2b!important;font-size:20px!important;font-weight:850!important}
 body[data-theme="dark"] #page-grammar-academy :is(#ga-listen-next,#ga-match-next) > button{background:#435b42!important;color:#fff!important;border-color:#84977d!important;border-bottom-color:#25372a!important;box-shadow:inset 0 2px #70856e,0 3px 0 #25372a!important}
-</style></body><!-- R1-R3 static audit (2026-12-21): CSS cascade and JS reachability inventory completed; no unproven removals applied. Functional code and data unchanged. -->
+</style><style id="wb-stage4-style">
+#results-history .wb4-controls{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0}#results-history select,#results-history input{min-width:0;max-width:100%;padding:10px;border:2px solid #8b805f;border-radius:6px;background:var(--panel-bg,#f5e8c8);color:var(--text,#2e3528)}#results-history .wb4-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:12px 0}#results-history .wb4-stat,#results-history .wb4-row{border:2px solid #8b805f;border-radius:7px;padding:12px;background:var(--panel-bg,#f1e5c9);color:var(--text,#2e3528)}#results-history .wb4-stat strong{display:block;font-size:1.4rem}#results-history .wb4-row{margin:9px 0}#results-history .wb4-row summary{cursor:pointer;font-weight:700}#results-history .wb4-row p{margin:8px 0}#results-history .wb4-list{max-height:260px;overflow:auto;overflow-wrap:anywhere}#results-history .wb4-replay{margin-top:8px}#results-history .wb4-muted{opacity:.8;font-size:.9em}#results-history .wb4-controls label{display:flex;flex-direction:column;gap:4px;flex:1 1 145px}
+</style>
+<script id="wb-stage4-script">(()=>{'use strict';
+const labels={words:'Слова',sentences:'Речення','sentences-v2':'Конструктор речень',grammar:'Граматика',matching:'Знайди пару',listening:'Аудіопригода'};
+const host=()=>document.getElementById('results-history');
+const safeDate=v=>{const d=new Date(v||'');return Number.isFinite(d.getTime())?d.toLocaleString('uk-UA'):'Без дати'};
+const num=v=>Number.isFinite(Number(v))?Math.max(0,Number(v)):0;
+const read=(key)=>{try{const v=JSON.parse(appStorage.getItem(key)||'[]');return Array.isArray(v)?v:[]}catch{return []}};
+const normalize=(r,domain,source)=>({id:String(r.id||source+'-'+(r.date||'')+'-'+(r.total||0)),domain,source,date:r.completedAt||r.date||r.startedAt||'',total:num(r.total??r.results?.length),correct:num(r.correct??r.completed),first:r.firstTry==null?null:num(r.firstTry),points:num(r.points??r.earnedPoints??r.stars),results:Array.isArray(r.results)?r.results:[],queue:Array.isArray(r.queue)?r.queue:(domain==='sentences-v2'&&Array.isArray(r.results)?r.results.filter(x=>x&&typeof x.sentence==='string'&&x.sentence.trim().split(/\s+/).length>=3).map((x,i)=>({...x,id:x.id||'v2-history-'+i})):null),raw:r});
+function sessions(){
+ const m=new Map();
+ const sources=[['wordbuilder_word_sessions_v1','words'],['wordbuilder_sentence_stats_v1','sentences'],['wordbuilder_sentence_v2_sessions_v1','sentences-v2'],['wordbuilder_grammar_sessions_v2','grammar'],['wordbuilder_grammar_articles_sessions_v1','grammar']];
+ for(const [key,domain] of sources)for(const r of read(key)){if(!r||typeof r!=='object')continue;const row=normalize(r,domain,key);m.set(key+'|'+row.id,row)}
+ // Other training histories are not always persisted under the normalized schema.
+ for(const r of read('wordbuilder_sessions_normalized_v2')){if(!r||typeof r!=='object'||r.status==='abandoned')continue;const domain=r.domain||r.trainingType;if(!domain)continue;const key=(r.legacySource||'normalized')+'|'+String(r.id);if(!m.has(key))m.set(key,normalize({...r,date:r.completedAt||r.startedAt,firstTry:r.firstTryCorrect},domain,r.legacySource||'normalized'))}
+ return [...m.values()].sort((a,b)=>(Date.parse(b.date)||0)-(Date.parse(a.date)||0));
+}
+function element(tag,text,cls){const e=document.createElement(tag);if(text!=null)e.textContent=String(text);if(cls)e.className=cls;return e}
+function render(){const root=host();if(!root)return;root.replaceChildren();root.append(element('h3','📜 Історія тренувань'));
+ const controls=element('div',null,'wb4-controls');const typeLabel=element('label','Тренажер');const type=document.createElement('select');for(const [id,title] of [['','Усі тренування'],...Object.entries(labels)]){const o=document.createElement('option');o.value=id;o.textContent=title;type.append(o)}typeLabel.append(type);controls.append(typeLabel);
+ const queryLabel=element('label','Пошук за завданням');const query=document.createElement('input');query.type='search';query.placeholder='Слово або речення';queryLabel.append(query);controls.append(queryLabel);root.append(controls);
+ const stats=element('div',null,'wb4-summary'),list=element('div');root.append(stats,list);
+ const all=sessions();
+ function refresh(){const q=query.value.trim().toLocaleLowerCase();const chosen=all.filter(r=>(!type.value||r.domain===type.value)&&(!q||r.results.some(x=>JSON.stringify(x).toLocaleLowerCase().includes(q))));stats.replaceChildren();list.replaceChildren();const total=chosen.reduce((n,r)=>n+r.total,0),first=chosen.reduce((n,r)=>n+(r.first??0),0),points=chosen.reduce((n,r)=>n+r.points,0);for(const [label,value] of [['Тренувань',chosen.length],['Завдань',total],['З першої спроби',first],['Смарагдів',points]]){const box=element('div',null,'wb4-stat');box.append(element('strong',value),element('span',label));stats.append(box)}
+ if(!chosen.length){list.append(element('p','Історію за цими фільтрами не знайдено.'));return}
+ for(const r of chosen.slice(0,100)){const d=element('details',null,'wb4-row');d.append(element('summary',`${safeDate(r.date)} · ${labels[r.domain]||r.domain} · ${r.correct}/${r.total}`));d.append(element('p',`З першої спроби: ${r.first==null?'немає даних':r.first} · Смарагдів: +${r.points}`));const bad=r.results.filter(x=>x.firstTry===false||Number(x.attempts)>1);d.append(element('p',`Помилки першої спроби: ${bad.length} (за наявними даними)`));if(r.results.length){const items=element('div',null,'wb4-list');for(const x of r.results.slice(0,50)){const text=x.sentence||x.completedSentence||(r.domain==='grammar'&&x.exerciseType==='matching'?window.WB_GA_COMPLETION_ADAPTER?.sentenceFor(x.id,x.topicId):'')||x.word||x.translation||x.id||x.exerciseId||'Завдання';items.append(element('p',`${x.firstTry===false||Number(x.attempts)>1?'📖':'•'} ${text}`))}d.append(items)}
+ const replay=element('button','🔁 Повторити з історії','wb4-replay');replay.type='button';replay.disabled=!(r.domain==='grammar'&&r.queue?.length||r.domain==='sentences-v2'&&r.queue?.length);replay.title=replay.disabled?'Для цієї історичної сесії не збережено повний набір завдань':'Повторити збережені завдання';replay.addEventListener('click',()=>{let ok=false;if(r.domain==='grammar')ok=window.WB_GA_COMPLETION_ADAPTER?.replay(r.queue,'history')===true;else if(r.domain==='sentences-v2')ok=window.WB_V2_COMPLETION_ADAPTER?.replay(r.queue)===true;if(!ok){replay.disabled=true;replay.title='Повторення недоступне'}});d.append(replay);list.append(d)}if(chosen.length>100)list.append(element('p','Показано останні 100 записів. Застосуй фільтр для уточнення.','wb4-muted'))}
+ type.addEventListener('change',refresh);query.addEventListener('input',refresh);refresh();}
+ window.WB_STAGE4_HISTORY=Object.freeze({render,sessions});
+})();</script>
+</body><!-- R1-R3 static audit (2026-12-21): CSS cascade and JS reachability inventory completed; no unproven removals applied. Functional code and data unchanged. -->
 </html>
 <style id="grammar-builder-moss-stone-theme">
 /* Moss & Stone theme for the Grammar Academy sentence builder setup */
