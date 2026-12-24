@@ -663,11 +663,11 @@ body .adventure-quest-scroll{background:#a18b61!important;border-color:#685538!i
 body .adventure-quest-scroll .adventure-quest-icon{background:#796542!important;color:#f3e5bb!important;border-color:#5e4b31!important}
 body #openListeningTrainer.adventure-quest{background:#71638f!important;border-color:#473c63!important;box-shadow:inset 0 4px #9385ae,inset 0 -5px #524669,0 4px #30283c!important}
 body #openListeningTrainer .adventure-quest-icon{background:#51466f!important;color:#e6dcff!important;border-color:#3e3557!important}
-body #openSentenceBuilder.adventure-quest{background:#667e65!important;border-color:#405640!important;box-shadow:inset 0 4px #8da18a,inset 0 -5px #4a624a,0 4px #2c382b!important}
-body #openSentenceBuilder .adventure-quest-icon{background:#465e48!important;color:#e0f0d6!important;border-color:#344936!important}
+
+
 body[data-theme="dark"] .adventure-quest-scroll{background:#76674d!important;border-color:#4f412e!important;box-shadow:inset 0 4px #93815f,inset 0 -5px #5c4b37,0 4px #211b16!important}
 body[data-theme="dark"] #openListeningTrainer.adventure-quest{background:#5d5378!important;border-color:#3b3351!important;box-shadow:inset 0 4px #7e7398,inset 0 -5px #453a5e,0 4px #211c2d!important}
-body[data-theme="dark"] #openSentenceBuilder.adventure-quest{background:#526950!important;border-color:#344a35!important;box-shadow:inset 0 4px #70856d,inset 0 -5px #3d523e,0 4px #202e21!important}
+
 
 #sentence-panel-listening .listening-audio-box{padding:10px 12px!important;margin:9px 0 12px!important;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:5px 12px;min-height:0!important}
 #sentence-panel-listening .listening-audio-icon{font-size:25px!important;line-height:1.1}
@@ -1953,7 +1953,36 @@ R4 final dropdown labels: left-aligned, icon + title above full-width select; sa
 R5: grammar training UI; R6: reward chest -> summary -> repeat / learning-only repeat / achievements; do not duplicate rewards. Shared dynamic Знаю/Вивчаю status remains required across applicable modes.
 R4 CSS cleanup: removed 3 superseded blue sentenceExtraWords rules; consolidated R4-specific styling in r4-unified-training-ui. Legacy rules outside R4 require browser regression before deletion.
 -->
-<style id="wb-stage7-library-io">#page-library:not(.wb-edit-mode) #wb-r5-add{display:none!important}#page-library #wb-r5-toolbar{display:flex!important;flex-wrap:wrap;gap:10px;margin:12px 0;padding:12px;border:2px solid var(--wb-moss-btn,#526b47);border-radius:10px}#page-library #wb-r5-toolbar:before{content:"📦 Імпорт та експорт бібліотеки";display:block;width:100%;font-weight:800}#page-library #wb-r5-import-review{margin:10px 0}#page-library #wb-library-word-tools{display:flex!important;flex-direction:column;gap:10px}#page-library #wb-library-word-tools #foldersSection{order:1}#page-library #wb-library-word-tools #dictionaryTransfer{order:2}#page-library #wb-library-word-tools #oldImportSection{order:3}</style></head>
+<style id="wb-stage7-library-io">#page-library:not(.wb-edit-mode) #wb-r5-add{display:none!important}#page-library #wb-r5-toolbar{display:flex!important;flex-wrap:wrap;gap:10px;margin:12px 0;padding:12px;border:2px solid var(--wb-moss-btn,#526b47);border-radius:10px}#page-library #wb-r5-toolbar:before{content:"📦 Імпорт та експорт усієї бібліотеки";display:block;width:100%;font-weight:800}#page-library #wb-r5-import-review{margin:10px 0}#page-library #wb-library-word-tools{display:flex!important;flex-direction:column;gap:10px}#page-library #wb-library-word-tools #foldersSection{order:1}#page-library #wb-library-word-tools #dictionaryTransfer{order:2}#page-library #wb-library-word-tools #oldImportSection{order:3}</style><style id="ga-g1-catalog-style">#page-grammar-academy .ga-g1-group{margin:12px 0;border:1px solid var(--ga-heading-edge,#60785d);border-radius:10px;padding:10px;background:var(--ga-heading-bg,transparent);color:var(--ga-heading-text,inherit)}#page-grammar-academy .ga-g1-group>summary{cursor:pointer;font-weight:750;padding:8px;list-style:revert}#page-grammar-academy .ga-g1-group .ga-grid{padding:8px 0}#page-grammar-academy .ga-g1-subtopics{padding-left:24px;line-height:1.7}#page-grammar-academy .ga-g1-group .ga-card{background:var(--card-bg,var(--panel-bg,transparent));color:inherit}</style><style id="ga-g1-compact-ui">#page-grammar-academy #ga-g1-main-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0 14px}#page-grammar-academy #ga-g1-main-tabs button{min-width:0;white-space:normal;font-size:clamp(11px,2.5vw,14px);padding:9px 5px}#page-grammar-academy #ga-region-view>.ga-picker-actions{display:flex;justify-content:flex-end;gap:6px;margin:6px 0}#page-grammar-academy #ga-region-view>.ga-picker-actions button{font-size:11px;padding:5px 9px;min-height:28px;width:auto}#page-grammar-academy .ga-g1-topic-card{padding:10px 12px;margin:0;min-height:0}#page-grammar-academy .ga-g1-topic-card h4{font-size:15px;margin:0 0 4px}#page-grammar-academy .ga-g1-topic-card .ga-g1-brief{font-size:12px;line-height:1.4;margin:3px 0;color:inherit;opacity:.8}#page-grammar-academy .ga-g1-clickable{cursor:pointer}#page-grammar-academy .ga-g1-clickable:focus-visible{outline:3px solid var(--ga-heading-edge,#60785d);outline-offset:2px}#page-grammar-academy .ga-g1-group .ga-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:8px}@media(max-width:420px){#page-grammar-academy .ga-g1-group .ga-grid{grid-template-columns:1fr}}</style><style id="ga-g1-card-equalization">#page-grammar-academy .ga-g1-group .ga-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:9px}#page-grammar-academy .ga-g1-group .ga-g1-topic-card{width:100%;min-width:0;min-height:112px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-start;border-radius:6px;padding:12px}#page-grammar-academy .ga-g1-topic-card h4{font-size:15px;line-height:1.25;margin:0 0 8px;overflow-wrap:anywhere}#page-grammar-academy .ga-g1-topic-card .ga-g1-brief{font-size:12px;line-height:1.35;margin:0;overflow-wrap:anywhere}#page-grammar-academy #ga-g1-builder-panel .ga-prep-topic-row,#page-grammar-academy #ga-g1-builder-panel .ga-setup-field{margin:12px 0}@media(max-width:380px){#page-grammar-academy .ga-g1-group .ga-grid{grid-template-columns:1fr}}</style><style id="ga-g1-final-navigation">#page-grammar-academy #ga-g1-main-tabs,#page-grammar-academy #ga-content>.ga-main-tabs{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:5px!important;width:100%;overflow:visible}#page-grammar-academy #ga-g1-main-tabs button,#page-grammar-academy #ga-content>.ga-main-tabs button{white-space:nowrap!important;min-width:0!important;width:100%;font-size:clamp(9px,1.7vw,12px)!important;padding:10px 3px!important;letter-spacing:-.15px}#page-grammar-academy .ga-g1-practice-flat{padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important}#page-grammar-academy #ga-mode-heading{display:none!important}@media(max-width:420px){#page-grammar-academy #ga-g1-main-tabs button,#page-grammar-academy #ga-content>.ga-main-tabs button{font-size:9px!important;letter-spacing:-.3px}}</style><style id="ga-g11-layout">#page-grammar-academy #ga-practice-content{margin:0;padding:0;border:0;background:none;box-shadow:none}#page-grammar-academy #ga-region-settings>.ga-card{margin:0;width:100%;box-sizing:border-box}#page-grammar-academy .ga-g1-group .ga-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}#page-grammar-academy .ga-g1-topic-card{height:100%;box-sizing:border-box}@media(max-width:380px){#page-grammar-academy .ga-g1-group .ga-grid{grid-template-columns:1fr}}</style><style id="ga-g2-picker-style">.ga-g2-picker{max-width:640px;width:min(94vw,640px)}.ga-g2-picker-list{max-height:52vh;overflow:auto;padding:8px;border:1px solid var(--ga-heading-edge,#8b795d);border-radius:8px}.ga-g2-picker-list details{margin:6px 0 6px 12px;padding:4px 6px;border-left:2px solid var(--ga-heading-edge,#8b795d)}.ga-g2-picker-list summary{cursor:pointer;font-weight:700;padding:4px}.ga-g2-option{display:block;padding:4px 6px;line-height:1.4}.ga-g2-option input{width:18px;height:18px;vertical-align:middle}.ga-g2-picker .ga-picker-actions{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}</style><style id="ga-g3-style">.ga-g3-examples{margin:12px 0;border:2px solid var(--ga-heading-edge,#806947);border-radius:9px;padding:8px;background:var(--card-bg,#eee0c1)}.ga-g3-examples>summary{cursor:pointer;font-weight:800;padding:7px}.ga-g3-example-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}.ga-g3-example-grid>.v2-card{margin:0!important;min-width:0;aspect-ratio:1/1;overflow-wrap:anywhere;display:flex;flex-direction:column;justify-content:center;padding:8px!important}.ga-g3-example-grid .v2-row{gap:3px;flex-wrap:wrap}.ga-g3-example-grid .v2-token{padding:3px!important}.ga-g3-train,#ga-g3-train{background:var(--wb-moss-btn,#526b47)!important;color:white!important;display:block;margin:16px auto}.ga-g3-empty{max-width:100%}.ga-g3-empty button:disabled{opacity:.5}@media(max-width:420px){.ga-g3-example-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.ga-g3-example-grid>.v2-card{aspect-ratio:auto;min-height:130px}}</style><style id="wb-spelling-wrong-feedback">#spellingTraining #answer .letter.slot.wrong{background:#a83e42!important;color:#fff9f2!important;border-color:#67282c!important;box-shadow:inset 0 2px #d47776,0 3px #4d2424!important}body[data-theme="dark"] #spellingTraining #answer .letter.slot.wrong{background:#844044!important;color:#fff3e9!important;border-color:#c17a76!important;box-shadow:inset 0 2px #a85d61,0 3px #352123!important}#spellingTraining #answer .letter.slot.correct{background:#547b50!important;color:#fff!important}</style><style id="wb-g6-video-style">.ga-g3-video-slot:empty{display:none}.ga-g3-video-slot{margin:12px 0}.wb-g6-open{background:var(--wb-moss-btn,#526b47)!important;color:#fff!important;border:2px solid #354b31!important;border-radius:7px;padding:10px 16px;cursor:pointer;font-weight:750}.wb-g6-overlay{position:fixed;inset:0;background:rgba(15,20,17,.83);z-index:99999;display:flex;align-items:center;justify-content:center;padding:14px}.wb-g6-dialog{width:min(92vw,780px);max-height:94vh;overflow:auto;background:var(--card-bg,#eee0c1);color:var(--text-color,#26251e);border:4px solid var(--wb-moss-btn,#526b47);border-radius:12px;box-shadow:0 15px 55px #0009;padding:12px}.wb-g6-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}.wb-g6-close{flex:none;padding:8px 10px;cursor:pointer}.wb-g6-frame{aspect-ratio:16/9;background:#141a16;border:2px solid #536c49;border-radius:7px;overflow:hidden}.wb-g6-frame iframe{display:block;width:100%;height:100%;border:0}.wb-g6-note{font-size:12px;margin:8px 0 0;opacity:.8}@media(max-width:420px){.wb-g6-dialog{width:96vw;padding:8px}.wb-g6-header strong{font-size:13px}.wb-g6-close{font-size:12px;padding:7px}}</style><style id="ga-unified-builder-layout">#page-grammar-academy #ga-g1-main-tabs{grid-template-columns:repeat(2,minmax(0,1fr))!important}#page-grammar-academy #ga-g1-builder-panel{width:100%;box-sizing:border-box;padding:12px 0}#page-grammar-academy #ga-g1-builder-panel[hidden]{display:none!important}#page-grammar-academy .ga-builder-back{font-size:12px;padding:6px 10px;margin:0 0 12px}#page-grammar-academy #ga-region-settings:has(#ga-g1-builder-panel){padding:12px;max-width:100%}</style><style id="ga-prep-empty-cleanup">#page-grammar-academy #ga-region-cards:empty,#page-grammar-academy #ga-region-select:empty{display:none!important}#page-grammar-academy #ga-g1-builder-panel{margin-top:0!important}#page-grammar-academy #ga-region-settings:has(#ga-g1-builder-panel){border:0!important;background:transparent!important;box-shadow:none!important;padding:0!important}</style><style id="ga-g6-card-polish">
+/* Keep the required old selector in the DOM, but never let a legacy flex rule reveal it. */
+#page-grammar-academy #ga-region-select[hidden],#page-grammar-academy #ga-region-select:empty{display:none!important;margin:0!important;padding:0!important;border:0!important;min-height:0!important;height:0!important}
+#page-grammar-academy #ga-practice-content{padding-top:0!important;margin-top:8px!important}
+#page-grammar-academy #ga-region-view>h3{margin:12px 0 8px!important}
+#page-grammar-academy #ga-g1-builder-panel{padding:0!important;margin:0!important}
+/* V2 blueprint action hierarchy: compact secondary controls, one prominent primary action. */
+#page-sentences-v2 #v2-body>.v2-card{display:flex;flex-direction:column;gap:10px}
+#page-sentences-v2 #v2-body>.v2-card>h3{margin:0 0 2px}
+#page-sentences-v2 #v2-read{font-size:13px!important;min-height:38px!important;padding:7px 13px!important;background:var(--v2-panel,#344b3d)!important;color:var(--v2-ink,#fff7e1)!important;border:1px solid var(--v2-edge,#849a72)!important;box-shadow:none!important}
+#page-sentences-v2 .ga-g3-examples{margin:4px 0!important;padding:0!important;border:2px solid var(--v2-edge,#7b916a)!important;background:var(--v2-panel,#344b3d)!important;border-radius:8px;overflow:hidden}
+#page-sentences-v2 .ga-g3-examples>summary{display:flex;align-items:center;min-height:42px;padding:9px 13px!important;color:var(--v2-ink,#fff7e1)!important;background:var(--v2-panel,#344b3d)!important;font-size:15px;font-weight:800;cursor:pointer;list-style:revert}
+#page-sentences-v2 .ga-g3-examples[open]>summary{border-bottom:1px solid var(--v2-edge,#7b916a)}
+#page-sentences-v2 .ga-g3-example-grid{padding:10px!important}
+#page-sentences-v2 .ga-g3-video-slot{margin:2px 0!important;display:flex;justify-content:flex-start}
+#page-sentences-v2 .wb-g6-open{min-height:40px!important;font-size:13px!important;padding:8px 13px!important;border-radius:7px!important;box-shadow:none!important}
+#page-sentences-v2 .ga-g3-train{width:min(100%,270px);min-height:46px!important;margin:10px auto 2px!important;font-size:16px!important;padding:10px 18px!important;background:var(--wb-moss-btn,#526b47)!important;color:#fff!important;border:2px solid #334b30!important;box-shadow:inset 0 3px #78936c,0 3px #253a29!important}
+#page-sentences-v2 #v2-body>.v2-card>.v2-row{margin:0}
+#page-grammar-academy .ga-g3-empty>.ga-g3-examples{margin:10px 0}
+#page-grammar-academy .ga-g3-empty>.ga-g3-video-slot{display:flex;justify-content:flex-start;margin:10px 0}
+#page-grammar-academy .ga-g3-empty>#ga-g3-train{width:min(100%,270px);min-height:46px;margin:12px auto!important}
+@media(max-width:420px){#page-sentences-v2 #v2-read,#page-sentences-v2 .wb-g6-open{font-size:12px!important}#page-sentences-v2 .ga-g3-train{width:100%}}
+</style><style id="wb-library-filters-polish">
+#page-library .wb-library-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:end}
+#page-library .wb-library-filters label{display:flex;flex-direction:column;gap:5px;min-width:0}
+#page-library .wb-library-filters select,#page-library .wb-library-filters input,#page-library #wb-lib-status{box-sizing:border-box;width:100%;min-width:0;max-width:100%;height:44px;min-height:44px;padding:8px 10px;font:inherit}
+#page-library #wb-lib-search{width:100%}
+#page-library #wb-lib-status{margin-top:7px}
+@media(max-width:520px){#page-library .wb-library-filters{grid-template-columns:1fr;gap:8px}}
+</style></head>
 <body><main class="app-shell">
 <div class="app-header"><div><div class="brand-kicker">LEARN • MINE • BUILD • EXPLORE</div><h1>Minecraft English Adventure</h1></div><button aria-label="Увімкнути темну тему" class="theme-toggle" id="themeToggle" title="Змінити тему" type="button">🌙</button></div>
 <div class="page-host">
@@ -1987,7 +2016,7 @@ R4 CSS cleanup: removed 3 superseded blue sentenceExtraWords rules; consolidated
 <button class="adventure-quest adventure-quest-scroll" data-home-word-mode="flashcards" type="button"><span aria-hidden="true" class="adventure-quest-icon">🃏</span><span class="adventure-quest-copy"><strong>КАРТКИ ЗНАНЬ</strong><small>Відкривай і вивчай слова</small></span><span aria-hidden="true" class="adventure-quest-arrow">▶</span></button>
 <button class="adventure-quest adventure-quest-match" id="openMatchingTrainer" type="button"><span aria-hidden="true" class="adventure-quest-icon">💎</span><span class="adventure-quest-copy"><strong>СКАРБНИЦЯ СЛІВ</strong><small>Знайди пару: скриня та смарагдова руда</small></span><span aria-hidden="true" class="adventure-quest-arrow">▶</span></button>
 <button class="adventure-quest adventure-quest-listen" id="openListeningTrainer" type="button"><span aria-hidden="true" class="adventure-quest-icon">🔊</span><span class="adventure-quest-copy"><strong>АУДІОПРИГОДА</strong><small>Слухай запитання та обирай відповідь</small></span><span aria-hidden="true" class="adventure-quest-arrow">▶</span></button>
-<button class="adventure-quest adventure-quest-sentence" id="openSentenceBuilder" type="button"><span aria-hidden="true" class="adventure-quest-icon">🧱</span><span class="adventure-quest-copy"><strong>БУДІВНИЦТВО РЕЧЕНЬ</strong><small>Будуй речення зі слів</small></span><span aria-hidden="true" class="adventure-quest-arrow">▶</span></button>
+
 </div>
 <div aria-hidden="true" class="adventure-hub-hidden" hidden=""><div class="home-flash-summary" id="homeFlashSummary"><span>0</span></div><button id="homeStartTraining" type="button">Усі тренування</button><button id="homeSentenceImport" type="button">Імпорт</button><span id="sentenceHomeSummary"></span></div>
 </div>
@@ -2033,7 +2062,7 @@ R4 CSS cleanup: removed 3 superseded blue sentenceExtraWords rules; consolidated
 </div>
 <div class="app-page" data-page="more" id="page-more">
 <div class="page-heading"><div class="eyebrow">НАЛАШТУВАННЯ ТА ДАНІ</div><h2>🛠️ ВЕРСТАК</h2><p>Налаштування застосунку та сумісність із попередніми форматами.</p></div>
-<div id="moreContent"><div class="more-section" id="appSettings"><div class="more-section-heading"><span style="font-size:28px">⚙️</span><h3>Налаштування</h3></div><label class="settings-toggle"><input checked="" id="speechSetting" type="checkbox"/> Дозволити озвучення англійських слів та речень у всіх тренуваннях</label><p class="small muted">Налаштування зберігається у цьому браузері. За замовчуванням озвучення ввімкнено.</p></div><div class="more-section"><div class="more-section-heading"><span style="font-size:28px">🧩</span><h3>Речення: бібліотека та дані</h3></div><p class="small muted">Керуй бібліотекою, імпортом, експортом і резервними копіями речень.</p><div class="row"><button id="moreSentenceLibrary" type="button">Бібліотека речень</button><button class="secondary" id="moreSentenceTransfer" type="button">Імпорт / експорт</button></div><button class="hidden" id="moreSentenceBuilder" type="button">Sentence Builder</button><div class="sentence-admin-host" id="sentenceAdminHost"></div></div><div class="more-section" id="listeningSettings"><div class="more-section-heading"><span style="font-size:28px">🎧</span><h3>Аудіювання: словник та дані</h3></div><div class="listening-import-box"><h3>📥 Словник аудіювання</h3><p class="small muted">Імпортуй JSON з полями topics та questions. Дані зберігаються лише в цьому браузері.</p><div class="row"><button class="secondary" id="listeningImport" type="button">Імпортувати JSON</button><button class="secondary" id="listeningExport" type="button">Експортувати JSON</button><button class="secondary" id="listeningRestore" type="button">Відновити початковий</button></div><input type="file" id="listeningFile" accept=".json,application/json" hidden><p id="listeningImportStatus" class="small muted" aria-live="polite"></p></div><h3>📖 Поточний словник</h3><label>Тема <select id="listeningLibraryTopic"></select></label><p id="listeningLibraryCount" class="small muted"></p><div id="listeningLibrary" class="listening-library"></div></div><section id="settingsBrowseFolders"><h2>📁 Перегляд папок словника</h2><p class="muted">Відкрий папку, щоб перейти до відфільтрованого словника.</p><div class="home-folder-grid" id="homeFolderGrid"></div></section>
+<div id="moreContent"><div class="more-section" id="appSettings"><div class="more-section-heading"><span style="font-size:28px">⚙️</span><h3>Налаштування</h3></div><label class="settings-toggle"><input checked="" id="speechSetting" type="checkbox"/> Дозволити озвучення англійських слів та речень у всіх тренуваннях</label><p class="small muted">Налаштування зберігається у цьому браузері. За замовчуванням озвучення ввімкнено.</p></div><div class="more-section"><div class="more-section-heading"><span style="font-size:28px">🧩</span><h3>Речення: бібліотека та дані</h3></div><p class="small muted">Керуй бібліотекою, імпортом, експортом і резервними копіями речень.</p><div class="row"><button id="moreSentenceLibrary" type="button">Бібліотека речень</button><button class="secondary" id="moreSentenceTransfer" type="button">Імпорт / експорт</button></div><div class="sentence-admin-host" id="sentenceAdminHost"></div></div><div class="more-section" id="listeningSettings"><div class="more-section-heading"><span style="font-size:28px">🎧</span><h3>Аудіювання: словник та дані</h3></div><div class="listening-import-box"><h3>📥 Словник аудіювання</h3><p class="small muted">Імпортуй JSON з полями topics та questions. Дані зберігаються лише в цьому браузері.</p><div class="row"><button class="secondary" id="listeningImport" type="button">Імпортувати JSON</button><button class="secondary" id="listeningExport" type="button">Експортувати JSON</button><button class="secondary" id="listeningRestore" type="button">Відновити початковий</button></div><input type="file" id="listeningFile" accept=".json,application/json" hidden><p id="listeningImportStatus" class="small muted" aria-live="polite"></p></div><h3>📖 Поточний словник</h3><label>Тема <select id="listeningLibraryTopic"></select></label><p id="listeningLibraryCount" class="small muted"></p><div id="listeningLibrary" class="listening-library"></div></div><section id="settingsBrowseFolders"><h2>📁 Перегляд папок словника</h2><p class="muted">Відкрий папку, щоб перейти до відфільтрованого словника.</p><div class="home-folder-grid" id="homeFolderGrid"></div></section>
 <div class="folder-tools" id="foldersSection">
 <h3>Папки словника</h3>
 <div class="row folder-toolbar"><button id="createFolder" type="button">＋ Створити папку</button><span class="small muted" id="folderSelectionCount">Вибрано: 0</span><button class="secondary" disabled="" id="renameSelectedFolder" type="button">Перейменувати</button><button class="danger" disabled="" id="deleteSelectedFolders" type="button">Видалити</button><button class="secondary" disabled="" id="clearFolderSelection" type="button">Зняти вибір</button></div>
@@ -2054,7 +2083,7 @@ school — школа" style="width:100%;height:110px;padding:10px;border:1px so
 </div>
 </div>
 </div>
-<div class="app-page" data-page="grammar-academy" id="page-grammar-academy"><div class="adventure-return-row"><button type="button" class="secondary adventure-return" data-return-adventures="">← До пригод</button></div><div class="ga-wrap"><h2>📜 АКАДЕМІЯ ГРАМАТИКИ</h2><p>Досліджуй правила, будуй речення та відкривай нові землі!</p><div id="ga-content"></div><details class="ga-method-sources"><summary>📚 Методичні джерела</summary><p>Зміст адаптовано за граматичними переліками Cambridge English Young Learners (Pre A1 Starters, A1 Movers, A2 Flyers) та вправами British Council LearnEnglish Kids. Приклади і завдання в Академії сформульовані окремо.</p><a href="https://www.cambridgeenglish.org/images/153612-yle-handbook-for-teachers.pdf?iframe=true&amp;width=100%25&amp;height=100%25" target="_blank" rel="noopener noreferrer">Cambridge English: Young Learners Handbook</a><br><a href="https://learnenglishkids.britishcouncil.org/grammar-vocabulary/grammar-practice" target="_blank" rel="noopener noreferrer">British Council: Grammar Practice</a><br><a href="https://elt.oup.com/catalogue/items/global/grammar_vocabulary/grammar_friends/" target="_blank" rel="noopener noreferrer">Oxford University Press: Grammar Friends</a></details></div></div><div class="app-page" data-page="sentences-v2" id="page-sentences-v2"><div class="adventure-return-row"><button type="button" class="secondary adventure-return" data-return-adventures="">← До пригод</button></div><div class="v2-wrap"><div class="v2-row"><span class="v2-hero" aria-hidden="true">🏰</span><div><h2>Світ граматики</h2><p>Вивчай креслення, будуй речення та відкривай споруди!</p></div></div><div class="v2-row"><button type="button" id="v2-back-grammar" class="secondary">← До тем граматики</button><button type="button" id="v2-home">🗺️ Мапа тем</button><span id="v2-overview" class="v2-muted"></span></div><div id="v2-content" aria-live="polite"></div></div></div><div class="app-page" data-page="sentences" id="page-sentences">
+<div class="app-page" data-page="grammar-academy" id="page-grammar-academy"><div class="adventure-return-row"><button type="button" class="secondary adventure-return" data-return-adventures="">← До пригод</button></div><div class="ga-wrap"><h2>📜 АКАДЕМІЯ ГРАМАТИКИ</h2><p>Досліджуй правила, будуй речення та відкривай нові землі!</p><div id="ga-content"></div><details class="ga-method-sources"><summary>📚 Методичні джерела</summary><p>Зміст адаптовано за граматичними переліками Cambridge English Young Learners (Pre A1 Starters, A1 Movers, A2 Flyers) та вправами British Council LearnEnglish Kids. Приклади і завдання в Академії сформульовані окремо.</p><a href="https://www.cambridgeenglish.org/images/153612-yle-handbook-for-teachers.pdf?iframe=true&amp;width=100%25&amp;height=100%25" target="_blank" rel="noopener noreferrer">Cambridge English: Young Learners Handbook</a><br><a href="https://learnenglishkids.britishcouncil.org/grammar-vocabulary/grammar-practice" target="_blank" rel="noopener noreferrer">British Council: Grammar Practice</a><br><a href="https://elt.oup.com/catalogue/items/global/grammar_vocabulary/grammar_friends/" target="_blank" rel="noopener noreferrer">Oxford University Press: Grammar Friends</a></details></div></div><div class="app-page" data-page="sentences-v2" id="page-sentences-v2"><div class="adventure-return-row"><button type="button" class="secondary adventure-return" data-return-adventures="">← До пригод</button></div><div class="v2-wrap"><div class="v2-row"><span class="v2-hero" aria-hidden="true">🏰</span><div><h2>Світ граматики</h2><p>Вивчай креслення, будуй речення та відкривай споруди!</p></div></div><div class="v2-row"><button type="button" id="v2-back-grammar" class="secondary">← До тем граматики</button><span id="v2-overview" class="v2-muted"></span></div><div id="v2-content" aria-live="polite"></div></div></div><div class="app-page" data-page="sentences" id="page-sentences">
 <div class="adventure-return-row"><button type="button" class="secondary adventure-return" data-return-adventures="">← До пригод</button></div>
 <div class="page-heading"><div class="eyebrow">ГРАМАТИЧНИЙ ТРЕНАЖЕР</div><h2>🧱 МАЙСТЕРНЯ РЕЧЕНЬ</h2><p>Обирай теми й складність, складай речення зі слів та отримуй бали відповідно до рівня.</p></div>
 <div class="sentence-tabs" id="sentenceMainTabs">
@@ -2093,7 +2122,7 @@ school — школа" style="width:100%;height:110px;padding:10px;border:1px so
  <div class="ga-card wb-library-shell">
  <div class="wb-library-tabs" role="group" aria-label="Категорії матеріалів"><button type="button" data-lib="words">📗 Слова</button><button type="button" data-lib="sentences">🧩 Речення</button><button type="button" data-lib="listening">🎧 Аудіювання</button><button type="button" data-lib="grammar">🪄 Граматика</button></div>
  <div id="wb-lib-back-row" class="wb-lib-back-row" hidden><button type="button" id="wb-lib-back">← Назад до Бібліотеки</button><strong id="wb-lib-current-title"></strong></div><div id="wb-lib-detail" hidden>
-<div class="wb-library-filters"><label>Пошук<input id="wb-lib-search" type="search" placeholder="Знайти матеріал…"></label><label>Тема<select id="wb-lib-topic"><option value="">Усі теми</option></select></label><label>Рівень<select id="wb-lib-level"><option value="">Усі рівні</option><option value="1">L1</option><option value="2">L2</option><option value="3">L3</option></select></label></div>
+<div class="wb-library-filters"><label>Пошук<input id="wb-lib-search" type="search" placeholder="Знайти матеріал…"></label><label>Тема<select id="wb-lib-topic"><option value="">Усі теми</option></select></label><label>Рівень<select id="wb-lib-level"><option value="">Усі рівні</option><option value="1">🌿 Долина основ (A0)</option><option value="2">⚒️ Королівство майстрів (A1)</option><option value="3">🔮 Великі відкриття (A2)</option></select></label></div>
  <div class="wb-r5-modebar"><button type="button" id="wb-r5-toggle" aria-pressed="false">✏️ Редагувати</button><span id="wb-r5-mode-hint">Режим перегляду</span></div><div class="wb-r5-toolbar" id="wb-r5-toolbar"><button type="button" id="wb-r5-add">＋ Додати</button><button type="button" id="wb-r5-export">Експорт моїх змін</button><button type="button" id="wb-r5-export-all">Резервна копія бібліотеки</button><label>Режим імпорту <select id="wb-r5-mode"><option value="add">Додати нові</option><option value="update">Оновити наявні</option><option value="replace">Замінити власний банк</option></select></label><label class="wb-r5-import-label">📥 Імпорт JSON <input id="wb-r5-import" type="file" accept=".json,application/json"></label></div><p id="wb-r5-message" role="status" aria-live="polite"></p><div id="wb-r5-import-review" hidden><pre id="wb-r5-import-review-text"></pre><button type="button" id="wb-r5-apply">Підтвердити імпорт</button><button type="button" id="wb-r5-dismiss">Скасувати</button></div><div id="wb-library-sentence-tools" hidden class="wb-library-admin-tools"><h2>🧩 Керування реченнями</h2></div><div id="wb-library-listening-tools" hidden class="wb-library-admin-tools"><h2>🎧 Керування аудіюванням</h2></div><div id="wb-library-word-tools" hidden><h2>📁 Керування словником</h2><p>Папки, слова та імпорт словника.</p></div><p id="wb-lib-count" role="status"></p><div id="wb-lib-items" class="wb-library-items"></div><div class="wb-library-pages"><button type="button" id="wb-lib-prev">← Назад</button><span id="wb-lib-page"></span><button type="button" id="wb-lib-next">Далі →</button></div>
  </div>
  </div><!-- wb-lib-detail -->
@@ -2892,13 +2921,14 @@ function finishChoiceSet(){const total=setStats?.total||0,earned=setStats?.earne
 $('trainingFolder').onchange=()=>{};
 $('trainingMode').onchange=()=>{activeSet=null};$('wordLearningScope').addEventListener('change',updateTrainingFolderStatus);
 $('startSet').onclick=()=>{let amount=$('trainingMode').value;let source=pendingWordReplay?vocab.filter(x=>pendingWordReplay.has(x.word.toLocaleLowerCase())):vocab.filter(x=>selectedTrainingFolders.has(x.folderId));pendingWordReplay=null;if($('wordLearningScope')?.value==='learning')source=source.filter(x=>wordIsLearning(x.word));if(!source.length)return alert('Немає слів для обраного фільтра. Перевір папки або обери всі слова.');let all=amount==='all',size=all?source.length:parseInt(amount,10);activeSet=shuffle([...source]).slice(0,Math.min(size,source.length));setPosition=0;const maxPer=wordTrainingMode==='flashcards'?1:3;setStats={settings:{folders:[...selectedTrainingFolders],count:$('trainingMode').value,mode:wordTrainingMode,scope:$('wordLearningScope').value},total:activeSet.length,firstTryCorrect:0,retriedCorrect:0,earnedPoints:0,maxPoints:activeSet.length*maxPer,results:[],recorded:[],mode:wordTrainingMode};currentSetWordIndex=null;document.getElementById('trainingSection')?.classList.add('wb-word-playing');const wbPlayTitle=document.getElementById('wb-word-play-title');if(wbPlayTitle)wbPlayTitle.textContent=({spelling:'⛏ Шахта слів',flashcards:'📇 Картки знань','word-to-translation':'🔎 Пошук скарбів','translation-to-word':'🧭 Компас слів'})[wordTrainingMode]||'Тренування слів';$('setStatus').className='small muted';$('setStatus').textContent=`Обрано ${activeSet.length} слів. ${wordTrainingMode==='spelling'?'Складай слова з літер.':wordTrainingMode==='flashcards'?'Гортай картки та розподіляй слова.':'Обирай одну відповідь із п’яти.'}`;if(wordTrainingMode==='spelling'){showTrainingSurface(false);startSetWord()}else if(wordTrainingMode==='flashcards'){startFlashcards()}else{showTrainingSurface(true);startChoiceQuestion()}};
-function startSetWord(){if(!activeSet||setPosition>=activeSet.length){let total=setStats?.total||0,earned=setStats?.earnedPoints||0,max=setStats?.maxPoints||total*3,percent=max?Math.round((earned/max)*100):0;let tone=percent<=30?'score-red':percent<=70?'score-orange':percent<=90?'score-yellow':'score-green';let rows=(setStats?.results||[]).map(r=>`<tr><td>${esc(r.word)}</td><td>${esc(r.translation)}</td><td>${r.attempts}</td><td>${r.firstTry?'Так':'Ні'}</td><td><b>${r.points}/3</b></td></tr>`).join('');storeWordSession(setStats);$('setStatus').className='small muted';$('setStatus').textContent='Тренування завершено.';$('resultsContent').innerHTML=`<div class="results-card"><div class="set-completion-title">🏆 ТРЕНУВАННЯ ЗАВЕРШЕНО! 🏆</div><div class="set-completion-score ${tone}">${percent}%</div><div class="set-completion-caption">Набрано ${earned} із ${max} балів • з першої спроби: ${setStats?.firstTryCorrect||0} • після повторних спроб: ${setStats?.retriedCorrect||0}</div></div><div style="overflow-x:auto;margin-top:16px"><table><tr><th>Слово</th><th>Переклад</th><th>Спроби</th><th>З першої</th><th>Бали</th></tr>${rows}</table></div>`;activeSet=null;current=null;currentSetWordIndex=null;$('prompt').textContent='Чудова робота!';$('hint').textContent='';$('answer').innerHTML=$('tiles').innerHTML='';$('speakRow').classList.add('hidden');$('feedback').textContent='';updateCheckButton();showPage('results');renderUnifiedResults('words');showTrainingReward(earned,max,{type:'words',results:setStats?.results||[],total:setStats?.total||0,first:(setStats?.results||[]).filter(r=>r.firstTry).length});return}currentSetWordIndex=setPosition;current=activeSet[setPosition++];prepareCurrent()}
+function startSetWord(){wbWrongLetterPositions.clear();if(!activeSet||setPosition>=activeSet.length){let total=setStats?.total||0,earned=setStats?.earnedPoints||0,max=setStats?.maxPoints||total*3,percent=max?Math.round((earned/max)*100):0;let tone=percent<=30?'score-red':percent<=70?'score-orange':percent<=90?'score-yellow':'score-green';let rows=(setStats?.results||[]).map(r=>`<tr><td>${esc(r.word)}</td><td>${esc(r.translation)}</td><td>${r.attempts}</td><td>${r.firstTry?'Так':'Ні'}</td><td><b>${r.points}/3</b></td></tr>`).join('');storeWordSession(setStats);$('setStatus').className='small muted';$('setStatus').textContent='Тренування завершено.';$('resultsContent').innerHTML=`<div class="results-card"><div class="set-completion-title">🏆 ТРЕНУВАННЯ ЗАВЕРШЕНО! 🏆</div><div class="set-completion-score ${tone}">${percent}%</div><div class="set-completion-caption">Набрано ${earned} із ${max} балів • з першої спроби: ${setStats?.firstTryCorrect||0} • після повторних спроб: ${setStats?.retriedCorrect||0}</div></div><div style="overflow-x:auto;margin-top:16px"><table><tr><th>Слово</th><th>Переклад</th><th>Спроби</th><th>З першої</th><th>Бали</th></tr>${rows}</table></div>`;activeSet=null;current=null;currentSetWordIndex=null;$('prompt').textContent='Чудова робота!';$('hint').textContent='';$('answer').innerHTML=$('tiles').innerHTML='';$('speakRow').classList.add('hidden');$('feedback').textContent='';updateCheckButton();showPage('results');renderUnifiedResults('words');showTrainingReward(earned,max,{type:'words',results:setStats?.results||[],total:setStats?.total||0,first:(setStats?.results||[]).filter(r=>r.firstTry).length});return}currentSetWordIndex=setPosition;current=activeSet[setPosition++];prepareCurrent()}
 function prepareCurrent(){if(!current)return;selected=[];checked=false;wrongAttempts=0;currentWordSolved=false;updateCheckButton();$('feedback').textContent='';$('prompt').textContent=current.translation;$('hint').textContent=`(${current.word.length} літер)${activeSet?` • слово ${setPosition} із ${activeSet.length}`:''}`;let letters=[...current.word];let extra=$('extraLetters').checked?Math.max(0,Math.min(20,parseInt($('extraCount').value)||0)):0;const alphabet='abcdefghijklmnopqrstuvwxyz';for(let k=0;k<extra;k++)letters.push(alphabet[Math.floor(Math.random()*alphabet.length)]);shuffle(letters);current.letters=letters.map((ch,i)=>({ch,id:i}));draw()}
-function start(){if(activeSet){startSetWord();return}if(!vocab.length){current=null;$('prompt').textContent='Додай слова до словника';$('hint').textContent='';$('answer').innerHTML=$('tiles').innerHTML='';return}current=vocab[Math.floor(Math.random()*vocab.length)];prepareCurrent()}
-function draw(){if(!current)return;$('answer').innerHTML='';let target=[...current.word];for(let i=0;i<target.length;i++){let b=document.createElement('button');b.className='letter slot'+(selected[i]?' filled':'');b.textContent=selected[i]?.ch||' ';b.onclick=()=>{if(currentWordSolved||!selected[i])return;selected[i]=null;checked=false;$('feedback').textContent='';draw()};$('answer').append(b)}
-$('tiles').innerHTML='';current.letters.forEach((l,i)=>{let b=document.createElement('button');b.className='letter';b.textContent=l.ch;b.disabled=selected.some(x=>x&&x.id===l.id);b.onclick=()=>{if(currentWordSolved)return;let idx=selected.findIndex(x=>!x);if(idx<0)idx=selected.length;if(idx>=[...current.word].length)return;selected[idx]=l;checked=false;$('feedback').textContent='';draw()};$('tiles').append(b)});let complete=selected.filter(Boolean).length===target.length;$('speakRow').classList.toggle('hidden',!complete||!$('speechEnabled').checked);updateCheckButton()}
+function start(){wbWrongLetterPositions.clear();if(activeSet){startSetWord();return}if(!vocab.length){current=null;$('prompt').textContent='Додай слова до словника';$('hint').textContent='';$('answer').innerHTML=$('tiles').innerHTML='';return}current=vocab[Math.floor(Math.random()*vocab.length)];prepareCurrent()}
+let wbWrongLetterPositions=new Set();
+function draw(){if(!current)return;$('answer').innerHTML='';let target=[...current.word];for(let i=0;i<target.length;i++){let b=document.createElement('button');b.className='letter slot'+(selected[i]?' filled':'')+(wbWrongLetterPositions.has(i)?' wrong':'');b.textContent=selected[i]?.ch||' ';b.onclick=()=>{if(currentWordSolved||!selected[i])return;selected[i]=null;wbWrongLetterPositions.delete(i);checked=false;$('feedback').textContent='';draw()};$('answer').append(b)}
+$('tiles').innerHTML='';current.letters.forEach((l,i)=>{let b=document.createElement('button');b.className='letter';b.textContent=l.ch;b.disabled=selected.some(x=>x&&x.id===l.id);b.onclick=()=>{if(currentWordSolved)return;let idx=selected.findIndex(x=>!x);if(idx<0)idx=selected.length;if(idx>=[...current.word].length)return;selected[idx]=l;wbWrongLetterPositions.delete(idx);checked=false;$('feedback').textContent='';draw()};$('tiles').append(b)});let complete=selected.filter(Boolean).length===target.length;$('speakRow').classList.toggle('hidden',!complete||!$('speechEnabled').checked);updateCheckButton()}
 function updateCheckButton(){let b=$('check');if(!current){b.textContent='Перевірити';b.disabled=true;return}if(!currentWordSolved){b.textContent='Перевірити';b.disabled=selected.filter(Boolean).length!==[...current.word].length;return}b.textContent=activeSet?(setPosition>=activeSet.length?'Завершити':'Далі'):'Далі';b.disabled=false}
-$('check').onclick=()=>{if(!current)return;if(checked){$('feedback').textContent='';if(activeSet)startSetWord();else start();updateCheckButton();return}if(selected.filter(Boolean).length!==[...current.word].length){$('feedback').textContent='Спочатку використай усі літери.';return}let target=[...current.word], slots=$('answer').children, good=true;for(let i=0;i<target.length;i++){let match=selected[i].ch.toLowerCase()===target[i].toLowerCase();slots[i].classList.add(match?'correct':'wrong');if(!match)good=false}if(good){updateWordLearningStatus(current.word,wrongAttempts===0);checked=true;currentWordSolved=true;let points=wrongAttempts===0?3:wrongAttempts===1?2:1;if(activeSet&&setStats&&currentSetWordIndex!==null&&!setStats.recorded.includes(currentSetWordIndex)){setStats.recorded.push(currentSetWordIndex);setStats.earnedPoints+=points;if(wrongAttempts===0)setStats.firstTryCorrect++;else setStats.retriedCorrect++;setStats.results.push({word:current.word,translation:current.translation,attempts:wrongAttempts+1,points,firstTry:wrongAttempts===0})}markPracticed(current.word);rewardCorrect(points);speakEnglish(current.word);$('feedback').textContent=`Правильно! +${points} 💚 Чудово 🎉`}else{updateWordLearningStatus(current.word,false);checked=false;wrongAttempts++;$('feedback').textContent='Червоні літери стоять не на своїх місцях. Виправ слово та перевір ще раз.'}updateCheckButton();
+$('check').onclick=()=>{if(!current)return;if(checked){$('feedback').textContent='';if(activeSet)startSetWord();else start();updateCheckButton();return}if(selected.filter(Boolean).length!==[...current.word].length){$('feedback').textContent='Спочатку використай усі літери.';return}let target=[...current.word], slots=$('answer').children, good=true;for(let i=0;i<target.length;i++){let match=selected[i].ch.toLowerCase()===target[i].toLowerCase();slots[i].classList.add(match?'correct':'wrong');if(!match){wbWrongLetterPositions.add(i);good=false}else wbWrongLetterPositions.delete(i)}if(good){updateWordLearningStatus(current.word,wrongAttempts===0);checked=true;currentWordSolved=true;let points=wrongAttempts===0?3:wrongAttempts===1?2:1;if(activeSet&&setStats&&currentSetWordIndex!==null&&!setStats.recorded.includes(currentSetWordIndex)){setStats.recorded.push(currentSetWordIndex);setStats.earnedPoints+=points;if(wrongAttempts===0)setStats.firstTryCorrect++;else setStats.retriedCorrect++;setStats.results.push({word:current.word,translation:current.translation,attempts:wrongAttempts+1,points,firstTry:wrongAttempts===0})}markPracticed(current.word);rewardCorrect(points);speakEnglish(current.word);$('feedback').textContent=`Правильно! +${points} 💚 Чудово 🎉`}else{updateWordLearningStatus(current.word,false);checked=false;wrongAttempts++;$('feedback').textContent='Червоні літери стоять не на своїх місцях. Виправ слово та перевір ще раз.'}updateCheckButton();
 };
 let activeEnglishUtterance=null;
 function speakEnglish(text,alertOnUnsupported=false,force=false){
@@ -2921,7 +2951,7 @@ function speakEnglish(text,alertOnUnsupported=false,force=false){
 }
 $('speakWord').onclick=()=>{if(!current||!$('speechEnabled').checked||selected.filter(Boolean).length!==[...current.word].length)return;speakEnglish(selected.map(x=>x.ch).join(''),true)};
 $('speechEnabled').onchange=()=>{let complete=current&&selected.filter(Boolean).length===[...current.word].length;$('speakRow').classList.toggle('hidden',!complete||!$('speechEnabled').checked);updateCheckButton()};
-$('clear').onclick=()=>{if(currentWordSolved)return;selected=[];checked=false;$('feedback').textContent='';draw();updateCheckButton()};
+$('clear').onclick=()=>{if(currentWordSolved)return;selected=[];wbWrongLetterPositions.clear();checked=false;$('feedback').textContent='';draw();updateCheckButton()};
 $('extraLettersSelect').onchange=()=>{const n=parseInt($('extraLettersSelect').value)||0;$('extraLetters').checked=n>0;$('extraCount').value=String(n);if(current)start()};
 
 $('dailyGoal').onchange=()=>{rewardData.goal=parseInt($('dailyGoal').value)||50;saveRewards();renderRewards()};
@@ -3175,13 +3205,13 @@ const closeTopicPicker=commit=>{if(!commit&&snapshot){document.querySelectorAll(
 $('openSentenceTopicPicker').onclick=()=>{snapshot=new Set([...document.querySelectorAll('[data-sentence-topic]:checked')].map(x=>x.value));previousFocus=document.activeElement;topicPicker.hidden=false;topicPicker.setAttribute('aria-hidden','false');$('confirmSentenceTopicPicker').focus()};
 $('confirmSentenceTopicPicker').onclick=()=>closeTopicPicker(true);$('cancelSentenceTopicPicker').onclick=()=>closeTopicPicker(false);topicPicker.querySelector('[data-close-sentence-picker]').onclick=()=>closeTopicPicker(false);
 topicPicker.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();closeTopicPicker(false)}else if(e.key==='Tab'){const items=[...topicPicker.querySelectorAll('button:not([disabled])')].filter(x=>x.getClientRects().length);if(items.length){if(e.shiftKey&&document.activeElement===items[0]){e.preventDefault();items[items.length-1].focus()}else if(!e.shiftKey&&document.activeElement===items[items.length-1]){e.preventDefault();items[0].focus()}}}});
-$('moreSentenceLibrary').onclick=()=>moveSentenceAdmin('library');$('moreSentenceTransfer').onclick=()=>moveSentenceAdmin('transfer');$('openSentenceBuilder').onclick=()=>open('setup');$('moreSentenceBuilder').onclick=()=>open();$('homeSentenceImport').onclick=()=>{open('transfer');chooseFile()};document.querySelectorAll('.sentence-tab').forEach(b=>b.onclick=()=>showTab(b.dataset.sentenceTab));$('sentenceSelectAllTopics').onclick=()=>{document.querySelectorAll('[data-sentence-topic]').forEach(x=>x.checked=true);document.querySelectorAll('[data-topic-group]').forEach(x=>{x.classList.add('selected');x.setAttribute('aria-pressed','true')});updateAvailable()};$('sentenceClearTopics').onclick=()=>{document.querySelectorAll('[data-sentence-topic]').forEach(x=>x.checked=false);document.querySelectorAll('[data-topic-group]').forEach(x=>{x.classList.remove('selected');x.setAttribute('aria-pressed','false')});updateAvailable()};$('sentenceStartTraining').onclick=startTraining;$('sentenceBackToSetup').onclick=()=>{session=null;showTab('setup');updateAvailable()};bindSentenceDrag();$('sentenceCheck').onclick=check;$('sentenceClear').onclick=()=>{if(session&&!session.solved){session.selected=Array(session.requiredCount).fill(null);renderTraining()}};$('sentenceSpeak').onclick=()=>session?.current&&speakEnglish(session.current.sentence,true);$('sentenceImport').onclick=chooseFile;$('sentenceExport').onclick=exportData;$('sentenceFile').onchange=e=>{const f=e.target.files?.[0];e.target.value='';fileSelected(f)};$('sentenceLibraryTopic').onchange=e=>{libraryTopic=e.target.value;renderLibrary()};$('sentenceLibraryDifficulty').onchange=e=>{libraryDifficulty=e.target.value;renderLibrary()};$('sentenceLibrarySearch').oninput=e=>{librarySearch=e.target.value;renderLibrary()}}
+$('moreSentenceLibrary').onclick=()=>moveSentenceAdmin('library');$('moreSentenceTransfer').onclick=()=>moveSentenceAdmin('transfer');$('homeSentenceImport').onclick=()=>{open('transfer');chooseFile()};document.querySelectorAll('.sentence-tab').forEach(b=>b.onclick=()=>showTab(b.dataset.sentenceTab));$('sentenceSelectAllTopics').onclick=()=>{document.querySelectorAll('[data-sentence-topic]').forEach(x=>x.checked=true);document.querySelectorAll('[data-topic-group]').forEach(x=>{x.classList.add('selected');x.setAttribute('aria-pressed','true')});updateAvailable()};$('sentenceClearTopics').onclick=()=>{document.querySelectorAll('[data-sentence-topic]').forEach(x=>x.checked=false);document.querySelectorAll('[data-topic-group]').forEach(x=>{x.classList.remove('selected');x.setAttribute('aria-pressed','false')});updateAvailable()};$('sentenceStartTraining').onclick=startTraining;$('sentenceBackToSetup').onclick=()=>{session=null;showTab('setup');updateAvailable()};bindSentenceDrag();$('sentenceCheck').onclick=check;$('sentenceClear').onclick=()=>{if(session&&!session.solved){session.selected=Array(session.requiredCount).fill(null);renderTraining()}};$('sentenceSpeak').onclick=()=>session?.current&&speakEnglish(session.current.sentence,true);$('sentenceImport').onclick=chooseFile;$('sentenceExport').onclick=exportData;$('sentenceFile').onchange=e=>{const f=e.target.files?.[0];e.target.value='';fileSelected(f)};$('sentenceLibraryTopic').onchange=e=>{libraryTopic=e.target.value;renderLibrary()};$('sentenceLibraryDifficulty').onchange=e=>{libraryDifficulty=e.target.value;renderLibrary()};$('sentenceLibrarySearch').oninput=e=>{librarySearch=e.target.value;renderLibrary()}}
  function init(){bind();load()}
  return{init,open,replay,validate,startTraining,getData:()=>({topics,sentences,helpers}),getSession:()=>session};
 })();
 hideAllWordTrainingSurfaces();
 SentenceBuilder.init();
-document.querySelector('.nav-item[data-go="sentences"]')?.addEventListener('click',()=>SentenceBuilder.open('setup'));
+document.querySelector('.nav-item[data-go="sentences"]')?.addEventListener('click',()=>window.WB_G3_BUILDER_SELECT?.(window.WB_GRAMMAR_CATALOG?.structure?.topics()?.[0]?.id));
 bindClick('againSentences',()=>SentenceBuilder.open('setup'));
 
 renderUnifiedResults('overall');updateSetOptions();renderRewards();renderVocab();initializeTrainingFolders();renderFolderControls();updateTrainingFolderStatus();start();showPage('home');
@@ -3432,15 +3462,87 @@ function catalog(){const d=data(),groups=FAMILIES.map(f=>({...f,topics:d.topics.
   }
   if(items.length)base.push({id:'ga-v2:'+t.id,name:t.name,icon:'📚',ids:['ga-v2:'+t.id],topics:[{id:'ga-v2:'+t.id,name:t.name}],rule:t.focus||'Склади речення з поданих слів.',example:items[0].sentence,items});
  }}catch(e){console.warn('Grammar V2 catalog unavailable',e)}}return base}
+// G2: one read-only semantic index over the existing SentenceBuilder and grammar banks.
+// No records, topicIds, user edits, progress or storage keys are rewritten.
+function buildSentenceRepositoryIndex(){
+ const structure=window.WB_GRAMMAR_CATALOG?.structure;
+ if(!structure)return {rows:[],topics:[],subtopics:[],groups:[],levels:[]};
+ const snapshot=structure.snapshot(),topicById=new Map(snapshot.topics.map(t=>[t.id,t]));
+ const subById=new Map(snapshot.subtopics.map(t=>[t.id,t]));
+ const legacyToTopics=new Map();
+ snapshot.topics.forEach(t=>t.legacyGrammarIds.forEach(id=>{const a=legacyToTopics.get(id)||[];a.push(t.id);legacyToTopics.set(id,a)}));
+ const merged=new Map();
+ const attach=(row,source)=>{
+  if(!row||!row.id||!row.sentence)return;
+  const key=String(row.id),raw=Array.isArray(row.topicIds)?row.topicIds:[];
+  const canonical=new Set(),subtopics=new Set();
+  raw.forEach(id=>{
+   const sid=String(id).startsWith('ga-v2:')?String(id).slice(6):String(id);
+   if(subById.has(sid)){subtopics.add(sid);canonical.add(subById.get(sid).topicId)}
+   if(topicById.has(sid))canonical.add(sid);
+   (legacyToTopics.get(sid)||[]).forEach(x=>canonical.add(x));
+  });
+  const prior=merged.get(key);
+  if(prior){canonical.forEach(x=>prior.canonicalTopicIds.add(x));subtopics.forEach(x=>prior.canonicalSubtopicIds.add(x));return}
+  merged.set(key,{...row,source,canonicalTopicIds:canonical,canonicalSubtopicIds:subtopics});
+ };
+ const d=data();(d.sentences||[]).forEach(r=>attach(r,'sentence-library'));
+ // Reuse the existing grammar adapter, but index its exercises by grammar IDs, not by UI source categories.
+ const grammar=window.WB_GRAMMAR_CATALOG;
+ if(grammar)for(const t of grammar.topics()){
+  const seen=new Set();
+  for(const row of grammar.bank([t.id])){
+   const text=String(row.completedSentence||row.sentence||'').trim();
+   const translation=String(row.translation||row.uk||'').trim();
+   if(!text||!translation||!/[.!?]$/.test(text)||text.split(/\s+/).length<3||seen.has(text.toLowerCase()))continue;
+   seen.add(text.toLowerCase());
+   attach({id:'ga-v2:'+t.id+':'+String(row.familyId||row.id||seen.size),sentence:text,translation,difficulty:Math.min(3,Math.max(1,Number(row.level||row.difficulty)||1)),topicIds:['ga-v2:'+t.id]},'grammar-bank');
+  }
+ }
+ return {...snapshot,rows:[...merged.values()].map(r=>({...r,canonicalTopicIds:[...r.canonicalTopicIds],canonicalSubtopicIds:[...r.canonicalSubtopicIds]}))};
+}
+// G7: sentence data domain owns normalization and deduplication.
+// Grammar is a classification view, not the owner of sentence records.
+window.WB_SENTENCE_REPOSITORY=Object.freeze({
+ schemaVersion:1,
+ snapshot:buildSentenceRepositoryIndex,
+ getById:(id)=>buildSentenceRepositoryIndex().rows.find(row=>String(row.id)===String(id))||null,
+ all:()=>buildSentenceRepositoryIndex().rows,
+ sourceCategories:Object.freeze(['sentence-library','grammar-bank'])
+});
+function canonicalIndex(){return window.WB_SENTENCE_REPOSITORY.snapshot()}
+function canonicalQuery(ids,levels=[1,2,3],learning=false){
+ const ix=canonicalIndex(),selected=new Set(ids||[]),topicIds=new Set(),subtopicIds=new Set();
+ for(const l of ix.levels)if(selected.has(l.id))ix.topics.filter(t=>t.levelId===l.id).forEach(t=>topicIds.add(t.id));
+ for(const g of ix.groups)if(selected.has(g.id))ix.topics.filter(t=>t.groupId===g.id).forEach(t=>topicIds.add(t.id));
+ for(const t of ix.topics)if(selected.has(t.id))topicIds.add(t.id);
+ for(const sub of ix.subtopics)if(selected.has(sub.id))subtopicIds.add(sub.id);
+ const allowed=new Set(levels.map(Number)),seen=new Set();
+ const statuses=(()=>{try{return JSON.parse(localStorage.getItem('wordbuilder_grammar_learning_v1')||'{}')}catch{return {}}})();
+ return ix.rows.filter(r=>{
+  if(!allowed.has(Number(r.difficulty)))return false;
+  const match=r.canonicalTopicIds.some(id=>topicIds.has(id))||r.canonicalSubtopicIds.some(id=>subtopicIds.has(id));
+  if(!match)return false;
+  if(learning){const known=r.source==='grammar-bank'?statuses[r.id.split(':').slice(2).join(':')]?.status==='known':window.WB_V2_HUB?.known(r.id);if(known)return false}
+  const key=String(r.id);if(seen.has(key))return false;seen.add(key);return true;
+ });
+}
+window.WB_G2_LIBRARY=Object.freeze({snapshot:canonicalIndex,query:canonicalQuery,
+ counts:(ids,levels=[1,2,3],learning=false)=>canonicalQuery(ids,levels,learning).length});
 let hubSelection=null;
 function getFamily(){if(family==='hub-selection'&&hubSelection)return hubSelection;return catalog().find(f=>f.id===family)}
-window.WB_V2_HUB={open:(ids,count,learning,selectedLevels=[1,2,3])=>{const source=catalog().filter(f=>ids.includes(f.id));if(!source.length)return false;
+window.WB_V2_HUB={openCanonical:(ids,count,learning,selectedLevels=[1,2,3])=>{
+ const rows=canonicalQuery(ids,selectedLevels,learning);if(!rows.length)return false;
+ const seen=new Set(),items=[];for(const row of rows){const key=String(row.id);if(seen.has(key))continue;seen.add(key);items.push(row)}
+ hubSelection={id:'hub-selection',name:'Обрані граматичні теми',icon:'🧱',rule:'Склади речення з поданих слів.',example:items[0]?.sentence||'',items};
+ window.__wbV2HubSettings={count,learning,levels:selectedLevels};family='hub-selection';window.WB_HUB_TRAINING_PAGE?.enter();start('build');return true;
+ },open:(ids,count,learning,selectedLevels=[1,2,3])=>{const source=catalog().filter(f=>ids.includes(f.id));if(!source.length)return false;
  const seen=new Set(),items=[];for(const f of source)for(const row of f.items){const text=String(row.sentence||'').trim().toLowerCase();if(!text||seen.has(text))continue;seen.add(text);items.push(row)}
  hubSelection={id:'hub-selection',name:source.map(f=>f.name).join(', '),icon:'🏗️',rule:'Склади речення з поданих слів.',example:items[0]?.sentence||'',items};
  window.__wbV2HubSettings={count,learning,levels:selectedLevels};family='hub-selection';window.WB_HUB_TRAINING_PAGE?.enter();start('build');return true},
  families:()=>catalog().filter(f=>f.items.length).map(f=>({id:f.id,name:f.name,count:f.items.length,items:f.items})),known:(id)=>{try{return JSON.parse(localStorage.getItem('wordbuilder_v2_known_v1')||'{}')[id]===true}catch{return false}}};
 
-function open(){showPage('sentences-v2');map()}
+function open(){window.__wbG3Topic=null;showPage('sentences-v2');map()}
 // Stage 8: public, non-duplicating bridge into the existing V2 lifecycle.
 window.WB_SENTENCE_V2_BRIDGE={
  available:()=>catalog().filter(f=>f.items.length).map(f=>({id:f.id,name:f.name,count:f.items.length,topicIds:f.ids.slice()})),
@@ -3489,17 +3591,18 @@ function tokens(words,roles){return words.map((w,i)=>`<span class="v2-token v2-$
 function splitSentence(s){return (String(s||'').match(/[\p{L}\p{N}]+(?:[’'][\p{L}\p{N}]+)*|[^\s\p{L}\p{N}]/gu)||[]).filter(x=>x!=='.'&&x!=='?'&&x!=='!')}
 function legend(){return '<div class="v2-legend"><span class="v2-subject">Хто?</span><span class="v2-helper">Помічник</span><span class="v2-negation">Заперечення</span><span class="v2-action">Дія</span><span class="v2-object">Предмет</span><span class="v2-quantity">Кількість</span><span class="v2-neutral">Інше</span><span class="v2-quality">Ознака</span><span class="v2-detail">Службове слово</span></div><p class="v2-muted v2-small">Колір підказує роль слова. Для деяких слів роль залежить від речення.</p>'}
 function map(){family=null;const all=catalog(),total=all.reduce((n,f)=>n+f.items.length,0),p=progress();$('v2-overview').textContent=`${all.length} тем · ${total} речень зі словника`;content.innerHTML='<h3>🗺️ Мапа граматичного світу</h3><p>Обери споруду. Усі креслення доступні відразу.</p><div class="v2-grid" id="v2-cards"></div>'+legend();const cards=$('v2-cards');all.forEach(f=>{const c=document.createElement('div');c.className='v2-card';const completed=p[f.id]?.completed||0;c.innerHTML=`<h3>${f.icon} ${safe(f.name)}</h3><p>${f.items.length} речень · ${f.topics.length} підтеми</p><p class="v2-muted">🏆 ${completed} успішних побудов</p><div class="v2-progress"><span style="width:${Math.min(100,completed/10*100)}%"></span></div>`;c.append(button('📜 Відкрити',()=>{family=f.id;blueprint()}));cards.append(c)})}
-function tabs(f){const row=document.createElement('div');row.className='v2-row';row.append(button('📜 Креслення',()=>blueprint(),mode==='blueprint'?'v2-active':''),button('🧱 Будувати',()=>start('build'),mode==='build'?'v2-active':''),);return row}
-function shell(f,title){if(family==='hub-selection'){content.innerHTML='<div id="v2-body"></div>';return $('v2-body')}content.innerHTML=`<h3>${f.icon} ${safe(f.name)}</h3><p>${safe(title)} · ${f.items.length} речень зі словника</p><div id="v2-tabs"></div><div id="v2-body"></div>`;$('v2-tabs').append(tabs(f));return $('v2-body')}
+function shell(f,title){if(family==='hub-selection'){content.innerHTML='<div id="v2-body"></div>';return $('v2-body')}content.innerHTML=`<h3>${safe(window.__wbG3Topic?.group || f.name)}</h3><p>${safe(title)} · ${f.items.length} речень зі словника</p><div id="v2-body"></div>`;return $('v2-body')}
 function example(f){return f.items[0]?.sentence||f.example||'No example yet.'}
-function blueprint(){const f=getFamily();if(!f)return map();mode='blueprint';const body=shell(f,'Граматичне креслення');const examples=f.items.filter((s,i,a)=>a.findIndex(x=>x.sentence===s.sentence)===i).slice(0,12);body.innerHTML=`<div class="v2-card"><h3>💡 Правило</h3><p>${safe(f.rule)}</p>${legend()}<div class="v2-row" id="v2-pronouns"></div><div class="v2-row" id="v2-variants"></div><div class="v2-zone" id="v2-demo"></div><p id="v2-demo-note" class="v2-muted"></p><div class="v2-row"><button id="v2-read" type="button">🔊 Послухати</button></div></div><h3>📚 Приклади та форми</h3><div id="v2-examples" class="v2-grid"></div>`;if(f.id==='there'){['Один предмет','Багато предметів'].forEach((label,i)=>$('v2-pronouns').append(button(label,()=>{pronoun=i?'They':'It';drawDemo(f)},(pronoun==='They')===!!i?'v2-active':'')))}else{pronouns.forEach(x=>$('v2-pronouns').append(button(x,()=>{pronoun=x;drawDemo(f)},pronoun===x?'v2-active':'')))}[['positive','✅ Так'],['negative','❌ Ні'],['question','❓ Питання']].forEach(([v,label])=>$('v2-variants').append(button(label,()=>{variant=v;drawDemo(f)},variant===v?'v2-active':'')));drawDemo(f);$('v2-read').addEventListener('click',()=>speak($('v2-demo').dataset.sentence));const list=$('v2-examples');const variants=[['I','positive'],['You','question'],['He','negative'],['She','positive'],['It','question'],['We','negative'],['They','positive']];
+function blueprint(){const f=getFamily();if(!f)return map();mode='blueprint';const body=shell(f,'Граматичне креслення');const examples=f.items.filter((s,i,a)=>a.findIndex(x=>x.sentence===s.sentence)===i).slice(0,12);body.innerHTML=`<div class="v2-card"><h3>💡 Правило</h3><p>${safe(f.rule)}</p>${legend()}<div class="v2-row" id="v2-pronouns"></div><div class="v2-row" id="v2-variants"></div><div class="v2-zone" id="v2-demo"></div><p id="v2-demo-note" class="v2-muted"></p><div class="v2-row"><button id="v2-read" type="button">🔊 Послухати</button></div></div><details class="ga-g3-examples"><summary>📚 Приклади та форми</summary><div id="v2-examples" class="v2-grid ga-g3-example-grid"></div></details><div class="ga-g3-video-slot"></div>`;if(f.id==='there'){['Один предмет','Багато предметів'].forEach((label,i)=>$('v2-pronouns').append(button(label,()=>{pronoun=i?'They':'It';drawDemo(f)},(pronoun==='They')===!!i?'v2-active':'')))}else{pronouns.forEach(x=>$('v2-pronouns').append(button(x,()=>{pronoun=x;drawDemo(f)},pronoun===x?'v2-active':'')))}[['positive','✅ Так'],['negative','❌ Ні'],['question','❓ Питання']].forEach(([v,label])=>$('v2-variants').append(button(label,()=>{variant=v;drawDemo(f)},variant===v?'v2-active':'')));drawDemo(f);$('v2-read').addEventListener('click',()=>speak($('v2-demo').dataset.sentence));const list=$('v2-examples');const variants=[['I','positive'],['You','question'],['He','negative'],['She','positive'],['It','question'],['We','negative'],['They','positive']];
  const hasTemplate=['basic','be','can','have','simple','continuous','there','questions','past'].includes(f.id);
  if(hasTemplate){list.replaceChildren();variants.forEach(([person,kind])=>{const oldP=pronoun,oldV=variant;pronoun=person;variant=kind;const sentence=demo(f);pronoun=oldP;variant=oldV;const el=document.createElement('div');el.className='v2-card';el.innerHTML=`<div class="v2-row">${tokens(splitSentence(sentence))}<span class="v2-auto-punct">${sentence.trim().endsWith('?')?'?':'.'}</span></div><p class="v2-muted">${safe(person)} · ${kind==='question'?'Питання':kind==='negative'?'Заперечення':'Твердження'} · Навчальний зразок</p>`;list.append(el)})}
  if(!examples.length)list.insertAdjacentHTML('beforeend','<p>У словнику ще немає речень для цієї теми.</p>');
  const diverse=[];const seen=new Set();for(const x of examples){const key=(x.topicIds||[]).join('|')+'|'+(x.sentence.trim().endsWith('?')?'?':x.sentence.toLowerCase().split(' ')[0]);if(!seen.has(key)){seen.add(key);diverse.push(x)}}for(const x of examples){if(diverse.length>=6)break;if(!diverse.includes(x))diverse.push(x)}
  if(diverse.length){const label=document.createElement('h3');label.textContent='📚 Речення зі словника';list.append(label)}
  diverse.slice(0,6).forEach(x=>{const el=document.createElement('div');el.className='v2-card';const sentence=x.sentence;el.innerHTML=`<div class="v2-row">${tokens(splitSentence(sentence))}<span class="v2-auto-punct">${sentence.trim().endsWith('?')?'?':sentence.trim().endsWith('!')?'!':'.'}</span></div><p>${safe(x.translation||'')}</p>`;list.append(el)});
- body.insertAdjacentHTML('beforeend',`<div class="v2-card"><h3>🎯 Складність тренування</h3><div class="v2-row" id="v2-levels"></div><label>Кількість речень <select id="v2-count"><option value="10">10</option><option value="20">20</option><option value="0">Усі доступні</option></select></label><p id="v2-available" class="v2-muted"></p></div>`);[1,2,3].forEach(n=>{const b=button('Рівень '+n,()=>{if(levels.has(n)&&levels.size>1)levels.delete(n);else levels.add(n);updateLevels()},levels.has(n)?'v2-active':'');b.dataset.level=n;$('v2-levels').append(b)});$('v2-count').value=String(trainingCount);$('v2-count').onchange=e=>trainingCount=Number(e.target.value);function updateLevels(){document.querySelectorAll('#v2-levels button').forEach(b=>b.classList.toggle('v2-active',levels.has(Number(b.dataset.level))));$('v2-available').textContent=f.items.filter(s=>levels.has(Number(s.difficulty))).length+' речень доступно'}updateLevels();body.append(button('🧱 Почати будувати',()=>start('build')))}
+ window.WB_G6_MOUNT?.(body.querySelector('.ga-g3-video-slot'),window.__wbG3Topic?.id);
+ const train=button('🌿 Тренуватися',()=>window.WB_G3_BUILDER_SELECT?.(window.__wbG3Topic?.id || f.ids?.[0] || f.topics?.[0]));train.className='ga-g3-train';body.append(train);
+}
 function demo(f){
  const p=pronoun,low=p==='I'?'I':p.toLowerCase(),third=['He','She','It'].includes(p),be=p==='I'?'am':third?'is':'are',was=['I','He','She','It'].includes(p)?'was':'were',have=third?'has':'have';
  const cap=x=>x[0].toUpperCase()+x.slice(1);
@@ -3581,7 +3684,7 @@ window.WB_V2_COMPLETION_ADAPTER=Object.freeze({
   return true;
  }
 });
-$('v2-home').addEventListener('click',map);$('openSentenceV2')?.addEventListener('click',open);
+$('v2-home')?.addEventListener('click',map);$('openSentenceV2')?.addEventListener('click',open);
 // New entrance on home page, without replacing any existing adventure controls.
 window.GrammarSharedV2={splitSentence,sentenceRoles,speak};
 const quests=document.querySelector('#page-home .adventure-quests');if(false&&quests){const b=document.createElement('button');b.type='button';b.id='homeSentenceV2';b.className='adventure-quest adventure-quest-v2';b.innerHTML='<span aria-hidden="true" class="adventure-quest-icon">🏰</span><span class="adventure-quest-copy"><strong>СВІТ ГРАМАТИКИ V2</strong><small>Будуй речення, вивчай креслення та здобувай смарагди</small></span><span aria-hidden="true" class="adventure-quest-arrow">▶</span>';b.addEventListener('click',open);quests.append(b)}
@@ -3810,8 +3913,22 @@ const GA_VALLEY_CONTENT={"plural":{"rule":"Один предмет — одни�
 for(const [id,items] of Object.entries(GA_VALLEY_EXTRA)){const lesson=GA_LESSONS[id];if(!lesson)continue;lesson.rows.push(...items);Object.assign(lesson,GA_VALLEY_CONTENT[id])}
 // All rows are authored and reviewed templates. SentenceBuilder V1/V2 data is never modified.
 let gaRegion=1,gaTopicTab='guide',gaSelectedTopics=new Set(),gaLevels=new Set([1,2,3]),gaCount=10,gaScope='all',gaQueue=[],gaIndex=0,gaCorrect=0,gaFirst=0,gaEarned=0,gaAttempts=0,gaRecords=[],gaContext=null,gaGuideVariant=0;
-const gaGroups=[{id:1,label:'🌿 Долина основ'},{id:2,label:'⚒️ Королівство майстрів'},{id:3,label:'🔮 Великі відкриття'},{id:4,label:'🗺️ Спільні місії'},{id:5,label:'🏛️ Майстерня речень'}];
+const gaGroups=[{id:1,label:'🌿 Долина основ'},{id:2,label:'⚒️ Королівство майстрів'},{id:3,label:'🔮 Великі відкриття'}];
+// G1: canonical educational hierarchy, metadata only. No changes to existing engines, IDs, UI or storage.
+// Sentence subtopic IDs remain exactly as stored in presetSentences / user data.
+const WB_G1_STRUCTURE=Object.freeze({"version":1,"levels":[{"id":"a0","title":"🌿 Долина основ"},{"id":"a1","title":"⚒️ Королівство майстрів"},{"id":"a2","title":"🔮 Великі відкриття"}],"groups":[{"id":"a0_first","levelId":"a0","title":"🏠 Перші речення"},{"id":"a0_objects","levelId":"a0","title":"🎒 Предмети та власність"},{"id":"a0_description","levelId":"a0","title":"🎨 Описуємо світ"},{"id":"a0_ability","levelId":"a0","title":"🛡️ Можливості та команди"},{"id":"a1_daily","levelId":"a1","title":"⏰ Щоденні пригоди"},{"id":"a1_world","levelId":"a1","title":"🏡 Мій світ"},{"id":"a1_questions","levelId":"a1","title":"🧭 Запитання та порівняння"},{"id":"a2_past","levelId":"a2","title":"🕰️ Подорож у минуле"},{"id":"a2_future","levelId":"a2","title":"🚀 Плани на майбутнє"},{"id":"a2_modals","levelId":"a2","title":"⚔️ Правила та можливості"},{"id":"a2_compare","levelId":"a2","title":"🏆 Порівнюємо та описуємо"},{"id":"a2_links","levelId":"a2","title":"🔮 Будуємо складні речення"}],"topics":[{"id":"to-be","levelId":"a0","groupId":"a0_first","title":"To be","legacyGrammarIds":[],"subtopicIds":["to-be-affirmative","is-are","to-be--negative","to-be--questions","to-be--short-answers"],"learningVideo":null},{"id":"demonstratives","levelId":"a0","groupId":"a0_first","title":"This / That / These / Those","legacyGrammarIds":["demonstratives"],"subtopicIds":["this-is","demonstratives--this-that","demonstratives--these-those"],"learningVideo":null},{"id":"personal-pronouns","levelId":"a0","groupId":"a0_first","title":"Personal pronouns","legacyGrammarIds":[],"subtopicIds":["personal-pronouns--subject-pronouns","personal-pronouns--object-pronouns"],"learningVideo":null},{"id":"possessives","levelId":"a0","groupId":"a0_objects","title":"Possessives","legacyGrammarIds":["possessives"],"subtopicIds":["possessives--possessive-adjectives","possessives--possessive-pronouns","possessives--possessive-s"],"learningVideo":null},{"id":"have-got","levelId":"a0","groupId":"a0_objects","title":"Have got","legacyGrammarIds":[],"subtopicIds":["i-have-got","have-got--negative","have-got--questions"],"learningVideo":null},{"id":"plural","levelId":"a0","groupId":"a0_objects","title":"Singular / Plural","legacyGrammarIds":["plural"],"subtopicIds":["plural--regular-plurals","plural--irregular-plurals"],"learningVideo":null},{"id":"articles","levelId":"a0","groupId":"a0_objects","title":"A / An / The","legacyGrammarIds":["articles"],"subtopicIds":["articles--a-an","articles--the"],"learningVideo":null},{"id":"adjectives","levelId":"a0","groupId":"a0_description","title":"Adjectives","legacyGrammarIds":["adjectives"],"subtopicIds":["adjectives--basic-adjectives","adjectives--adjective-order"],"learningVideo":null},{"id":"can","levelId":"a0","groupId":"a0_ability","title":"Can / Can’t","legacyGrammarIds":[],"subtopicIds":["can","cannot","can-question"],"learningVideo":null},{"id":"place","levelId":"a0","groupId":"a0_description","title":"Prepositions of place","legacyGrammarIds":["place"],"subtopicIds":["place--in-on-under","place--next-to-behind-between"],"learningVideo":null},{"id":"imperatives","levelId":"a0","groupId":"a0_ability","title":"Imperatives","legacyGrammarIds":["imperatives"],"subtopicIds":["imperatives--positive","imperatives--negative"],"learningVideo":null},{"id":"present-simple","levelId":"a1","groupId":"a1_daily","title":"Present Simple","legacyGrammarIds":[],"subtopicIds":["present-simple-plural","present-simple-s","dont","doesnt","do-question","does-question","do-or-does","present-simple--short-answers"],"learningVideo":null},{"id":"present-continuous","levelId":"a1","groupId":"a1_daily","title":"Present Continuous","legacyGrammarIds":[],"subtopicIds":["present-continuous","present-continuous--negative","present-continuous--questions","present-continuous--simple-vs-continuous"],"learningVideo":null},{"id":"there-is-are","levelId":"a1","groupId":"a1_world","title":"There is / There are","legacyGrammarIds":[],"subtopicIds":["there-is","there-are","there-is-are--negative","there-is-are--questions"],"learningVideo":null},{"id":"quantities","levelId":"a1","groupId":"a1_world","title":"Quantifiers","legacyGrammarIds":["quantities"],"subtopicIds":["quantities--countable-uncountable","quantities--some-any","quantities--much-many","quantities--a-lot-of"],"learningVideo":null},{"id":"habits","levelId":"a1","groupId":"a1_daily","title":"Habits and preferences","legacyGrammarIds":["habits"],"subtopicIds":["habits--adverbs-of-frequency","habits--like-love-hate-ing"],"learningVideo":null},{"id":"question-words","levelId":"a1","groupId":"a1_questions","title":"Question words","legacyGrammarIds":[],"subtopicIds":["question-words--what-where-who","question-words--when-why-how"],"learningVideo":null},{"id":"prepositions-time","levelId":"a1","groupId":"a1_world","title":"Prepositions of time","legacyGrammarIds":[],"subtopicIds":["prepositions-time--in-on-at"],"learningVideo":null},{"id":"was-were","levelId":"a1","groupId":"a1_questions","title":"Was / Were","legacyGrammarIds":[],"subtopicIds":["was-were","was-were--negative","was-were--questions"],"learningVideo":null},{"id":"comparatives","levelId":"a1","groupId":"a1_questions","title":"Comparatives","legacyGrammarIds":["comparisons"],"subtopicIds":["comparatives--short-adjectives","comparatives--long-adjectives","comparatives--irregular-forms"],"learningVideo":null},{"id":"past-simple","levelId":"a2","groupId":"a2_past","title":"Past Simple","legacyGrammarIds":["time"],"subtopicIds":["past-simple--regular-verbs","past-simple--irregular-verbs","past-simple--negative","past-simple--questions"],"learningVideo":null},{"id":"past-continuous","levelId":"a2","groupId":"a2_past","title":"Past Continuous","legacyGrammarIds":["advanced"],"subtopicIds":["past-continuous--affirmative","past-continuous--negative","past-continuous--questions"],"learningVideo":null},{"id":"going-to","levelId":"a2","groupId":"a2_future","title":"Going to","legacyGrammarIds":["time"],"subtopicIds":["going-to--affirmative","going-to--negative","going-to--questions"],"learningVideo":null},{"id":"will","levelId":"a2","groupId":"a2_future","title":"Will / Won’t","legacyGrammarIds":["time"],"subtopicIds":["will--affirmative","will--negative","will--questions"],"learningVideo":null},{"id":"must","levelId":"a2","groupId":"a2_modals","title":"Must / Mustn’t","legacyGrammarIds":["rules"],"subtopicIds":["must--must","must--mustnt"],"learningVideo":null},{"id":"have-to","levelId":"a2","groupId":"a2_modals","title":"Have to / Don’t have to","legacyGrammarIds":[],"subtopicIds":["have-to--have-to","have-to--dont-have-to"],"learningVideo":null},{"id":"should","levelId":"a2","groupId":"a2_modals","title":"Should / Shouldn’t","legacyGrammarIds":["rules"],"subtopicIds":["should--should","should--shouldnt"],"learningVideo":null},{"id":"could","levelId":"a2","groupId":"a2_modals","title":"Could / Couldn’t","legacyGrammarIds":["advanced"],"subtopicIds":["could--could","could--couldnt"],"learningVideo":null},{"id":"superlatives","levelId":"a2","groupId":"a2_compare","title":"Superlatives","legacyGrammarIds":["comparisons"],"subtopicIds":["superlatives--regular-forms","superlatives--irregular-forms"],"learningVideo":null},{"id":"conjunctions","levelId":"a2","groupId":"a2_links","title":"And / But / Because / So","legacyGrammarIds":[],"subtopicIds":["conjunctions--and-but","conjunctions--because-so"],"learningVideo":null},{"id":"adverbs-manner","levelId":"a2","groupId":"a2_compare","title":"Adverbs of manner","legacyGrammarIds":[],"subtopicIds":["adverbs-manner--regular-adverbs","adverbs-manner--irregular-adverbs"],"learningVideo":null},{"id":"quantifiers-extended","levelId":"a2","groupId":"a2_compare","title":"A few / A little / Too / Enough","legacyGrammarIds":[],"subtopicIds":["quantifiers-extended--a-few-a-little","quantifiers-extended--too-enough"],"learningVideo":null},{"id":"present-perfect","levelId":"a2","groupId":"a2_links","title":"Present Perfect","legacyGrammarIds":["advanced"],"subtopicIds":["present-perfect--experiences"],"learningVideo":null},{"id":"conditionals","levelId":"a2","groupId":"a2_links","title":"Conditionals","legacyGrammarIds":["advanced"],"subtopicIds":["conditionals--zero-conditional","conditionals--first-conditional"],"learningVideo":null}],"subtopics":[{"id":"to-be-affirmative","topicId":"to-be","title":"Affirmative","status":"existing-sentences","learningVideo":null},{"id":"is-are","topicId":"to-be","title":"Am / Is / Are","status":"existing-sentences","learningVideo":null},{"id":"to-be--negative","topicId":"to-be","title":"Negative","status":"planned","learningVideo":null},{"id":"to-be--questions","topicId":"to-be","title":"Questions","status":"planned","learningVideo":null},{"id":"to-be--short-answers","topicId":"to-be","title":"Short Answers","status":"planned","learningVideo":null},{"id":"this-is","topicId":"demonstratives","title":"This is","status":"existing-sentences","learningVideo":null},{"id":"i-have-got","topicId":"have-got","title":"I have got","status":"existing-sentences","learningVideo":null},{"id":"have-got--negative","topicId":"have-got","title":"Negative","status":"planned","learningVideo":null},{"id":"have-got--questions","topicId":"have-got","title":"Questions","status":"planned","learningVideo":null},{"id":"can","topicId":"can","title":"Can affirmative","status":"existing-sentences","learningVideo":null},{"id":"cannot","topicId":"can","title":"Can negative","status":"existing-sentences","learningVideo":null},{"id":"can-question","topicId":"can","title":"Can questions","status":"existing-sentences","learningVideo":null},{"id":"present-simple-plural","topicId":"present-simple","title":"I / You / We / They","status":"existing-sentences","learningVideo":null},{"id":"present-simple-s","topicId":"present-simple","title":"He / She / It + s","status":"existing-sentences","learningVideo":null},{"id":"dont","topicId":"present-simple","title":"Don’t","status":"existing-sentences","learningVideo":null},{"id":"doesnt","topicId":"present-simple","title":"Doesn’t","status":"existing-sentences","learningVideo":null},{"id":"do-question","topicId":"present-simple","title":"Do questions","status":"existing-sentences","learningVideo":null},{"id":"does-question","topicId":"present-simple","title":"Does questions","status":"existing-sentences","learningVideo":null},{"id":"do-or-does","topicId":"present-simple","title":"Do or Does","status":"existing-sentences","learningVideo":null},{"id":"present-simple--short-answers","topicId":"present-simple","title":"Short Answers","status":"planned","learningVideo":null},{"id":"present-continuous","topicId":"present-continuous","title":"Present Continuous affirmative","status":"existing-sentences","learningVideo":null},{"id":"present-continuous--negative","topicId":"present-continuous","title":"Negative","status":"planned","learningVideo":null},{"id":"present-continuous--questions","topicId":"present-continuous","title":"Questions","status":"planned","learningVideo":null},{"id":"present-continuous--simple-vs-continuous","topicId":"present-continuous","title":"Simple Vs Continuous","status":"planned","learningVideo":null},{"id":"there-is","topicId":"there-is-are","title":"There is","status":"existing-sentences","learningVideo":null},{"id":"there-are","topicId":"there-is-are","title":"There are","status":"existing-sentences","learningVideo":null},{"id":"there-is-are--negative","topicId":"there-is-are","title":"Negative","status":"planned","learningVideo":null},{"id":"there-is-are--questions","topicId":"there-is-are","title":"Questions","status":"planned","learningVideo":null},{"id":"was-were","topicId":"was-were","title":"Was / Were","status":"existing-sentences","learningVideo":null},{"id":"was-were--negative","topicId":"was-were","title":"Negative","status":"planned","learningVideo":null},{"id":"was-were--questions","topicId":"was-were","title":"Questions","status":"planned","learningVideo":null},{"id":"demonstratives--this-that","topicId":"demonstratives","title":"This That","status":"planned","learningVideo":null},{"id":"demonstratives--these-those","topicId":"demonstratives","title":"These Those","status":"planned","learningVideo":null},{"id":"personal-pronouns--subject-pronouns","topicId":"personal-pronouns","title":"Subject Pronouns","status":"planned","learningVideo":null},{"id":"personal-pronouns--object-pronouns","topicId":"personal-pronouns","title":"Object Pronouns","status":"planned","learningVideo":null},{"id":"possessives--possessive-adjectives","topicId":"possessives","title":"Possessive Adjectives","status":"planned","learningVideo":null},{"id":"possessives--possessive-pronouns","topicId":"possessives","title":"Possessive Pronouns","status":"planned","learningVideo":null},{"id":"possessives--possessive-s","topicId":"possessives","title":"Possessive S","status":"planned","learningVideo":null},{"id":"plural--regular-plurals","topicId":"plural","title":"Regular Plurals","status":"planned","learningVideo":null},{"id":"plural--irregular-plurals","topicId":"plural","title":"Irregular Plurals","status":"planned","learningVideo":null},{"id":"articles--a-an","topicId":"articles","title":"A An","status":"planned","learningVideo":null},{"id":"articles--the","topicId":"articles","title":"The","status":"planned","learningVideo":null},{"id":"adjectives--basic-adjectives","topicId":"adjectives","title":"Basic Adjectives","status":"planned","learningVideo":null},{"id":"adjectives--adjective-order","topicId":"adjectives","title":"Adjective Order","status":"planned","learningVideo":null},{"id":"place--in-on-under","topicId":"place","title":"In On Under","status":"planned","learningVideo":null},{"id":"place--next-to-behind-between","topicId":"place","title":"Next To Behind Between","status":"planned","learningVideo":null},{"id":"imperatives--positive","topicId":"imperatives","title":"Positive","status":"planned","learningVideo":null},{"id":"imperatives--negative","topicId":"imperatives","title":"Negative","status":"planned","learningVideo":null},{"id":"quantities--countable-uncountable","topicId":"quantities","title":"Countable Uncountable","status":"planned","learningVideo":null},{"id":"quantities--some-any","topicId":"quantities","title":"Some Any","status":"planned","learningVideo":null},{"id":"quantities--much-many","topicId":"quantities","title":"Much Many","status":"planned","learningVideo":null},{"id":"quantities--a-lot-of","topicId":"quantities","title":"A Lot Of","status":"planned","learningVideo":null},{"id":"habits--adverbs-of-frequency","topicId":"habits","title":"Adverbs Of Frequency","status":"planned","learningVideo":null},{"id":"habits--like-love-hate-ing","topicId":"habits","title":"Like Love Hate Ing","status":"planned","learningVideo":null},{"id":"question-words--what-where-who","topicId":"question-words","title":"What Where Who","status":"planned","learningVideo":null},{"id":"question-words--when-why-how","topicId":"question-words","title":"When Why How","status":"planned","learningVideo":null},{"id":"prepositions-time--in-on-at","topicId":"prepositions-time","title":"In On At","status":"planned","learningVideo":null},{"id":"comparatives--short-adjectives","topicId":"comparatives","title":"Short Adjectives","status":"planned","learningVideo":null},{"id":"comparatives--long-adjectives","topicId":"comparatives","title":"Long Adjectives","status":"planned","learningVideo":null},{"id":"comparatives--irregular-forms","topicId":"comparatives","title":"Irregular Forms","status":"planned","learningVideo":null},{"id":"past-simple--regular-verbs","topicId":"past-simple","title":"Regular Verbs","status":"planned","learningVideo":null},{"id":"past-simple--irregular-verbs","topicId":"past-simple","title":"Irregular Verbs","status":"planned","learningVideo":null},{"id":"past-simple--negative","topicId":"past-simple","title":"Negative","status":"planned","learningVideo":null},{"id":"past-simple--questions","topicId":"past-simple","title":"Questions","status":"planned","learningVideo":null},{"id":"past-continuous--affirmative","topicId":"past-continuous","title":"Affirmative","status":"planned","learningVideo":null},{"id":"past-continuous--negative","topicId":"past-continuous","title":"Negative","status":"planned","learningVideo":null},{"id":"past-continuous--questions","topicId":"past-continuous","title":"Questions","status":"planned","learningVideo":null},{"id":"going-to--affirmative","topicId":"going-to","title":"Affirmative","status":"planned","learningVideo":null},{"id":"going-to--negative","topicId":"going-to","title":"Negative","status":"planned","learningVideo":null},{"id":"going-to--questions","topicId":"going-to","title":"Questions","status":"planned","learningVideo":null},{"id":"will--affirmative","topicId":"will","title":"Affirmative","status":"planned","learningVideo":null},{"id":"will--negative","topicId":"will","title":"Negative","status":"planned","learningVideo":null},{"id":"will--questions","topicId":"will","title":"Questions","status":"planned","learningVideo":null},{"id":"must--must","topicId":"must","title":"Must","status":"planned","learningVideo":null},{"id":"must--mustnt","topicId":"must","title":"Mustnt","status":"planned","learningVideo":null},{"id":"have-to--have-to","topicId":"have-to","title":"Have To","status":"planned","learningVideo":null},{"id":"have-to--dont-have-to","topicId":"have-to","title":"Dont Have To","status":"planned","learningVideo":null},{"id":"should--should","topicId":"should","title":"Should","status":"planned","learningVideo":null},{"id":"should--shouldnt","topicId":"should","title":"Shouldnt","status":"planned","learningVideo":null},{"id":"could--could","topicId":"could","title":"Could","status":"planned","learningVideo":null},{"id":"could--couldnt","topicId":"could","title":"Couldnt","status":"planned","learningVideo":null},{"id":"superlatives--regular-forms","topicId":"superlatives","title":"Regular Forms","status":"planned","learningVideo":null},{"id":"superlatives--irregular-forms","topicId":"superlatives","title":"Irregular Forms","status":"planned","learningVideo":null},{"id":"conjunctions--and-but","topicId":"conjunctions","title":"And But","status":"planned","learningVideo":null},{"id":"conjunctions--because-so","topicId":"conjunctions","title":"Because So","status":"planned","learningVideo":null},{"id":"adverbs-manner--regular-adverbs","topicId":"adverbs-manner","title":"Regular Adverbs","status":"planned","learningVideo":null},{"id":"adverbs-manner--irregular-adverbs","topicId":"adverbs-manner","title":"Irregular Adverbs","status":"planned","learningVideo":null},{"id":"quantifiers-extended--a-few-a-little","topicId":"quantifiers-extended","title":"A Few A Little","status":"planned","learningVideo":null},{"id":"quantifiers-extended--too-enough","topicId":"quantifiers-extended","title":"Too Enough","status":"planned","learningVideo":null},{"id":"present-perfect--experiences","topicId":"present-perfect","title":"Experiences","status":"planned","learningVideo":null},{"id":"conditionals--zero-conditional","topicId":"conditionals","title":"Zero Conditional","status":"planned","learningVideo":null},{"id":"conditionals--first-conditional","topicId":"conditionals","title":"First Conditional","status":"planned","learningVideo":null}]});
+const WB_G1_API=Object.freeze({
+ levels:()=>WB_G1_STRUCTURE.levels.map(x=>({...x})),
+ groups:(levelId)=>WB_G1_STRUCTURE.groups.filter(x=>!levelId||x.levelId===levelId).map(x=>({...x})),
+ topics:(groupId)=>WB_G1_STRUCTURE.topics.filter(x=>!groupId||x.groupId===groupId).map(x=>({...x,legacyGrammarIds:[...x.legacyGrammarIds],subtopicIds:[...x.subtopicIds]})),
+ subtopics:(topicId)=>WB_G1_STRUCTURE.subtopics.filter(x=>!topicId||x.topicId===topicId).map(x=>({...x})),
+ resolveSentenceTopic:(id)=>WB_G1_STRUCTURE.subtopics.find(x=>x.id===id)||null,
+ resolveGrammarTopic:(id)=>WB_G1_STRUCTURE.topics.filter(x=>x.legacyGrammarIds.includes(id)),
+ sentenceTopicIds:(topicId)=>{const t=WB_G1_STRUCTURE.topics.find(x=>x.id===topicId);return t?t.subtopicIds.filter(id=>WB_G1_STRUCTURE.subtopics.some(s=>s.id===id&&s.status==='existing-sentences')):[]},
+ snapshot:()=>JSON.parse(JSON.stringify(WB_G1_STRUCTURE))
+});
 window.WB_GRAMMAR_CATALOG={topics:()=>TOPICS.map(t=>({id:t.id,name:t.name,region:t.region,focus:t.focus})),bank:ids=>gaLibraryBank(ids),raw:ids=>gaLibraryBank(ids),variants:ids=>['choice','gap','error','transform','build'].flatMap(type=>gaPool(ids,type,new Set([1,2,3])))};
+window.WB_GRAMMAR_CATALOG.structure=WB_G1_API;
 // Release 1 (G2): stable, typed grammar exercise view over legacy banks.
 // The original GA_LESSONS arrays and existing exercise renderers remain untouched.
 // Stage 1: compatibility adapter. Existing IDs and localStorage remain untouched.
@@ -4137,33 +4254,71 @@ let gaPracticeOrigin=null;
 function gaOpenPracticeForTopic(id){const topic=TOPICS.find(t=>t.id===id);if(!topic)return;gaPracticeOrigin=id;gaRegion=topic.region;gaSelectedTopics=new Set([id]);gaPracticeTab=true;gaMap()}
 function gaReturnToTopic(){const id=gaPracticeOrigin;gaPracticeOrigin=null;gaPracticeTab=false;if(id)openTopic(id);else gaMap()}
 let gaPracticeTab=false;
+function gaG3Topic(topicId,groupTitle,familyId){
+ const api=window.WB_GRAMMAR_CATALOG.structure;
+ const topic=api.topics().find(x=>x.id===topicId);
+ if(!topic)return;
+ window.__wbG3Topic={id:topicId,group:groupTitle};
+ if(familyId && window.WB_SENTENCE_V2_BRIDGE?.openFamily(familyId))return;
+ const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const root=document.getElementById('ga-content');
+ root.hidden=false;
+ root.innerHTML=`<div class="v2-card ga-g3-empty"><button type="button" id="ga-g3-back">← Теми</button><h3>${esc(groupTitle)}</h3><p>${esc(topic.title)}</p><div class="v2-card"><h3>💡 Правило</h3><p class="v2-muted">Матеріали готуються</p><div class="v2-row"><button disabled>I</button><button disabled>You</button><button disabled>He</button><button disabled>She</button><button disabled>It</button><button disabled>We</button><button disabled>They</button></div><div class="v2-row"><button disabled>✅ Так</button><button disabled>❌ Ні</button><button disabled>❓ Питання</button></div><div class="v2-zone">Приклад ще не додано</div></div><details class="ga-g3-examples"><summary>📚 Приклади та форми</summary><div class="ga-g3-example-grid"><p>Приклади ще не додано</p></div></details><div class="ga-g3-video-slot"></div><button type="button" id="ga-g3-train">🌿 Тренуватися</button></div>`;
+ window.WB_G6_MOUNT?.(root.querySelector('.ga-g3-video-slot'),topicId);
+ root.querySelector('#ga-g3-back').onclick=()=>window.WB_GA_OPEN_TOPICS?.();
+ root.querySelector('#ga-g3-train').onclick=()=>window.WB_G3_BUILDER_SELECT?.(topicId);
+}
+window.WB_G3_OPEN_TOPIC=gaG3Topic;
+function gaG1Map(){
+ const api=window.WB_GRAMMAR_CATALOG.structure;
+ current=null;mission=null;gaPracticeTab=false;gaPracticeOrigin=null;
+ area.innerHTML='<h2>🗺️ Академія граматики</h2><p>Обери рівень, тему та підтему.</p>';
+ const tabs=document.createElement('div');tabs.className='ga-main-tabs';tabs.setAttribute('role','group');tabs.setAttribute('aria-label','Рівні граматики');area.append(tabs);
+ const view=document.createElement('div');view.id='ga-region-view';area.append(view);
+ let level=window.__wbG1Level||'a0';
+ const render=()=>{
+  tabs.replaceChildren();api.levels().forEach(l=>{const b=btn(l.title,()=>{level=l.id;window.__wbG1Level=level;render()},level===l.id?'ga-active':'');b.setAttribute('aria-pressed',String(level===l.id));tabs.append(b)});
+  view.replaceChildren();const actions=document.createElement('div');actions.className='ga-picker-actions';
+  const all=btn('Розгорнути все',()=>view.querySelectorAll('details').forEach(d=>d.open=true));
+  const none=btn('Згорнути все',()=>view.querySelectorAll('details').forEach(d=>d.open=false));actions.append(all,none);view.append(actions);
+  api.groups(level).forEach(g=>{
+   const section=document.createElement('details');section.className='ga-g1-group';
+   const summary=document.createElement('summary');summary.textContent=g.title;section.append(summary);
+   const grid=document.createElement('div');grid.className='ga-grid';section.append(grid);
+   api.topics(g.id).forEach(t=>{
+    const card=document.createElement('article');card.className='ga-card ga-g1-topic-card';
+    const h=document.createElement('h4');h.textContent=t.title;card.append(h);
+    const subs=api.subtopics(t.id);if(subs.length){const p=document.createElement('p');p.className='ga-g1-brief';p.textContent=subs.map(x=>x.title).join(' · ');card.append(p)}
+    const old=t.legacyGrammarIds.filter(id=>TOPICS.some(x=>x.id===id));
+    const sentenceIds=api.sentenceTopicIds(t.id);
+    const families=window.WB_V2_HUB?.families()||[];
+    const family=families.find(f=>Array.isArray(f.items)&&f.items.some(x=>x.topicIds?.some(id=>sentenceIds.includes(id))));
+    const go=()=>window.WB_G3_OPEN_TOPIC?.(t.id,g.title,family?.id||null);
+    if(go){card.classList.add('ga-g1-clickable');card.tabIndex=0;card.setAttribute('role','button');card.setAttribute('aria-label','Відкрити '+t.title);card.addEventListener('click',go);card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})}
+    else{const p=document.createElement('p');p.className='ga-g1-brief';p.textContent='Матеріали готуються';card.append(p)}
+    grid.append(card);
+   });view.append(section);
+  });
+ };
+ render();
+}
 function gaMap(){
+ if(!gaPracticeTab){gaG1Map();return;}
  if(typeof gaFinished!=='undefined'&&!gaFinished&&WB_TRAINING_CORE.get('grammar')?.status==='active'){
   confirmTrainingLeave(()=>{gaFinishPartial();gaMap()});return;
  }
- current=null;mission=null;area.innerHTML='<h2>🗺️ Академія граматики</h2><p>Обери одну з чотирьох земель. У кожній можна тренувати всі теми або декілька вибраних.</p><div class="ga-main-tabs" id="ga-main-tabs" role="tablist" aria-label="Розділи Академії"></div><div id="ga-region-view"></div>';const tabs=document.getElementById('ga-main-tabs');gaGroups.forEach(g=>{const b=btn(g.label,()=>{gaRegion=g.id;gaPracticeTab=false;gaPracticeOrigin=null;gaMap()},gaRegion===g.id?'ga-active':'');b.setAttribute('role','tab');b.setAttribute('aria-selected',String(gaRegion===g.id));tabs.append(b)});
- const practiceTab=btn('🎯 Спільне тренування',()=>{gaPracticeOrigin=null;gaPracticeTab=true;gaMap()},gaPracticeTab?'ga-active':'');
- practiceTab.setAttribute('role','tab');practiceTab.setAttribute('aria-selected',String(gaPracticeTab));tabs.append(practiceTab);
+ current=null;mission=null;area.innerHTML='<h2>🗺️ Академія граматики</h2><div class="ga-main-tabs" id="ga-main-tabs" role="tablist" aria-label="Розділи Академії"></div><div id="ga-region-view"></div>';const tabs=document.getElementById('ga-main-tabs');gaGroups.forEach(g=>{const b=btn(g.label,()=>{gaRegion=g.id;gaPracticeTab=false;gaPracticeOrigin=null;gaMap()},gaRegion===g.id?'ga-active':'');b.setAttribute('role','tab');b.setAttribute('aria-selected',String(gaRegion===g.id));tabs.append(b)});
+
  const view=document.getElementById('ga-region-view');
- if(gaRegion===5&&!gaPracticeTab){
-  view.innerHTML='<h3>🏛️ Майстерня речень</h3><p>Досліджуй будову англійських речень за готовими граматичними кресленнями.</p><div class="ga-grid" id="ga-blueprint-topics"></div>';
-  const grid=view.querySelector('#ga-blueprint-topics');
-  const families=window.WB_V2_HUB?.families().filter(f=>!f.id.startsWith('ga-v2:'))||[];
-  for(const f of families){const card=document.createElement('article');card.className='ga-card';
-   const h=document.createElement('h4');h.textContent=f.name;card.append(h);
-   const p=document.createElement('p');p.textContent=f.count+' речень · правило та приклади';card.append(p);
-   card.append(btn('📜 Переглянути креслення',()=>window.WB_SENTENCE_V2_BRIDGE?.openFamily(f.id)));
-   grid.append(card)}return;
- }
- if(gaRegion===4&&!gaPracticeTab){view.innerHTML='<h3>🗺️ Міжтематичні місії</h3><p>Повторюй правила у спільних пригодах.</p><div class="ga-grid"></div>';MISSION_LIST.forEach(m=>{const card=document.createElement('article');card.className='ga-card';card.innerHTML=`<h4>${esc(m.name)}</h4><p>${m.topics.map(id=>esc(TOPICS.find(t=>t.id===id)?.name||id)).join(' · ')}</p>`;card.append(btn('🎮 Почати',()=>startMission(m.id)));view.querySelector('.ga-grid').append(card)});return}const group=REGIONS.find(x=>x.id===gaRegion);
+const group=REGIONS.find(x=>x.id===gaRegion);
  if(!group){gaRegion=1;return gaMap()}
- view.innerHTML=`<h3>${group.name}</h3><p>${group.sub}</p><div class="ga-card ga-practice-top"><h3>🎯 Спільне тренування</h3><p>Обери теми з цього регіону. Якщо потрібні всі, натисни «Усі теми».</p><div id="ga-region-select" class="ga-controls"></div><div id="ga-region-settings"></div></div><div class="ga-grid" id="ga-region-cards"></div>`;const ids=TOPICS.filter(t=>t.region===gaRegion).map(t=>t.id);
- view.querySelector('.ga-practice-top').hidden=!gaPracticeTab;
+ view.innerHTML=`<h3>${group.name}</h3><div id="ga-practice-content"><div id="ga-region-select" class="ga-controls" hidden></div><div id="ga-region-settings"></div></div><div class="ga-grid" id="ga-region-cards"></div>`;const ids=TOPICS.filter(t=>t.region===gaRegion).map(t=>t.id);
+ view.querySelector('#ga-practice-content').hidden=!gaPracticeTab;
  if(gaPracticeTab&&gaPracticeOrigin){
   const origin=TOPICS.find(t=>t.id===gaPracticeOrigin);
   const back=btn('← Назад до картки: '+(origin?.name||gaPracticeOrigin),gaReturnToTopic,'ga-topic-return');
-  view.querySelector('.ga-practice-top').prepend(back);
-  const intro=view.querySelector('.ga-practice-top > p');if(intro)intro.textContent='Обрана тема: '+(origin?.name||gaPracticeOrigin)+'. Налаштуй тренування нижче.';
+  view.querySelector('#ga-practice-content').prepend(back);
+  
  }
 
  view.querySelector('#ga-region-cards').hidden=gaPracticeTab;
@@ -4235,8 +4390,8 @@ function gaSettings(target,ids,onStart){
  const tiles=target.querySelector('#ga-training-tiles');
  const modes=[['choice','🎯','Обери правильно'],['gap','🧩','Заповни пропуск'],['error','🔍','Знайди помилку'],['transform','🔄','Перетвори речення'],['build','🏗️','Побудуй речення'],['matching','🔗','Знайди пару'],['listening','🎧','Послухай і виконай']];
  let setupOpen=false;
- let selectedType=modes.some(x=>x[0]===prefs.exerciseType)?prefs.exerciseType:'choice';
- modes.forEach(([id,icon,label])=>{const button=document.createElement('button');button.type='button';button.className='ga-training-tile';button.dataset.mode=id;button.setAttribute('aria-pressed',String(selectedType===id));button.innerHTML=`<span class="ga-training-tile-icon" aria-hidden="true">${icon}</span><span>${label}</span>`;button.addEventListener('click',()=>{selectedType=id;WB_GRAMMAR_CONFIG.save({exerciseType:id});setupOpen=true;update()});tiles.append(button)});
+ let selectedType=null;
+ modes.forEach(([id,icon,label])=>{const button=document.createElement('button');button.type='button';button.className='ga-training-tile';button.dataset.mode=id;button.setAttribute('aria-pressed',String(selectedType===id));button.innerHTML=`<span class="ga-training-tile-icon" aria-hidden="true">${icon}</span><span>${label}</span>`;button.addEventListener('click',()=>{selectedType=id;if(id==='build'){setupOpen=true;update();window.WB_GA_BUILD_MOUNT?.();return}WB_GRAMMAR_CONFIG.save({exerciseType:id});setupOpen=true;update()});tiles.append(button)});
  const topicRow=target.querySelector('#ga-topic-selection-row');if(!topicRow.querySelector('button'))topicRow.hidden=true;
  const back=target.querySelector('#ga-setup-back');back.onclick=()=>{setupOpen=false;update()};
  const levels=target.querySelector('#ga-shared-levels');
@@ -4248,13 +4403,13 @@ function gaSettings(target,ids,onStart){
  
 
  function update(){
-  const setup=target.querySelector('#ga-mode-setup');setup.hidden=!setupOpen;
+  const setup=target.querySelector('#ga-mode-setup');setup.hidden=!setupOpen||selectedType==='build';
   tiles.hidden=setupOpen;target.querySelector('#ga-mode-heading').hidden=setupOpen;
   target.querySelector('#ga-settings-heading').textContent='🎮 Обери тренажер';target.querySelector('#ga-settings-heading').hidden=setupOpen;
 
   levels.querySelectorAll('button').forEach((b,i)=>{const selected=gaLevels.has(i+1);b.classList.toggle('ga-active',selected);b.classList.toggle('ga-level-selected',selected);b.textContent=(selected?'☑ ':'☐ ')+(['🌱 Новачок','🧭 Дослідник','💎 Майстер'][i])});
   const selected=ids();
-  const bank=gaScopedPool(selected,selectedType,gaLevels);
+  const bank=selectedType?gaScopedPool(selected,selectedType,gaLevels):[];
   const supported=true;
   tiles.querySelectorAll('button').forEach(b=>{const active=b.dataset.mode===selectedType;b.classList.toggle('ga-training-tile-active',active);b.setAttribute('aria-pressed',String(active))});
 
@@ -4265,6 +4420,7 @@ function gaSettings(target,ids,onStart){
  update();
 
  target.querySelector('#ga-shared-start').onclick=()=>{
+  if(selectedType==='build'){window.WB_GA_BUILD_MOUNT?.();return}
   WB_GRAMMAR_CONFIG.save({exerciseType:selectedType});
   onStart(ids());
  };
@@ -4782,17 +4938,83 @@ function gaR4ResultPanel(record){
 
 function map(){gaMap()}
 window.WB_GA_RENDER_MAP=gaMap;
+window.WB_GA_OPEN_TOPICS=()=>{gaPracticeTab=false;gaPracticeOrigin=null;gaMap()};
+window.WB_GA_OPEN_PRACTICE=()=>{gaPracticeOrigin=null;gaRegion=1;gaPracticeTab=true;gaMap()};
 function openTopic(id){if(id==='articles')return openArticles('guide');gaTopic(id,'guide')}
 const home=document.querySelector('#page-home .adventure-quests');if(home){const b=document.createElement('button');b.type='button';b.className='adventure-quest ga-home-entry';b.innerHTML='<span class="adventure-quest-icon" aria-hidden="true">📜</span><span class="adventure-quest-copy"><strong>АКАДЕМІЯ ГРАМАТИКИ</strong><small>Три землі, граматичні креслення та спільні вправи</small></span><span class="adventure-quest-arrow" aria-hidden="true">▶</span>';b.addEventListener('click',renderPage);home.append(b)}
+// Initialize the catalog independently of the removed grammar-hub tabs.
+gaMap();
 })();
 </script>
+<script id="ga-g1-main-tabs">(()=>{'use strict';
+ const page=document.getElementById('page-grammar-academy'),area=document.getElementById('ga-content');if(!page||!area)return;
+ const tabs=document.createElement('div');tabs.id='ga-g1-main-tabs';tabs.className='ga-main-tabs';tabs.setAttribute('role','tablist');tabs.setAttribute('aria-label','Розділи академії');
+ const panel=document.createElement('section');panel.id='ga-g1-builder-panel';panel.hidden=true;
+ area.before(tabs);area.after(panel);
+ const choices=[['topics','📚 Теми'],['practice','🎯 Тренування']];
+ let active='topics';
+ window.WB_G3_BUILDER_SELECT=(id)=>{const api=window.WB_GRAMMAR_CATALOG?.structure;if(id&&!api?.topics().some(t=>t.id===id))return false;window.__wbG3Preset=id||null;window.showPage?.('grammar-academy');show('practice');const tile=area.querySelector('[data-mode="build"]');if(!tile)return false;tile.click();return true};
+
+ const buttons=new Map();
+ function show(id){
+  if(area.contains(panel))area.after(panel);
+  active=id;buttons.forEach((b,key)=>{b.classList.toggle('ga-active',key===id);b.setAttribute('aria-selected',String(key===id))});
+  area.hidden=false;panel.hidden=true;
+  if(id==='topics')window.WB_GA_OPEN_TOPICS?.();
+  else if(id==='practice'){window.WB_GA_OPEN_PRACTICE?.();const oldTabs=area.querySelector('#ga-main-tabs');if(oldTabs)oldTabs.remove();const oldHeading=area.querySelector('#ga-region-view > h3');if(oldHeading)oldHeading.remove();const modeHeading=area.querySelector('#ga-mode-heading');if(modeHeading)modeHeading.hidden=true;const intro=area.querySelector(':scope > p');if(intro)intro.remove();}
+ }
+
+
+
+ const button=(text,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=text;b.addEventListener('click',fn);return b};
+ let selected=new Set(),amount=10,learning=false,builderLevels=new Set([1,2,3]);
+ window.WB_GA_BUILD_MOUNT=()=>{const settings=area.querySelector('#ga-region-settings');if(!settings)return false;settings.append(panel);panel.hidden=false;renderBuilder();return true};
+ function renderBuilder(){if(window.__wbG3Preset){selected=new Set([window.__wbG3Preset]);window.__wbG3Preset=null}panel.replaceChildren();
+  const api=window.WB_G2_LIBRARY;if(!api){panel.textContent='Бібліотека недоступна';return}
+  const ix=api.snapshot();
+  const back=button('← Обрати тренажер',()=>show('practice'));back.className='ga-builder-back';panel.append(back);
+  const heading=document.createElement('h3');heading.textContent='🧱 Побудуй речення';panel.append(heading);
+  const topicRow=document.createElement('div');topicRow.className='ga-prep-topic-row';panel.append(topicRow);
+  const choose=button('📁 Обрати теми',openPicker);choose.className='ga-builder-topic-button';topicRow.append(choose);
+  const summary=document.createElement('span');topicRow.append(summary);
+  const field=(label,id,options,value,onChange)=>{const wrap=document.createElement('div');wrap.className='ga-setup-field';const l=document.createElement('label');l.htmlFor=id;l.textContent=label;wrap.append(l);const select=document.createElement('select');select.id=id;options.forEach(([v,text])=>{const o=document.createElement('option');o.value=v;o.textContent=text;select.append(o)});select.value=String(value);select.addEventListener('change',()=>onChange(select.value));wrap.append(select);panel.append(wrap);return select};
+  field('🎯 Кількість речень','ga-v2-count',[[5,'5 речень'],[10,'10 речень'],[20,'20 речень'],[0,'Усі доступні']],amount,v=>{amount=Number(v);update()});
+  field('📖 Які речення тренувати?','ga-v2-scope',[['all','Усі'],['learning','📚 Вивчаю']],learning?'learning':'all',v=>{learning=v==='learning';update()});
+  const diff=document.createElement('fieldset');diff.className='ga-v2-options ga-prep-difficulty';const legend=document.createElement('legend');legend.textContent='🌟 Обери складність';diff.append(legend);panel.append(diff);
+  for(const [n,label] of [[1,'🌱 Новачок'],[2,'🧭 Дослідник'],[3,'💎 Майстер']]){const b=button(label,()=>{if(builderLevels.has(n)&&builderLevels.size===1)return;builderLevels.has(n)?builderLevels.delete(n):builderLevels.add(n);renderBuilder()});b.classList.toggle('chosen',builderLevels.has(n));b.setAttribute('aria-pressed',String(builderLevels.has(n)));b.textContent=(builderLevels.has(n)?'☑ ':'☐ ')+label;diff.append(b)}
+  const count=document.createElement('p');count.className='ga-prep-available';count.setAttribute('aria-live','polite');panel.append(count);
+  const launch=button('Почати тренування',()=>window.WB_V2_HUB?.openCanonical([...selected],amount,learning,[...builderLevels]));launch.className='ga-v2-launch';panel.append(launch);
+  function update(){summary.textContent=selected.size+' вибрано';const n=api.counts([...selected],[...builderLevels],learning);count.textContent='Доступно: '+n+' речень';launch.disabled=!n}
+  function openPicker(){const overlay=document.createElement('div');overlay.className='ga-picker-overlay';overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');overlay.setAttribute('aria-label','Обрати граматичні теми');
+   const box=document.createElement('div');box.className='ga-picker-panel ga-g2-picker';overlay.append(box);
+   const title=document.createElement('h3');title.textContent='📚 Обрати теми';box.append(title);
+   const note=document.createElement('p');note.textContent='Обирай рівні, групи, теми або підтеми. Джерело завдань не має значення.';box.append(note);
+   const draft=new Set(selected);const list=document.createElement('div');list.className='ga-g2-picker-list';box.append(list);
+   const checkbox=(parent,id,name)=>{const label=document.createElement('label');label.className='ga-g2-option';const input=document.createElement('input');input.type='checkbox';input.checked=draft.has(id);input.addEventListener('change',()=>input.checked?draft.add(id):draft.delete(id));input.dataset.topicId=id;label.append(input,document.createTextNode(' '+name));parent.append(label)};
+   for(const level of ix.levels){const section=document.createElement('details');section.open=true;const head=document.createElement('summary');head.textContent=level.title;section.append(head);checkbox(section,level.id,'Увесь рівень');
+    for(const group of ix.groups.filter(g=>g.levelId===level.id)){const g=document.createElement('details');const gh=document.createElement('summary');gh.textContent=group.title;g.append(gh);checkbox(g,group.id,'Уся група');
+     for(const topic of ix.topics.filter(t=>t.groupId===group.id)){const t=document.createElement('details');const th=document.createElement('summary');th.textContent=topic.title;t.append(th);checkbox(t,topic.id,'Уся тема');
+      ix.subtopics.filter(x=>x.topicId===topic.id).forEach(sub=>checkbox(t,sub.id,sub.title));g.append(t)}section.append(g)}list.append(section)}
+   const actions=document.createElement('div');actions.className='ga-picker-actions';box.append(actions);
+   const all=button('Обрати всі',()=>{ix.levels.forEach(l=>draft.add(l.id));refreshChecks()});const clear=button('Очистити',()=>{draft.clear();refreshChecks()});
+   const cancel=button('Скасувати',()=>overlay.remove());const apply=button('✓ OK',()=>{selected=new Set(draft);overlay.remove();update()});actions.append(all,clear,cancel,apply);
+   function refreshChecks(){list.querySelectorAll('input[data-topic-id]').forEach(input=>input.checked=draft.has(input.dataset.topicId))}
+   overlay.addEventListener('click',e=>{if(e.target===overlay)overlay.remove()});document.body.append(overlay);box.querySelector('input,button')?.focus();
+  }
+  update();
+ }
+ choices.forEach(([id,label])=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.setAttribute('role','tab');b.addEventListener('click',()=>show(id));buttons.set(id,b);tabs.append(b)});
+ window.WB_GA_HUB_ACTIVATE=show;
+ buttons.get('topics').classList.add('ga-active');buttons.get('topics').setAttribute('aria-selected','true');
+ const bottom=document.querySelector('.bottom-nav [data-go="grammar-academy"]');bottom?.addEventListener('click',()=>setTimeout(()=>show('practice'),0));
+})();</script>
 <script id="wb-library-module">
 (()=>{'use strict';
  const page=document.getElementById('page-library');if(!page)return;document.querySelector('.page-host')?.append(page);
  const $=id=>page.querySelector('#'+id),tabs=[...page.querySelectorAll('[data-lib]')];let category='grammar',offset=0,rows=[],topics=[];const SIZE=20;
  const preset=id=>{try{return JSON.parse(document.getElementById(id)?.textContent||'{}')}catch{return {}}};
  const asArray=x=>Array.isArray(x)?x:[];
- const statusFilter=document.createElement('select');statusFilter.id='wb-lib-status';statusFilter.setAttribute('aria-label','Статус матеріалу');for(const [value,label] of [['','Усі статуси'],['draft','Чернетка'],['checked','Перевірено'],['published','Опубліковано'],['archived','Архів']])statusFilter.add(new Option(label,value));statusFilter.addEventListener('change',()=>{offset=0;render()});document.getElementById('wb-lib-search')?.parentElement?.append(statusFilter);
+ const statusFilter=document.createElement('select');statusFilter.id='wb-lib-status';statusFilter.setAttribute('aria-label','Статус матеріалу');for(const [value,label] of [['','Усі статуси'],['learning','📚 Вивчаю'],['known','✅ Знаю']])statusFilter.add(new Option(label,value));statusFilter.addEventListener('change',()=>{offset=0;render()});document.getElementById('wb-lib-search')?.parentElement?.append(statusFilter);
  
  function load(){topics=[];if(category==='grammar'){
  const api=window.WB_GRAMMAR_CATALOG;if(!api)return [];
@@ -4808,7 +5030,7 @@ const home=document.querySelector('#page-home .adventure-quests');if(home){const
  if(category==='listening'){const d=preset('presetListening');topics=asArray(d.grammarTopics);return WB_LIBRARY_STORE.merge('listening',asArray(d.questions).map(x=>({id:x.id,topicId:asArray(x.topicIds)[0]||'',topicIds:asArray(x.topicIds),level:Number(x.difficulty)||0,title:x.question||x.text||x.sentence||'',detail:[x.questionPrompt?'❓ '+x.questionPrompt:'',x.translation||x.transcript||''].filter(Boolean).join(' · '),options:Array.isArray(x.options)?x.options.slice():[],source:'Аудіювання',kind:'listening'})))}
  const liveWords=typeof vocab!=='undefined'&&Array.isArray(vocab)?vocab:null;const liveFolders=typeof folders!=='undefined'&&Array.isArray(folders)?folders:null;const presetData=preset('presetVocabulary');const base={words:liveWords||asArray(presetData.words),folders:liveFolders||asArray(presetData.folders)};topics=asArray(base.folders).map(x=>({id:x.id,name:x.name}));return WB_LIBRARY_STORE.merge('words',asArray(base.words).map(x=>({id:x.id||x.word,topicId:x.folderId||'',level:0,title:x.word||x.english||'',detail:x.translation||x.ukrainian||'',source:'Словник',kind:'word'})))}
  function refreshTopics(){const el=$('wb-lib-topic');el.replaceChildren(new Option('Усі теми',''));topics.forEach(t=>el.add(new Option(t.name||t.title||t.id,String(t.id))))}
- function render(){const search=$('wb-lib-search').value.toLocaleLowerCase().trim(),topic=$('wb-lib-topic').value,level=$('wb-lib-level').value;const filtered=rows.filter(x=>(category!=='grammar'||!statusFilter.value||x.status===statusFilter.value)&&(!topic||(category==='listening'?asArray(x.topicIds).includes(topic):String(x.topicId)===topic))&&(!level||String(x.level)===level)&&(!search||[x.title,x.detail,x.id,x.topicId].join(' ').toLocaleLowerCase().includes(search)));offset=Math.min(offset,Math.max(0,Math.ceil(filtered.length/SIZE)-1));const host=$('wb-lib-items');host.replaceChildren();for(const x of filtered.slice(offset*SIZE,(offset+1)*SIZE)){const card=document.createElement('article');card.className='wb-library-item';const h=document.createElement('h3');h.textContent=x.title||'(Без тексту)';card.append(h);const meta=document.createElement('p');meta.textContent=[category==='listening'?asArray(x.topicIds).map(id=>topics.find(t=>String(t.id)===String(id))?.name||id).join(', '):(topics.find(t=>String(t.id)===String(x.topicId))?.name||x.topicId),x.level?'L'+x.level:'',x.exerciseType||'',x.status||'',x.source].filter(Boolean).join(' · ');card.append(meta);
+ function render(){const search=$('wb-lib-search').value.toLocaleLowerCase().trim(),topic=$('wb-lib-topic').value,level=$('wb-lib-level').value;const filtered=rows.filter(x=>(category!=='grammar'||!statusFilter.value||(function(){try{const state=JSON.parse(localStorage.getItem('wordbuilder_grammar_learning_v1')||'{}');const item=state[x.id]||state[String(x.id).split(':').pop()];return (item?.status==='known'?'known':'learning')===statusFilter.value}catch{return statusFilter.value==='learning'}})())&&(!topic||(category==='listening'?asArray(x.topicIds).includes(topic):String(x.topicId)===topic))&&(!level||String(x.level)===level)&&(!search||[x.title,x.detail,x.id,x.topicId].join(' ').toLocaleLowerCase().includes(search)));offset=Math.min(offset,Math.max(0,Math.ceil(filtered.length/SIZE)-1));const host=$('wb-lib-items');host.replaceChildren();for(const x of filtered.slice(offset*SIZE,(offset+1)*SIZE)){const card=document.createElement('article');card.className='wb-library-item';const h=document.createElement('h3');h.textContent=x.title||'(Без тексту)';card.append(h);const meta=document.createElement('p');meta.textContent=[category==='listening'?asArray(x.topicIds).map(id=>topics.find(t=>String(t.id)===String(id))?.name||id).join(', '):(topics.find(t=>String(t.id)===String(x.topicId))?.name||x.topicId),x.level?'L'+x.level:'',x.exerciseType||'',x.status||'',x.source].filter(Boolean).join(' · ');card.append(meta);
  if(category==='grammar'&&window.WB_GRAMMAR_LEARNING){
   const learning=window.WB_GRAMMAR_LEARNING;
   const line=document.createElement('div');line.className='ga-library-learning';
@@ -4957,54 +5179,7 @@ const secondary=['training','sentences','sentence-builder','grammar-academy'];fo
 body[data-theme="dark"] #grammar-v2-panel{background:#263a32;color:#f3f3dc}
 @media(max-width:380px){#grammar-hub-tabs button{font-size:11px;padding:8px 2px}}
 </style>
-<script id="grammar-hub-2026-script">
-(()=>{'use strict';const $=id=>document.getElementById(id),area=$('ga-content');if(!area)return;
-const tabs=document.createElement('div');tabs.id='grammar-hub-tabs';tabs.setAttribute('role','tablist');tabs.setAttribute('aria-label','Розділи граматики');
-let active='topics',source='preset',selected=new Set(),amount=10,learning=false,builderLevels=new Set([1,2,3]);
-const panel=document.createElement('section');panel.id='grammar-v2-panel';panel.hidden=true;area.before(tabs);area.after(panel);
-for(const [id,title] of [['topics','📚 Теми'],['practice','🎯 Тренування'],['builder','🏗️ Конструктор речень']]){
- const b=document.createElement('button');b.type='button';b.dataset.hub=id;b.setAttribute('role','tab');b.textContent=title;b.addEventListener('click',()=>activate(id));tabs.append(b)}
-function button(text,fn){const b=document.createElement('button');b.type='button';b.textContent=text;b.addEventListener('click',fn);return b}
-function activate(id){if(id!=='builder'&&!area.querySelector('#ga-main-tabs'))window.WB_GA_RENDER_MAP?.();active=id;tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.hub===id)));
- area.hidden=id==='builder';panel.hidden=id!=='builder';if(id==='builder'){renderBuilder();return}
- const regionTabs=[...area.querySelectorAll('#ga-main-tabs button')];const practice=regionTabs.find(b=>/Спільне тренування/.test(b.textContent));
- if(id==='practice'&&practice&&practice.getAttribute('aria-selected')!=='true')practice.click();
- if(id==='topics'&&practice?.getAttribute('aria-selected')==='true')regionTabs.find(b=>b!==practice)?.click();
- refresh();}
-function refresh(){area.classList.toggle('ga-hub-practice-view',active==='practice');if(active==='builder')return;
- const intro=area.querySelector(':scope > p');if(intro)intro.hidden=active!=='topics';
- const bar=$('ga-main-tabs');if(bar)bar.hidden=active==='practice';
- const region=$('ga-region-view');if(!region)return;
- const practiceCard=region.querySelector('.ga-practice-top');if(practiceCard)practiceCard.hidden=active!=='practice';
- const cards=$('ga-region-cards');if(cards&&active==='practice')cards.hidden=true;
- const pickers=[...region.querySelectorAll('button')].filter(b=>/Обрати теми/.test(b.textContent));
- if(active==='practice'&&pickers.length>1)pickers.slice(0,-1).forEach(b=>b.hidden=true);
-}
-let scheduled=false;new MutationObserver(()=>{if(scheduled)return;scheduled=true;queueMicrotask(()=>{scheduled=false;refresh()})}).observe(area,{childList:true,subtree:true});
-function renderBuilder(){panel.replaceChildren();
- const content=document.createElement('div');panel.append(content);
- const families=window.WB_V2_HUB?.families()||[];
- const choose=button('📁 Обрати теми',()=>{
-  window.WB_GRAMMAR_TOPIC_PICKER({items:families.map(f=>({id:f.id,name:f.name,count:f.count,group:f.id.startsWith('ga-v2:')?'builder':'grammar'})),selected:[...selected],onApply:chosen=>{selected=new Set(chosen);topicSummary.textContent=selected.size+' тем обрано';update()}});
- });
- choose.classList.add('ga-builder-topic-button');const topicRow=document.createElement('div');topicRow.className='ga-prep-topic-row';topicRow.append(choose);const topicSummary=document.createElement('span');topicRow.append(topicSummary);content.append(topicRow);
- topicSummary.textContent=selected.size+' тем обрано';
- const quantity=document.createElement('div');quantity.className='ga-setup-field';const quantityLabel=document.createElement('label');quantityLabel.textContent='🎯 Кількість речень';quantityLabel.htmlFor='ga-v2-count';quantity.append(quantityLabel);
- const quantitySelect=document.createElement('select');quantitySelect.id='ga-v2-count';for(const [n,label] of [[5,'5 речень'],[10,'10 речень'],[20,'20 речень'],[0,'Усі доступні']]){const o=document.createElement('option');o.value=n;o.textContent=label;quantitySelect.append(o)}quantitySelect.value=String(amount);quantitySelect.onchange=()=>{amount=Number(quantitySelect.value);update()};quantity.append(quantitySelect);content.append(quantity);
- const status=document.createElement('div');status.className='ga-setup-field';const statusLabel=document.createElement('label');statusLabel.textContent='📖 Які речення тренувати?';statusLabel.htmlFor='ga-v2-scope';status.append(statusLabel);const statusSelect=document.createElement('select');statusSelect.id='ga-v2-scope';for(const [flag,label] of [[false,'Усі'],[true,'📚 Вивчаю']]){const o=document.createElement('option');o.value=String(flag);o.textContent=label;statusSelect.append(o)}statusSelect.value=String(learning);statusSelect.onchange=()=>{learning=statusSelect.value==='true';update()};status.append(statusSelect);content.append(status);
- const difficulty=document.createElement('fieldset');difficulty.className='ga-v2-options ga-prep-difficulty';const difficultyTitle=document.createElement('legend');difficultyTitle.textContent='🌟 Обери складність';difficulty.append(difficultyTitle);
- for(const [level,label] of [[1,'🌱 Новачок'],[2,'🧭 Дослідник'],[3,'💎 Майстер']]){const b=button(label,()=>{if(builderLevels.has(level)&&builderLevels.size===1)return;builderLevels.has(level)?builderLevels.delete(level):builderLevels.add(level);renderBuilder()});b.textContent=(builderLevels.has(level)?'☑ ':'☐ ')+label;b.classList.toggle('chosen',builderLevels.has(level));b.setAttribute('aria-pressed',String(builderLevels.has(level)));difficulty.append(b)}content.append(difficulty);
- const count=document.createElement('p');count.className='ga-prep-available';count.setAttribute('aria-live','polite');content.append(count);
- const launch=button('Почати тренування',()=>{if(selected.size)window.WB_V2_HUB?.open([...selected],amount,learning,[...builderLevels])});launch.classList.add('ga-v2-launch');content.append(launch);
- function update(){const rows=families.filter(f=>selected.has(f.id)).flatMap(f=>f.items);let statuses={};try{statuses=JSON.parse(localStorage.getItem('wordbuilder_grammar_learning_v1')||'{}')}catch{}
- const unique=new Map();for(const row of rows){if(!builderLevels.has(Number(row.difficulty)))continue;const id=String(row.id||'');if(learning){const known=id.startsWith('ga-v2:')?statuses[id.split(':').slice(2).join(':')]?.status==='known':window.WB_V2_HUB?.known(id);if(known)continue}if(!unique.has(row.sentence.toLowerCase()))unique.set(row.sentence.toLowerCase(),row)}
- count.textContent='Доступно: '+unique.size+' речень';launch.disabled=!unique.size;}
- update();}
-window.WB_GA_HUB_ACTIVATE=activate;
-const nav=document.querySelector('.bottom-nav [data-go="grammar-academy"]');nav?.addEventListener('click',()=>setTimeout(()=>activate('practice'),0));
-activate('practice');
-})();
-</script><style id="grammar-hub-2026-followup">
+<style id="grammar-hub-2026-followup">
 #page-grammar-academy #ga-main-tabs[hidden],#page-grammar-academy #ga-region-cards[hidden],#page-grammar-academy #ga-builder-land[hidden],#page-grammar-academy #ga-region-select{display:none!important}
 #page-grammar-academy .ga-practice-top[hidden],#grammar-v2-panel[hidden],.ga-v2-picker[hidden]{display:none!important}
 #ga-builder-land{margin-top:18px;padding:15px}#ga-builder-land .ga-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-top:12px}
@@ -5518,6 +5693,99 @@ function render(){const root=host();if(!root)return;root.replaceChildren();root.
  type.addEventListener('change',refresh);query.addEventListener('input',refresh);refresh();}
  window.WB_STAGE4_HISTORY=Object.freeze({render,sessions});
 })();</script>
+<script id="wb-g6-video">
+(()=>{'use strict';
+const videos=Object.freeze({
+ 'to-be':{provider:'youtube',videoId:'c4sVnjU2W6E',title:'Am / Is / Are просто',language:'uk',verified:false},
+ 'demonstratives':{provider:'youtube',videoId:'k9cwoIG-yD4',title:'This / That / These / Those',language:'uk',verified:false},
+ 'have-got':{provider:'youtube',videoId:'U3k0TAZXg-o',title:'Have got / Has got',language:'uk',verified:false},
+ 'present-simple':{provider:'youtube',videoId:'LRZgmF6ff_k',title:'Present Simple за 3 хвилини',language:'uk',verified:false},
+ 'present-continuous':{provider:'youtube',videoId:'3r-HVVGak2o',title:'Present Continuous',language:'uk',verified:false}
+});
+window.WB_G6_VIDEOS=videos;
+if(window.WB_GRAMMAR_CATALOG)window.WB_GRAMMAR_CATALOG.videoFor=id=>videos[id]||null;
+let overlay=null,previousFocus=null;
+function close(){if(!overlay)return;const old=overlay;overlay=null;old.remove();document.removeEventListener('keydown',keyHandler);previousFocus?.focus?.();previousFocus=null}
+function keyHandler(e){if(e.key==='Escape'){e.preventDefault();close()}else if(e.key==='Tab'&&overlay){const items=[...overlay.querySelectorAll('button:not([disabled])')];if(items.length){e.preventDefault();items[0].focus()}}}
+function open(id){const video=videos[id];if(!video||!/^[A-Za-z0-9_-]{11}$/.test(video.videoId))return;
+ close();previousFocus=document.activeElement;
+ overlay=document.createElement('div');overlay.className='wb-g6-overlay';overlay.setAttribute('role','presentation');
+ const dialog=document.createElement('section');dialog.className='wb-g6-dialog';dialog.setAttribute('role','dialog');dialog.setAttribute('aria-modal','true');dialog.setAttribute('aria-label','Відеопояснення: '+video.title);
+ const header=document.createElement('div');header.className='wb-g6-header';const heading=document.createElement('strong');heading.textContent='🎬 '+video.title;
+ const exit=document.createElement('button');exit.type='button';exit.className='wb-g6-close';exit.textContent='✕ Закрити';exit.onclick=close;header.append(heading,exit);dialog.append(header);
+ const wrap=document.createElement('div');wrap.className='wb-g6-frame';const iframe=document.createElement('iframe');iframe.title='Відеопояснення: '+video.title;iframe.src='https://www.youtube-nocookie.com/embed/'+video.videoId+'?playsinline=1&rel=0';iframe.allow='encrypted-media; picture-in-picture; fullscreen';iframe.allowFullscreen=true;iframe.referrerPolicy='strict-origin-when-cross-origin';iframe.loading='eager';wrap.append(iframe);dialog.append(wrap);
+ const note=document.createElement('p');note.className='wb-g6-note';note.textContent='Якщо відео недоступне для вбудованого перегляду, спробуй іншу тему.';dialog.append(note);
+ overlay.append(dialog);overlay.addEventListener('click',e=>{if(e.target===overlay)close()});document.body.append(overlay);document.addEventListener('keydown',keyHandler);exit.focus();
+}
+window.WB_G6_MOUNT=(slot,topicId)=>{if(!slot)return;slot.replaceChildren();const video=videos[topicId];if(!video)return;const button=document.createElement('button');button.type='button';button.className='wb-g6-open';button.textContent='🎬 Переглянути відео';button.setAttribute('aria-label','Переглянути відеопояснення: '+video.title);button.onclick=()=>open(topicId);slot.append(button)};
+window.WB_G6_CLOSE=close;
+})();
+</script><script id="wb-g7-g8-compat">
+/* G7: non-destructive compatibility facade; no automatic rewriting of user data.
+   G8: runtime diagnostics, deliberately read-only. */
+(function(){
+ 'use strict';
+ const LEGACY_KEYS=['wordbuilder_sentence_topics_v1','wordbuilder_sentences_v1',
+ 'wordbuilder_sentence_helpers_v1','wordbuilder_sentence_stats_v1',
+ 'wordbuilder_sentence_schema_version','wordbuilder_sentence_topics_backup_v1',
+ 'wordbuilder_sentence_sentences_backup_v1','wordbuilder_sentence_helpers_backup_v1',
+ 'wordbuilder_sentence_meta_v1','wordbuilder_sentence_v2_progress_v1',
+ 'wordbuilder_sentence_v2_sessions_v1','wordbuilder_grammar_sessions_v2',
+ 'wordbuilder_library_user_v1'];
+ const getStorage=()=>typeof appStorage!=='undefined'?appStorage:window.localStorage;
+ function inspectStorage(){
+  const storage=getStorage(), keys=[], issues=[];
+  for(const key of LEGACY_KEYS){
+   try {const raw=storage.getItem(key);if(raw===null)continue;
+    keys.push({key,bytes:new Blob([raw]).size});
+    if(/_v1$|_v2$/.test(key)&&raw.trim()&&/^[\[{]/.test(raw.trim())){
+     try{JSON.parse(raw)}catch{issues.push('Invalid JSON: '+key)}
+    }
+   }catch(e){issues.push('Storage inaccessible: '+key+': '+e.message)}
+  }
+  return {keys,issues};
+ }
+ function snapshot(){
+  const storage=getStorage(),records={};
+  for(const key of LEGACY_KEYS){const value=storage.getItem(key);if(value!==null)records[key]=value}
+  return {format:'wordbuilder-g7-compat-backup',version:1,createdAt:new Date().toISOString(),records};
+ }
+ function downloadBackup(){
+  const data=JSON.stringify(snapshot(),null,2);
+  const url=URL.createObjectURL(new Blob([data],{type:'application/json'}));
+  const link=document.createElement('a');link.href=url;link.download='wordbuilder-g7-compat-backup.json';
+  document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+  return true;
+ }
+ function diagnose(){
+  const failures=[],warnings=[],report={};
+  const catalog=window.WB_GRAMMAR_CATALOG;
+  const lib=window.WB_G2_LIBRARY;
+  if(!catalog?.structure)failures.push('Grammar catalog missing');
+  if(!lib?.snapshot||!lib?.query)failures.push('Canonical sentence index missing');
+  if(!window.WB_V2_HUB?.openCanonical)failures.push('V2 engine entry missing');
+  try{
+   if(lib?.snapshot){const data=lib.snapshot();
+    report.sentences=data.rows?.length||0;
+    report.topics=data.topics?.length||0;
+    report.groups=data.groups?.length||0;
+    report.subtopics=data.subtopics?.length||0;
+    const ids=new Set();
+    for(const row of data.rows||[]){
+     if(ids.has(row.id))failures.push('Duplicate sentence ID: '+row.id);
+     ids.add(row.id);
+     if(!row.canonicalTopicIds?.length&&!row.canonicalSubtopicIds?.length)
+      warnings.push('Unmapped sentence: '+row.id);
+    }
+   }
+  }catch(e){failures.push('Sentence index: '+e.message)}
+  try{report.storage=inspectStorage();warnings.push(...report.storage.issues)}
+  catch(e){warnings.push('Storage inspection: '+e.message)}
+  return {ok:!failures.length,failures,warnings,report};
+ }
+ window.WB_G7_G8=Object.freeze({version:1,inspectStorage,snapshot,downloadBackup,diagnose});
+})();
+</script>
 </body><!-- R1-R3 static audit (2026-12-21): CSS cascade and JS reachability inventory completed; no unproven removals applied. Functional code and data unchanged. -->
 </html>
 <style id="grammar-builder-moss-stone-theme">
