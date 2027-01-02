@@ -1,0 +1,497 @@
+{
+  "format": "english-word-builder-irregular-verbs",
+  "schemaVersion": 1,
+  "units": [
+    "Core verbs",
+    "Daily actions",
+    "Communication & thinking",
+    "Things & interactions",
+    "Learning & activities"
+  ],
+  "verbs": [
+    {
+      "id": "verb_be",
+      "v1": "be",
+      "v2": [
+        "was",
+        "were"
+      ],
+      "v3": [
+        "been"
+      ],
+      "translation": "бути",
+      "unit": 1
+    },
+    {
+      "id": "verb_have",
+      "v1": "have",
+      "v2": [
+        "had"
+      ],
+      "v3": [
+        "had"
+      ],
+      "translation": "мати",
+      "unit": 1
+    },
+    {
+      "id": "verb_do",
+      "v1": "do",
+      "v2": [
+        "did"
+      ],
+      "v3": [
+        "done"
+      ],
+      "translation": "робити",
+      "unit": 1
+    },
+    {
+      "id": "verb_go",
+      "v1": "go",
+      "v2": [
+        "went"
+      ],
+      "v3": [
+        "gone"
+      ],
+      "translation": "йти, їхати",
+      "unit": 1
+    },
+    {
+      "id": "verb_get",
+      "v1": "get",
+      "v2": [
+        "got"
+      ],
+      "v3": [
+        "got",
+        "gotten"
+      ],
+      "translation": "отримувати",
+      "unit": 1
+    },
+    {
+      "id": "verb_make",
+      "v1": "make",
+      "v2": [
+        "made"
+      ],
+      "v3": [
+        "made"
+      ],
+      "translation": "робити, створювати",
+      "unit": 1
+    },
+    {
+      "id": "verb_come",
+      "v1": "come",
+      "v2": [
+        "came"
+      ],
+      "v3": [
+        "come"
+      ],
+      "translation": "приходити",
+      "unit": 1
+    },
+    {
+      "id": "verb_see",
+      "v1": "see",
+      "v2": [
+        "saw"
+      ],
+      "v3": [
+        "seen"
+      ],
+      "translation": "бачити",
+      "unit": 1
+    },
+    {
+      "id": "verb_eat",
+      "v1": "eat",
+      "v2": [
+        "ate"
+      ],
+      "v3": [
+        "eaten"
+      ],
+      "translation": "їсти",
+      "unit": 2
+    },
+    {
+      "id": "verb_drink",
+      "v1": "drink",
+      "v2": [
+        "drank"
+      ],
+      "v3": [
+        "drunk"
+      ],
+      "translation": "пити",
+      "unit": 2
+    },
+    {
+      "id": "verb_sleep",
+      "v1": "sleep",
+      "v2": [
+        "slept"
+      ],
+      "v3": [
+        "slept"
+      ],
+      "translation": "спати",
+      "unit": 2
+    },
+    {
+      "id": "verb_run",
+      "v1": "run",
+      "v2": [
+        "ran"
+      ],
+      "v3": [
+        "run"
+      ],
+      "translation": "бігти",
+      "unit": 2
+    },
+    {
+      "id": "verb_sit",
+      "v1": "sit",
+      "v2": [
+        "sat"
+      ],
+      "v3": [
+        "sat"
+      ],
+      "translation": "сидіти",
+      "unit": 2
+    },
+    {
+      "id": "verb_stand",
+      "v1": "stand",
+      "v2": [
+        "stood"
+      ],
+      "v3": [
+        "stood"
+      ],
+      "translation": "стояти",
+      "unit": 2
+    },
+    {
+      "id": "verb_take",
+      "v1": "take",
+      "v2": [
+        "took"
+      ],
+      "v3": [
+        "taken"
+      ],
+      "translation": "брати",
+      "unit": 2
+    },
+    {
+      "id": "verb_put",
+      "v1": "put",
+      "v2": [
+        "put"
+      ],
+      "v3": [
+        "put"
+      ],
+      "translation": "класти, ставити",
+      "unit": 2
+    },
+    {
+      "id": "verb_say",
+      "v1": "say",
+      "v2": [
+        "said"
+      ],
+      "v3": [
+        "said"
+      ],
+      "translation": "казати",
+      "unit": 3
+    },
+    {
+      "id": "verb_tell",
+      "v1": "tell",
+      "v2": [
+        "told"
+      ],
+      "v3": [
+        "told"
+      ],
+      "translation": "розповідати",
+      "unit": 3
+    },
+    {
+      "id": "verb_speak",
+      "v1": "speak",
+      "v2": [
+        "spoke"
+      ],
+      "v3": [
+        "spoken"
+      ],
+      "translation": "говорити",
+      "unit": 3
+    },
+    {
+      "id": "verb_think",
+      "v1": "think",
+      "v2": [
+        "thought"
+      ],
+      "v3": [
+        "thought"
+      ],
+      "translation": "думати",
+      "unit": 3
+    },
+    {
+      "id": "verb_know",
+      "v1": "know",
+      "v2": [
+        "knew"
+      ],
+      "v3": [
+        "known"
+      ],
+      "translation": "знати",
+      "unit": 3
+    },
+    {
+      "id": "verb_understand",
+      "v1": "understand",
+      "v2": [
+        "understood"
+      ],
+      "v3": [
+        "understood"
+      ],
+      "translation": "розуміти",
+      "unit": 3
+    },
+    {
+      "id": "verb_feel",
+      "v1": "feel",
+      "v2": [
+        "felt"
+      ],
+      "v3": [
+        "felt"
+      ],
+      "translation": "відчувати",
+      "unit": 3
+    },
+    {
+      "id": "verb_hear",
+      "v1": "hear",
+      "v2": [
+        "heard"
+      ],
+      "v3": [
+        "heard"
+      ],
+      "translation": "чути",
+      "unit": 3
+    },
+    {
+      "id": "verb_give",
+      "v1": "give",
+      "v2": [
+        "gave"
+      ],
+      "v3": [
+        "given"
+      ],
+      "translation": "давати",
+      "unit": 4
+    },
+    {
+      "id": "verb_buy",
+      "v1": "buy",
+      "v2": [
+        "bought"
+      ],
+      "v3": [
+        "bought"
+      ],
+      "translation": "купувати",
+      "unit": 4
+    },
+    {
+      "id": "verb_bring",
+      "v1": "bring",
+      "v2": [
+        "brought"
+      ],
+      "v3": [
+        "brought"
+      ],
+      "translation": "приносити",
+      "unit": 4
+    },
+    {
+      "id": "verb_find",
+      "v1": "find",
+      "v2": [
+        "found"
+      ],
+      "v3": [
+        "found"
+      ],
+      "translation": "знаходити",
+      "unit": 4
+    },
+    {
+      "id": "verb_keep",
+      "v1": "keep",
+      "v2": [
+        "kept"
+      ],
+      "v3": [
+        "kept"
+      ],
+      "translation": "зберігати",
+      "unit": 4
+    },
+    {
+      "id": "verb_leave",
+      "v1": "leave",
+      "v2": [
+        "left"
+      ],
+      "v3": [
+        "left"
+      ],
+      "translation": "залишати",
+      "unit": 4
+    },
+    {
+      "id": "verb_lose",
+      "v1": "lose",
+      "v2": [
+        "lost"
+      ],
+      "v3": [
+        "lost"
+      ],
+      "translation": "губити",
+      "unit": 4
+    },
+    {
+      "id": "verb_meet",
+      "v1": "meet",
+      "v2": [
+        "met"
+      ],
+      "v3": [
+        "met"
+      ],
+      "translation": "зустрічати",
+      "unit": 4
+    },
+    {
+      "id": "verb_read",
+      "v1": "read",
+      "v2": [
+        "read"
+      ],
+      "v3": [
+        "read"
+      ],
+      "translation": "читати",
+      "unit": 5
+    },
+    {
+      "id": "verb_write",
+      "v1": "write",
+      "v2": [
+        "wrote"
+      ],
+      "v3": [
+        "written"
+      ],
+      "translation": "писати",
+      "unit": 5
+    },
+    {
+      "id": "verb_learn",
+      "v1": "learn",
+      "v2": [
+        "learned",
+        "learnt"
+      ],
+      "v3": [
+        "learned",
+        "learnt"
+      ],
+      "translation": "вчитися",
+      "unit": 5
+    },
+    {
+      "id": "verb_show",
+      "v1": "show",
+      "v2": [
+        "showed"
+      ],
+      "v3": [
+        "shown"
+      ],
+      "translation": "показувати",
+      "unit": 5
+    },
+    {
+      "id": "verb_swim",
+      "v1": "swim",
+      "v2": [
+        "swam"
+      ],
+      "v3": [
+        "swum"
+      ],
+      "translation": "плавати",
+      "unit": 5
+    },
+    {
+      "id": "verb_fly",
+      "v1": "fly",
+      "v2": [
+        "flew"
+      ],
+      "v3": [
+        "flown"
+      ],
+      "translation": "літати",
+      "unit": 5
+    },
+    {
+      "id": "verb_forget",
+      "v1": "forget",
+      "v2": [
+        "forgot"
+      ],
+      "v3": [
+        "forgotten"
+      ],
+      "translation": "забувати",
+      "unit": 5
+    },
+    {
+      "id": "verb_win",
+      "v1": "win",
+      "v2": [
+        "won"
+      ],
+      "v3": [
+        "won"
+      ],
+      "translation": "перемагати",
+      "unit": 5
+    }
+  ]
+}
